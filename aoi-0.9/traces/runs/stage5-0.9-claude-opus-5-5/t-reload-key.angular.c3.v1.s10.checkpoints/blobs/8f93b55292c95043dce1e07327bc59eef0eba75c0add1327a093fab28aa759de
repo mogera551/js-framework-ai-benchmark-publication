@@ -1,0 +1,91 @@
+import { Component, OnDestroy, signal } from '@angular/core';
+import { Item, loadItems } from '../lib/api';
+
+export type PanelState = 'idle' | 'loading' | 'ready';
+
+@Component({
+  selector: 'app-reload-panel',
+  template: `
+    <div data-app>
+      <button type="button" data-open (click)="open()">Open</button>
+      <span data-asked>{{ asked() }}</span>
+      <span data-state>{{ state() }}</span>
+      @if (isOpen()) {
+        <div data-panel>
+          <button type="button" data-close (click)="close()">Close</button>
+          <ul>
+            @for (item of items(); track item.id) {
+              <li data-row>{{ item.label }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  `,
+})
+export class ReloadPanel implements OnDestroy {
+  protected readonly isOpen = signal(false);
+  protected readonly asked = signal(0);
+  protected readonly state = signal<PanelState>('idle');
+  protected readonly items = signal<Item[]>([]);
+
+  // Only the most recent request may write its answer; earlier ones are stale.
+  private latestRequest = 0;
+  private listening = false;
+
+  private readonly onKeydown = (event: KeyboardEvent): void => {
+    if (!this.isOpen()) return;
+    if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (typeof event.key !== 'string' || event.key.toLowerCase() !== 'r') return;
+    this.request();
+  };
+
+  open(): void {
+    if (this.isOpen()) return;
+    this.isOpen.set(true);
+    this.startListening();
+    this.request();
+  }
+
+  close(): void {
+    if (!this.isOpen()) return;
+    this.isOpen.set(false);
+    this.stopListening();
+  }
+
+  ngOnDestroy(): void {
+    this.stopListening();
+    // Make any in-flight answer stale so it never writes to a destroyed view.
+    this.latestRequest++;
+  }
+
+  private request(): void {
+    const id = ++this.latestRequest;
+    this.asked.update((n) => n + 1);
+    this.state.set('loading');
+    loadItems().then(
+      (items) => {
+        if (id !== this.latestRequest) return;
+        this.items.set(items);
+        this.state.set('ready');
+      },
+      () => {
+        if (id !== this.latestRequest) return;
+        this.items.set([]);
+        this.state.set('ready');
+      },
+    );
+  }
+
+  private startListening(): void {
+    if (this.listening || typeof window === 'undefined') return;
+    window.addEventListener('keydown', this.onKeydown);
+    this.listening = true;
+  }
+
+  private stopListening(): void {
+    if (!this.listening || typeof window === 'undefined') return;
+    window.removeEventListener('keydown', this.onKeydown);
+    this.listening = false;
+  }
+}

@@ -1,0 +1,61 @@
+import { useState } from 'react'
+
+type Row = { id: number; name: string; quantity: number }
+
+export function TwoFieldForm() {
+  const [name, setName] = useState('')
+  const [quantity, setQuantity] = useState('')
+  const [rows, setRows] = useState<Row[]>([])
+  const [nextId, setNextId] = useState(1)
+
+  const trimmedName = name.trim()
+  const trimmedQty = quantity.trim()
+  const qtyValid = /^\d+$/.test(trimmedQty) && Number(trimmedQty) > 0
+  const canAdd = trimmedName.length > 0 && qtyValid
+
+  const add = () => {
+    if (!canAdd) return
+    setRows((r) => [...r, { id: nextId, name: trimmedName, quantity: Number(trimmedQty) }])
+    setNextId((n) => n + 1)
+    setName('')
+    setQuantity('')
+  }
+
+  return (
+    <div data-app>
+      <input
+        data-name
+        aria-label="Name"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') add()
+        }}
+      />
+      <input
+        data-quantity
+        aria-label="Quantity"
+        inputMode="numeric"
+        value={quantity}
+        onChange={(e) => setQuantity(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') add()
+        }}
+      />
+      <button data-add type="button" disabled={!canAdd} onClick={add}>
+        Add
+      </button>
+      <ul>
+        {rows.map((row) => (
+          <li data-row key={row.id}>
+            <span data-label>
+              {row.name} x{row.quantity}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+export default TwoFieldForm

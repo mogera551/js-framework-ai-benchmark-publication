@@ -1,0 +1,70 @@
+import { createSignal, For } from 'solid-js'
+
+type Item = { id: number; name: string; quantity: number }
+
+export default function TwoFieldForm() {
+  const [name, setName] = createSignal('')
+  const [quantity, setQuantity] = createSignal('')
+  const [items, setItems] = createSignal<Item[]>([])
+  let nextId = 1
+
+  const parsedQuantity = () => {
+    const q = quantity().trim()
+    if (!/^\d+$/.test(q)) return null
+    const n = Number(q)
+    return Number.isSafeInteger(n) && n > 0 ? n : null
+  }
+
+  const canAdd = () => name().trim() !== '' && parsedQuantity() !== null
+
+  const add = () => {
+    if (!canAdd()) return
+    const q = parsedQuantity() as number
+    setItems((prev) => [...prev, { id: nextId++, name: name().trim(), quantity: q }])
+    setName('')
+    setQuantity('')
+  }
+
+  return (
+    <div data-app>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault()
+          add()
+        }}
+      >
+        <input
+          data-name
+          type="text"
+          placeholder="Name"
+          aria-label="Name"
+          value={name()}
+          onInput={(e) => setName(e.currentTarget.value)}
+        />
+        <input
+          data-quantity
+          type="text"
+          inputmode="numeric"
+          placeholder="Quantity"
+          aria-label="Quantity"
+          value={quantity()}
+          onInput={(e) => setQuantity(e.currentTarget.value)}
+        />
+        <button data-add type="submit" disabled={!canAdd()}>
+          Add
+        </button>
+      </form>
+      <ul>
+        <For each={items()}>
+          {(item) => (
+            <li data-row>
+              <span data-label>
+                {item.name} x{item.quantity}
+              </span>
+            </li>
+          )}
+        </For>
+      </ul>
+    </div>
+  )
+}

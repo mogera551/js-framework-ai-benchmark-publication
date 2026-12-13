@@ -1,0 +1,35 @@
+{
+  "schema": "aoi-checkpoint-trees/0.1",
+  "_what": "One entry per run.end checkpoint, in order: the files of the tree that differ from the starting tree (path to the sha256 of its bytes, under blobs/), taken before the harness built it, and the starting paths it no longer holds. 'start' gives the starting side of every path an entry changed or deleted. §2.2's evidential test reads these; the trace's evidential is true on every checkpoint until scoring computes it (audit §255).",
+  "trace": "t-stock-list.solid.c2.v1.s3.json",
+  "start_files": 21,
+  "start": {
+    "src/Stock.tsx": "87a187842017633f517640c11e79c07a4c1cfda71af81047ba277d7514ece16e"
+  },
+  "checkpoints": [
+    {
+      "index": 1,
+      "kind": "submission",
+      "changed": {
+        "src/Stock.tsx": "ad435cb9d23c049d2de48d34d8eeedc5be2c73b08e0e867777b5a63ccaa4fc0a"
+      },
+      "deleted": []
+    },
+    {
+      "index": 2,
+      "kind": "submission",
+      "changed": {
+        "src/Stock.tsx": "3719f629bcd755f663b06d6534225dd92849c32b0c6989729037b94df8a0b7d7"
+      },
+      "deleted": []
+    },
+    {
+      "index": 3,
+      "kind": "run_end",
+      "changed": {
+        "src/Stock.tsx": "3719f629bcd755f663b06d6534225dd92849c32b0c6989729037b94df8a0b7d7"
+      },
+      "deleted": []
+    }
+  ]
+}

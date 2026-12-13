@@ -1,0 +1,23 @@
+export interface Item {
+  name: string;
+  quantity: number;
+}
+
+export function parseQuantity(raw: string): number | null {
+  const s = (raw ?? '').trim();
+  if (!/^\d+$/.test(s)) return null;
+  const n = Number(s);
+  return Number.isSafeInteger(n) && n > 0 ? n : null;
+}
+
+export function isNameValid(raw: string): boolean {
+  return (raw ?? '').trim().length > 0;
+}
+
+export function canAdd(name: string, quantity: string): boolean {
+  return isNameValid(name) && parseQuantity(quantity) !== null;
+}
+
+export function itemLabel(item: Item): string {
+  return `${item.name} x${item.quantity}`;
+}

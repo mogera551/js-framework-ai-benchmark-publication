@@ -1,0 +1,70 @@
+import { useState } from 'react'
+
+type Item = { id: number; name: string; quantity: number }
+
+function parseQuantity(raw: string): number | null {
+  const s = raw.trim()
+  if (!/^\d+$/.test(s)) return null
+  const n = Number(s)
+  if (!Number.isSafeInteger(n) || n <= 0) return null
+  return n
+}
+
+export default function TwoFieldForm() {
+  const [name, setName] = useState('')
+  const [quantity, setQuantity] = useState('')
+  const [items, setItems] = useState<Item[]>([])
+  const [nextId, setNextId] = useState(1)
+
+  const trimmedName = name.trim()
+  const qty = parseQuantity(quantity)
+  const canAdd = trimmedName.length > 0 && qty !== null
+
+  const add = () => {
+    if (!canAdd || qty === null) return
+    setItems((prev) => [...prev, { id: nextId, name: trimmedName, quantity: qty }])
+    setNextId((n) => n + 1)
+    setName('')
+    setQuantity('')
+  }
+
+  return (
+    <div data-app>
+      <input
+        data-name
+        type="text"
+        aria-label="Name"
+        placeholder="Name"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') add()
+        }}
+      />
+      <input
+        data-quantity
+        type="text"
+        inputMode="numeric"
+        aria-label="Quantity"
+        placeholder="Quantity"
+        value={quantity}
+        onChange={(e) => setQuantity(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') add()
+        }}
+      />
+      <button data-add type="button" disabled={!canAdd} onClick={add}>
+        Add
+      </button>
+      <ul>
+        {items.map((item) => (
+          <li data-row key={item.id}>
+            <span data-label>
+              {`${item.name} x${item.quantity}`}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

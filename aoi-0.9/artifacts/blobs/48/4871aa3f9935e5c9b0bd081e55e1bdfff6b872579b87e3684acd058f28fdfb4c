@@ -1,0 +1,48 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+const tick = () => new Promise<void>((r) => setTimeout(r, 10));
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  it('starts idle with zero asks and no panel', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('[data-asked]')?.textContent?.trim()).toBe('0');
+    expect(el.querySelector('[data-state]')?.textContent?.trim()).toBe('idle');
+    expect(el.querySelector('[data-panel]')).toBeNull();
+  });
+
+  it('opens, loads, reloads on r, and stops listening when closed', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    (el.querySelector('[data-open]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(el.querySelector('[data-state]')?.textContent?.trim()).toBe('loading');
+    expect(el.querySelector('[data-asked]')?.textContent?.trim()).toBe('1');
+    await tick();
+    fixture.detectChanges();
+    expect(el.querySelector('[data-state]')?.textContent?.trim()).toBe('ready');
+    expect(el.querySelectorAll('[data-row]').length).toBe(3);
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'r', bubbles: true }));
+    fixture.detectChanges();
+    expect(el.querySelector('[data-asked]')?.textContent?.trim()).toBe('2');
+    await tick();
+    fixture.detectChanges();
+
+    (el.querySelector('[data-close]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(el.querySelector('[data-panel]')).toBeNull();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'r', bubbles: true }));
+    fixture.detectChanges();
+    expect(el.querySelector('[data-asked]')?.textContent?.trim()).toBe('2');
+  });
+});

@@ -1,0 +1,90 @@
+import { Component, OnDestroy, Renderer2, inject, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Item, loadItems } from '../lib/api';
+
+export type PanelState = 'idle' | 'loading' | 'ready';
+
+@Component({
+  selector: 'app-reload-panel',
+  template: `
+    <div data-app>
+      <button type="button" data-open (click)="open()">Open</button>
+      <span data-asked>{{ asked() }}</span>
+      <span data-state>{{ state() }}</span>
+      @if (isOpen()) {
+        <div data-panel>
+          <button type="button" data-close (click)="close()">Close</button>
+          <ul>
+            @for (item of items(); track item.id) {
+              <li data-row>{{ item.label }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  `,
+})
+export class ReloadPanel implements OnDestroy {
+  private readonly renderer = inject(Renderer2);
+  private readonly document = inject(DOCUMENT);
+
+  protected readonly isOpen = signal(false);
+  protected readonly asked = signal(0);
+  protected readonly state = signal<PanelState>('idle');
+  protected readonly items = signal<Item[]>([]);
+
+  private requestId = 0;
+  private destroyed = false;
+  private unlistenKey: (() => void) | null = null;
+
+  open(): void {
+    if (this.isOpen()) return;
+    this.isOpen.set(true);
+    this.unlistenKey = this.renderer.listen(this.document, 'keydown', (e: KeyboardEvent) =>
+      this.onKey(e),
+    );
+    this.request();
+  }
+
+  close(): void {
+    if (!this.isOpen()) return;
+    this.isOpen.set(false);
+    this.stopListening();
+  }
+
+  ngOnDestroy(): void {
+    this.destroyed = true;
+    this.stopListening();
+  }
+
+  private stopListening(): void {
+    if (this.unlistenKey) {
+      this.unlistenKey();
+      this.unlistenKey = null;
+    }
+  }
+
+  private onKey(e: KeyboardEvent): void {
+    if (!this.isOpen()) return;
+    if (e.key !== 'r' || e.ctrlKey || e.metaKey || e.altKey) return;
+    this.request();
+  }
+
+  private request(): void {
+    const id = ++this.requestId;
+    this.asked.update((n) => n + 1);
+    this.state.set('loading');
+    loadItems().then(
+      (list) => {
+        if (this.destroyed || id !== this.requestId) return;
+        this.items.set(list);
+        this.state.set('ready');
+      },
+      () => {
+        if (this.destroyed || id !== this.requestId) return;
+        this.items.set([]);
+        this.state.set('ready');
+      },
+    );
+  }
+}

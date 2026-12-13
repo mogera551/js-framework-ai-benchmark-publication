@@ -1,0 +1,42 @@
+{
+  "schema": "aoi-checkpoint-trees/0.1",
+  "_what": "One entry per run.end checkpoint, in order: the files of the tree that differ from the starting tree (path to the sha256 of its bytes, under blobs/), taken before the harness built it, and the starting paths it no longer holds. 'start' gives the starting side of every path an entry changed or deleted. §2.2's evidential test reads these; the trace's evidential is true on every checkpoint until scoring computes it (audit §255).",
+  "trace": "t-saved-notes.angular.c2.v1.s2.json",
+  "start_files": 24,
+  "start": {
+    "src/app/app.html": "0571aed3d6eb64a9d8f4fae10a72d9f470f97a17b494ab498c7279beca226acc",
+    "src/app/app.spec.ts": "48c1473c200f1afcac09e53fcbe7d3a1c8ee7372f4a22429a7e87734233c7847",
+    "src/app/app.ts": "12424b7e82b2158c13822e4503aa5bb2db568327795a47510c77ce0723aa1c49",
+    "src/lib/notes.ts": "a8414a9305a1cd9e6e2be106efbd0765b937b8ae50045ef1566f98ab4eb05c89"
+  },
+  "checkpoints": [
+    {
+      "index": 1,
+      "kind": "hint",
+      "changed": {},
+      "deleted": []
+    },
+    {
+      "index": 2,
+      "kind": "submission",
+      "changed": {
+        "src/app/app.html": "a1a5772fd82d7a9f94383da2242207795191315ed702888f43bc36268f7cc6a4",
+        "src/app/app.spec.ts": "e0e3d3702a97e5c108f0a21f135e383d83e870643333fb4f2cf1996052784d09",
+        "src/app/app.ts": "f54ebd5b596f6986ecfb070974527a5b1a7170c60bab16120aced8ed8a251053",
+        "src/lib/notes.ts": "ecc6a08d11e335db1a5f4bd78679a600972b44343846719b841e6dafe7c0dead"
+      },
+      "deleted": []
+    },
+    {
+      "index": 3,
+      "kind": "run_end",
+      "changed": {
+        "src/app/app.html": "a1a5772fd82d7a9f94383da2242207795191315ed702888f43bc36268f7cc6a4",
+        "src/app/app.spec.ts": "e0e3d3702a97e5c108f0a21f135e383d83e870643333fb4f2cf1996052784d09",
+        "src/app/app.ts": "f54ebd5b596f6986ecfb070974527a5b1a7170c60bab16120aced8ed8a251053",
+        "src/lib/notes.ts": "ecc6a08d11e335db1a5f4bd78679a600972b44343846719b841e6dafe7c0dead"
+      },
+      "deleted": []
+    }
+  ]
+}

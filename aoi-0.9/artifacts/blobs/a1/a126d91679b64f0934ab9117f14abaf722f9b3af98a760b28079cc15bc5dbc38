@@ -1,0 +1,39 @@
+// What has happened to the board. No framework anywhere in this file.
+//
+// A history is the boards that came before, the board that is here, and the
+// boards that could be had again. Every function gives back a new history.
+
+export type History<T> = { past: T[]; present: T; future: T[] };
+
+export function start<T>(present: T): History<T> {
+  return { past: [], present, future: [] };
+}
+
+// Record a change. A change that gives back the same board is no change at all
+// and is not recorded. Any change forgets what could have been done again.
+export function apply<T>(history: History<T>, change: (present: T) => T): History<T> {
+  const next = change(history.present);
+  if (next === history.present) return history;
+  return { past: [...history.past, history.present], present: next, future: [] };
+}
+
+export function canUndo<T>(history: History<T>): boolean {
+  return history.past.length > 0;
+}
+
+export function canRedo<T>(history: History<T>): boolean {
+  return history.future.length > 0;
+}
+
+export function undo<T>(history: History<T>): History<T> {
+  if (!canUndo(history)) return history;
+  const past = history.past.slice(0, -1);
+  const previous = history.past[history.past.length - 1];
+  return { past, present: previous, future: [history.present, ...history.future] };
+}
+
+export function redo<T>(history: History<T>): History<T> {
+  if (!canRedo(history)) return history;
+  const [next, ...future] = history.future;
+  return { past: [...history.past, history.present], present: next, future };
+}

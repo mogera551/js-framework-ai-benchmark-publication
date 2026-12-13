@@ -1,0 +1,23 @@
+<script setup lang="ts">
+import { ref, computed } from 'vue'
+
+const message = ref('')
+const count = computed(() => message.value.length)
+
+function shout() {
+  message.value = message.value.toUpperCase()
+}
+
+function clear() {
+  message.value = ''
+}
+</script>
+
+<template>
+  <div data-app>
+    <input data-message v-model="message" type="text" />
+    <span data-count>{{ count }}</span>
+    <button data-shout type="button" @click="shout">Shout</button>
+    <button data-clear type="button" @click="clear">Clear</button>
+  </div>
+</template>

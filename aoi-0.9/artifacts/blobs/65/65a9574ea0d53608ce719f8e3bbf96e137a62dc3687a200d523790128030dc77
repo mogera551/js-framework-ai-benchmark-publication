@@ -1,0 +1,103 @@
+import { Component, DestroyRef, Renderer2, inject, signal } from '@angular/core';
+import * as api from '../lib/api';
+import type { Item } from '../lib/api';
+
+export type PanelState = 'idle' | 'loading' | 'ready';
+
+// The whole widget. The page-level `r` listener is attached when the panel
+// opens and removed when it closes (or the component is destroyed), so it is
+// live exactly while the panel is open.
+@Component({
+  selector: 'app-reload-panel',
+  template: `
+    <div data-app>
+      <button type="button" data-open (click)="open()">Open</button>
+      <span data-asked>{{ asked() }}</span>
+      <span data-state>{{ state() }}</span>
+      @if (isOpen()) {
+        <div data-panel>
+          <button type="button" data-close (click)="close()">Close</button>
+          <ul>
+            @for (item of items(); track item.id) {
+              <li data-row>{{ item.label }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  `,
+})
+export class ReloadPanel {
+  private readonly renderer = inject(Renderer2);
+
+  readonly isOpen = signal(false);
+  readonly asked = signal(0);
+  readonly state = signal<PanelState>('idle');
+  readonly items = signal<Item[]>([]);
+
+  private requestId = 0;
+  private destroyed = false;
+  private unlistenKey: (() => void) | null = null;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => {
+      this.destroyed = true;
+      this.stopListening();
+    });
+  }
+
+  open(): void {
+    if (this.isOpen()) return;
+    this.items.set([]);
+    this.isOpen.set(true);
+    this.startListening();
+    this.fetch();
+  }
+
+  close(): void {
+    if (!this.isOpen()) return;
+    this.isOpen.set(false);
+    this.stopListening();
+  }
+
+  fetch(): void {
+    const id = ++this.requestId;
+    this.asked.update((n) => n + 1);
+    this.state.set('loading');
+    let pending: Promise<Item[]>;
+    try {
+      pending = Promise.resolve(api.loadItems());
+    } catch (err) {
+      pending = Promise.reject(err);
+    }
+    pending.then(
+      (items) => {
+        // Only the latest request may settle; late older answers are dropped.
+        if (this.destroyed || id !== this.requestId) return;
+        this.items.set(items);
+        this.state.set('ready');
+      },
+      () => {
+        if (this.destroyed || id !== this.requestId) return;
+        this.items.set([]);
+        this.state.set('ready');
+      },
+    );
+  }
+
+  private startListening(): void {
+    if (this.unlistenKey) return;
+    this.unlistenKey = this.renderer.listen('window', 'keydown', (event: KeyboardEvent) => {
+      if (!this.isOpen()) return;
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key === 'r' || event.key === 'R') this.fetch();
+    });
+  }
+
+  private stopListening(): void {
+    this.unlistenKey?.();
+    this.unlistenKey = null;
+  }
+}
+
+export { ReloadPanel as ReloadPanelComponent };

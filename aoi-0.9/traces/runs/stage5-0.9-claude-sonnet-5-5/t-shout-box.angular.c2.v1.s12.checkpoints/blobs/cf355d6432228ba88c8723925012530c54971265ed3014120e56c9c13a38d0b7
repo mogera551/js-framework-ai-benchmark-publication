@@ -1,0 +1,22 @@
+import { Component, signal } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {
+  protected readonly message = signal('');
+
+  protected onInput(event: Event): void {
+    this.message.set((event.target as HTMLInputElement).value);
+  }
+
+  protected shout(): void {
+    this.message.update((m) => m.toUpperCase());
+  }
+
+  protected clear(): void {
+    this.message.set('');
+  }
+}

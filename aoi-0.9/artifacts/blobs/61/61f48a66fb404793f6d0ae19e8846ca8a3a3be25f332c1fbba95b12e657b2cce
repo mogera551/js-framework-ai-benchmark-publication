@@ -1,0 +1,44 @@
+<script lang="ts">
+	type Item = { id: number; name: string; quantity: number };
+
+	let name = $state('');
+	let quantity = $state('');
+	let items = $state<Item[]>([]);
+	let nextId = 0;
+
+	const trimmedName = $derived(name.trim());
+	const parsedQuantity = $derived.by(() => {
+		const q = String(quantity ?? '').trim();
+		if (!/^\d+$/.test(q)) return null;
+		const n = Number(q);
+		return Number.isSafeInteger(n) && n > 0 ? n : null;
+	});
+	const canAdd = $derived(trimmedName.length > 0 && parsedQuantity !== null);
+
+	function add(event?: Event) {
+		event?.preventDefault();
+		if (!canAdd || parsedQuantity === null) return;
+		items.push({ id: nextId++, name: trimmedName, quantity: parsedQuantity });
+		name = '';
+		quantity = '';
+	}
+</script>
+
+<div data-app>
+	<form onsubmit={add}>
+		<label>
+			Name
+			<input data-name type="text" bind:value={name} />
+		</label>
+		<label>
+			Quantity
+			<input data-quantity type="text" inputmode="numeric" bind:value={quantity} />
+		</label>
+		<button data-add type="submit" disabled={!canAdd}>Add</button>
+	</form>
+	<ul>
+		{#each items as item (item.id)}
+			<li data-row><span data-label>{item.name} x{item.quantity}</span></li>
+		{/each}
+	</ul>
+</div>

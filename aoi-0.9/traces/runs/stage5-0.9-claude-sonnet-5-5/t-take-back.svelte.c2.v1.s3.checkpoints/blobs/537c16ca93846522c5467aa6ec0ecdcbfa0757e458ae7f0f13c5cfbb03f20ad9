@@ -1,0 +1,49 @@
+<!-- The board for svelte. -->
+<script lang="ts">
+  import {
+    add, begin, canRedo, canUndo, change, redo, remove, rename, turn, undo,
+    type Board, type History
+  } from './board';
+
+  let history = $state<History>(begin());
+  let fresh = $state('');
+  let status = $state('');
+
+  let board = $derived<Board>(history.present);
+
+  const writeFresh = (e: Event) => { fresh = (e.target as HTMLInputElement).value; };
+
+  const apply = (next: Board) => {
+    history = change(history, next);
+    status = '';
+  };
+  const takeBack = () => {
+    if (!canUndo(history)) { status = 'nothing to take back'; return; }
+    history = undo(history);
+    status = '';
+  };
+  const doAgain = () => {
+    if (!canRedo(history)) { status = 'nothing to do again'; return; }
+    history = redo(history);
+    status = '';
+  };
+</script>
+
+<div data-app>
+  <input data-new value={fresh} oninput={writeFresh} />
+  <button data-add onclick={() => apply(add(board, fresh))}>Add</button>
+  <button data-undo onclick={takeBack}>Take back</button>
+  <button data-redo onclick={doAgain}>Do again</button>
+  <span data-status>{status}</span>
+  <ul>
+    {#each board.cards as card (card.id)}
+      <li data-card>
+        <span data-text>{card.text}</span>
+        {#if card.over}<span data-over>turned</span>{/if}
+        <button data-rename onclick={() => apply(rename(board, card.id, fresh))}>Rename</button>
+        <button data-turn onclick={() => apply(turn(board, card.id))}>Turn</button>
+        <button data-remove onclick={() => apply(remove(board, card.id))}>Take off</button>
+      </li>
+    {/each}
+  </ul>
+</div>

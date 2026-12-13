@@ -1,0 +1,46 @@
+// The stock list for react, written against the current API: a function
+// component with hooks.
+import { useState } from 'react';
+import { add, remove, rename, shown, toggle, type Filter, type Item } from './lib/stock';
+
+export function Stock() {
+  const [items, setItems] = useState<Item[]>([]);
+  const [name, setName] = useState('');
+  const [count, setCount] = useState('');
+  const [filter, setFilter] = useState<Filter>('all');
+
+  const put = () => {
+    setItems((was) => {
+      const next = add(was, name, Number(count));
+      if (next === was) return was;
+      // ids from add() are length-based and can repeat after a removal; keep them unique.
+      const last = next[next.length - 1];
+      let n = next.length;
+      while (was.some((i) => i.id === String(n))) n++;
+      return [...was, { ...last, id: String(n) }];
+    });
+  };
+
+  return (
+    <div data-app>
+      <input data-new-name value={name} onChange={(e) => setName(e.target.value)} />
+      <input data-new-count value={count} onChange={(e) => setCount(e.target.value)} />
+      <button data-add onClick={put}>Add</button>
+      <button data-filter-all onClick={() => setFilter('all')}>All</button>
+      <button data-filter-in onClick={() => setFilter('in')}>In stock</button>
+      <button data-filter-out onClick={() => setFilter('out')}>Out of stock</button>
+      <ul>
+        {shown(items, filter).map((item) => (
+          <li key={item.id} data-row>
+            <span data-name>{item.name}</span>
+            <span data-count>{item.count}</span>
+            {item.inStock ? <span data-in-stock>in stock</span> : null}
+            <button data-rename onClick={() => setItems((was) => rename(was, item.id, name))}>Rename</button>
+            <button data-toggle onClick={() => setItems((was) => toggle(was, item.id))}>Toggle</button>
+            <button data-remove onClick={() => setItems((was) => remove(was, item.id))}>Take off</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

@@ -1,0 +1,48 @@
+import { useState } from 'react'
+import * as basket from './lib/basket'
+import type { Item } from './lib/basket'
+
+export function Basket() {
+  const [items, setItems] = useState<Item[]>([])
+  const [draft, setDraft] = useState('')
+  const [onlyWanted, setOnlyWanted] = useState(false)
+
+  const shown = onlyWanted ? basket.wanted(items) : items
+
+  const submit = () => {
+    if (draft.trim() === '') return
+    setItems((l) => basket.add(l, draft))
+    setDraft('')
+  }
+
+  return (
+    <div data-app>
+      <input
+        data-new
+        value={draft}
+        onChange={(e) => setDraft(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') submit()
+        }}
+      />
+      <button data-add onClick={submit}>Add</button>
+      <button data-only-wanted aria-pressed={onlyWanted} onClick={() => setOnlyWanted((v) => !v)}>
+        Only what is wanted
+      </button>
+      <ul>
+        {shown.map((i) => (
+          <li data-row key={i.id}>
+            <span data-name>{i.name}</span>
+            <span data-qty>{i.qty}</span>
+            <button data-more onClick={() => setItems((l) => basket.change(l, i.id, 1))}>More</button>
+            <button data-less onClick={() => setItems((l) => basket.change(l, i.id, -1))}>Fewer</button>
+            <button data-remove onClick={() => setItems((l) => basket.remove(l, i.id))}>Take out</button>
+          </li>
+        ))}
+      </ul>
+      <span data-total>{basket.total(items)}</span>
+    </div>
+  )
+}
+
+export default Basket

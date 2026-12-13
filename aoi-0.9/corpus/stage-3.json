@@ -1,0 +1,131 @@
+{
+  "_what": "What §12 Stage 3 asked for, what this repository built, and what it could not — with the instrument that decides each one.",
+  "_stage_3_is": "§12: 'Harness: push injector / sealed corpus + fixed retriever / adversarial corpus synthesizer / error injector / equivalence judge / hint ladder / C-mix document set; the gold document set of §4.5-f is fixed here rather than at Stage 2, since it names doc_ids in the sealed corpus and cannot exist before the corpus does.' Its only dependency is Stage 1.",
+  "built": [
+    {
+      "deliverable": "the sealed corpus",
+      "section": "§3.1, §3.4",
+      "artifact": "corpus/manifest.json, corpus/sources.json, corpus/documents/ (packages, committed) and corpus/documents/repositories/ (documentation sites, fetched and not committed)",
+      "built_by": "tools/build-corpus.mjs",
+      "checked_by": "tools/check-corpus.mjs",
+      "self_test": "tools/test-corpus.mjs",
+      "version": "the digest of the doc_id and sha256 of every document it holds, so two assemblies producing the same documents produce the same version",
+      "what_it_holds": "1687 documents at corpus@6fb61f8e16cfbead: the README each package ships, and the documentation site of each framework at two standings — the panel's frozen version and the last version before it — fetched from the site's repository at a pinned commit (corpus/sources.json says which, and why that one). Every document carries its sha256, its repository and commit, and the licence its repository states.",
+      "what_it_serves": "the four quantities §4.5-f names read a gold set, and corpus/gold-sets.json now holds 195 of them; corpus/gold-reachability.json measures that every core norm shares a phrase with some document here, so the decisive side of that bound fires for none of them and the readings are what decide.",
+      "fetched_not_committed": "react.dev and vuejs/docs are CC-BY-4.0, solidjs/solid-docs states no licence. The repository re-derives the corpus from pinned commits and redistributes nothing; tools/retrieve.mjs refuses a manifest whose documents are not on disk, and tools/check-freeze.mjs says when they are not."
+    },
+    {
+      "deliverable": "the fixed retriever",
+      "section": "§3.1, §0's glossary",
+      "artifact": "tools/retrieve.mjs",
+      "checked_by": "tools/check-retriever.mjs",
+      "self_test": "tools/test-retriever.mjs",
+      "version": "the digest of the scoring rule and its parameters, so two retrievers that rank differently cannot carry one stamp",
+      "what_fixed_means": "shared — one retriever, no framework in its signature; deterministic — a total order, ties broken byte-wise on doc_id, checked by ranking over the corpus in another order; versioned — §2.1 stamps components.retriever."
+    },
+    {
+      "deliverable": "the push injector",
+      "section": "§3.1",
+      "artifact": "tools/push-bundle.mjs",
+      "checked_by": "tools/check-push.mjs",
+      "self_test": "tools/test-push.mjs",
+      "what_is_checked": "assembled by the harness with no agent in the signature; over the WHOLE corpus, checked by every bundle holding a document of another framework; the concatenation order is the rank order; a document is taken whole or not at all; and the bundle DIFFERS between frameworks, which is the property every other check would pass without.",
+      "budget_unit": "WORDS. §3.2 runs C1 at 8k and 32k tokens and §6.4 registers a tokenizer this repository does not carry; a word count published as a token budget is a number in the wrong unit."
+    },
+    {
+      "deliverable": "the hint ladder",
+      "section": "§2.3, §5.2-R's unlock table",
+      "artifact": "ladder/steps.json",
+      "checked_by": "tools/check-ladder.mjs",
+      "self_test": "tools/test-ladder.mjs",
+      "what_is_checked": "three steps; the unlock table has a row per step and no others; a step never re-locks a stage; no step leaves R1 observable, since the unhinted phase ends at the first hint; the text carries no stage diagnosis — no R stage, no trigger name, no 'you have not'; step 1 has no placeholder, which is the machine form of naming no norm; and the file carries no trigger parameter, because N_stall and N_idle are §6.4's and are calibrated at Stage 4.",
+      "renders": "117 injections across 39 trap tasks, filled from the catalog's own words for each targeted norm"
+    },
+    {
+      "deliverable": "the C-mix document set",
+      "section": "§3.5",
+      "artifact": "corpus/c-mix.json",
+      "checked_by": "tools/check-c-mix.mjs",
+      "self_test": "tools/test-c-mix.mjs",
+      "the_verification": "§3.5's 'machine-verified to contain none of the trap-target norms', taken against the UNION over the panel — because C-mix runs for every framework under the fallback, and a check written against one framework's targets would pass a set carrying another's. It caught one: a sentence sharing the phrase 'about one' with n-derived-value-from-stale-input, which was rewritten.",
+      "tau_mix": "not here. §6.4 registers it and the truncation is the harness's; a set pre-truncated by word count would be publishing a token budget in words."
+    },
+    {
+      "deliverable": "the adversarial corpus synthesizer",
+      "section": "§3.4",
+      "artifact": "corpus/adversarial.json",
+      "checked_by": "tools/check-adversarial.mjs",
+      "self_test": "tools/test-adversarial.mjs",
+      "what_is_in_it": "ten synthesized documents, two per framework: five Q&A-style in the old-version idiom each framework's migration task migrates FROM, and five blog-style each carrying one planted wrong answer with the false sentence quoted and what it is false about recorded.",
+      "what_is_checked": "the two kinds are both there and both present for every framework; a Q&A document names an idiom the corpus carries a superseded side for; a blog document's recorded error location is a sentence the document actually carries — which caught three of the five, off by a bold marker and a full stop; and no noise document wears a priority signal, since those are the clean corpus's and are what the noise is told apart by.",
+      "not_calibrated": "§3.4 routes the realism of the noise through C-obs, which opens the pull channel to the live web. There is none here, so the noise is published uncalibrated and its distance from real third-party writing is unmeasured."
+    },
+    {
+      "deliverable": "the error injector",
+      "section": "§4.4, §4.5-c",
+      "artifact": "tasks/<repair task>/injections.json, tasks/<repair task>/injected/",
+      "measured_by": "tools/measure-injections.mjs",
+      "checked_by": "tools/check-injections.mjs",
+      "state": "Both Repair tasks now hold the §4.5-c injection-visibility measurement on all five frameworks: the reference is green, the starting tree is red, every injection surfaces in a shipped test and fails the core assertion it is aimed at.",
+      "what_it_found": "tasks/t-fix-sync shipped its acceptance tests BESIDE the task rather than IN the tree, so the shipped suite had no file to collect and the starting tree was reported as not red. §4.5-c puts them in the repository where they can be read, which is what makes §4.4's localization an act of reading. And i-02's aim was a reading rather than a measurement: it moves both read and write to the backup module, so saving and loading agree with each other and only the seam with the outside world shows it."
+    },
+    {
+      "deliverable": "the equivalence judge",
+      "section": "§5.2-D",
+      "artifact": "tools/judge.mjs",
+      "conformance": "tools/check-judge.mjs, recorded in corpus/judge-conformance.json",
+      "self_test": "tools/test-judge.mjs",
+      "what_it_is": "AST normalization plus reference-implementation matching, which is what §5.2-D names. Not a model.",
+      "measured": "0 false positives of 483 known-inequivalent pairs, in every one of five rounds. 46 false negatives of 384 known-equivalent pairs, down from 117 in the first round.",
+      "the_finding": "§4.5-d says in-class pairs are 'constructed from the normalizer's own transformations'. They were not — they were authored before a normalizer existed. Twelve pairs remain outside it; five of those are things no AST normalizer can absorb, because they are identities of library functions and of control flow rather than of syntax."
+    },
+    {
+      "deliverable": "the gold document sets",
+      "section": "§4.5-f",
+      "artifact": "corpus/gold-readings.json (authored), corpus/gold-sets.json (derived)",
+      "built_by": "tools/build-gold-sets.mjs, from the readings and the sealed corpus; tools/record-gold-sets.mjs copies each task s set into its manifest",
+      "checked_by": "tools/check-corpus.mjs (a set names current-standing doc_ids of this corpus, at the version_tag the panel freezes, derived against this corpus); tools/check-tasks.mjs (a shipped (f) is the set the file holds)",
+      "self_test": "tools/test-corpus.mjs, tools/test-tasks.mjs",
+      "what_a_reading_is": "For each core norm and each framework, the page at the current standing that states the norm — names the failure, or the rule whose breach is that failure — and the sentence it does so in; and for each Migration task and framework, the pages that state the API form the task migrates to (its manifest names it, migration.previous_api) and, at the superseded standing, the form it starts from. tools/build-gold-sets.mjs refuses a reading whose page is not in the corpus at the named standing or whose sentence is not on the page, so a reading is a claim the tree checks and not one beside it.",
+      "what_was_read": "60 norm readings: 52 state the norm somewhere, 8 nowhere — an empty reading names what was searched and the nearest page, because a framework whose documentation states a norm nowhere is a state of that documentation and not a gap in the authoring. 10 form readings, one per Migration task and framework, each with its current pages and its superseded pages held to their own standing.",
+      "the_sets": "210 sets over 42 tasks x 5 frameworks — 200 on the norm basis (39 trap tasks by targets_norm, t-note-list by turns_on_norm, whose prompt turns on list identity in so many words) and 10 on the api-form basis (the two Migration tasks) — 189 filled. Each carries the version_tag that counts as current and the superseded pages §5.2-T reads a mixed-version run against.",
+      "the_previous_state": "A gold set names 'the doc_ids in the sealed corpus that state the norm the task turns on'. tools/measure-gold.mjs measures that the corpus states none of the twelve core norms: seven share no two-word … (the entry this replaces recorded that the corpus of twelve READMEs stated no norm; the documentation sites do.)",
+      "what_is_exempt": "9 tasks target no norm, turn on none and migrate no API form — Generation, Modification, Repair and the two Comprehension tasks — and §4.5-f defines no gold set for them: the four quantities that read a set are undefined for those tasks rather than zero. tools/record-gold-sets.mjs writes (f) as exempt on that ground, and tools/check-tasks.mjs grants the exemption only on it."
+    },
+    {
+      "deliverable": "the run harness — the loop, its stub drivers, and the model driver",
+      "section": "§2.2, §2.3",
+      "artifact": "tools/harness.mjs",
+      "self_test": "tools/test-harness.mjs — five runs over real scaffolds: green, stall-and-recover, idle, abort, and the spend valve",
+      "what_it_does": "Scaffolds the task from its pair spec, lays the starting tree where the task hands one over, holds the C1 bundle in context (tau in the header, no event — §2.2 ranges doc.open over what the agent opens) with the scaffold documentation removed (§3.1), serves the pull channel through the fixed retriever, emits the §2.2 event stream, applies the ladder on no-progress (steps 1..3 in order, nothing after; a task with no norm can only receive step 1), snapshots at every submission and runs build and core at every checkpoint, and REFUSES its own trace when aoi-trace/0.6 does. A Comprehension task is submitted through submit_answer instead of write_files and submit (§4.5-e), the snapshot carries the three-part answer §2.2 requires of that type, and the acceptance set is the task s frozen CORE assertions run against the SUBMITTED answer — the task s own core.test.ts reads key.answer, which is gate 3 and is silent about a submission (holes ledger #6).",
+      "what_it_is_driven_by": "Stub drivers — deterministic agents that cost nothing and exercise every branch — and the anthropic model driver, which runs only through the spend valve: a cap set deliberately (AOI_SPEND_CAP_USD or tools/run-ledger.json, set to 25 by the user), a ledger still under it, an EXPLICIT ANTHROPIC_API_KEY (no fallback to ambient credentials), and a model the price table can account. Every call is priced and appended to the ledger before the trace is validated, and the run aborts BEFORE the call that would cross the cap.",
+      "what_is_still_absent": "§10-1 s run allocation, and the four knobs n_sub, N_stall, N_idle, run_limit, which run on conservative stand-ins the harness names in its RULE. Pilot P1 (40 runs, claude-haiku-4-5, corpus/pilot-p1.json) is the first observed distribution §2.3 calibrates them on — and reading it back found two harness defects, both now fixed with controls: the n_sub ceiling was labelled aborted rather than not_green, and green was read from core alone rather than build-and-core (§0.3, §3.6 gate 3)."
+    }
+  ],
+  "not_built": [
+    {
+      "deliverable": "the C-obs calibration of the adversarial corpus",
+      "section": "§3.4",
+      "why": "C-obs opens the pull channel to the live web (§3.1) and there is none here. The noise is published uncalibrated; tools/check-adversarial.mjs says so on every run whether it passes or not."
+    },
+    {
+      "deliverable": "the run allocation and the calibrated knobs",
+      "section": "§2.2, §10-1",
+      "why": "Pilot P1 ran (40 code-producing runs on react, corpus/pilot-p1.json) and gives §2.3 its first observed distribution; §10-1 s allocation and the re-derived n_sub / N_stall / N_idle / run_limit are the registration that reads it, which this repository carries no registry to hold. The two Comprehension tasks stay out until the driver has an answer tool."
+    }
+  ],
+  "_self_tests": {
+    "corpus": 18,
+    "retriever": 15,
+    "ladder": 19,
+    "c_mix": 10,
+    "adversarial": 19,
+    "judge": 68,
+    "push": 11,
+    "_note": "Each is a set of negative controls over its own checker. §153 records why: an instrument that ran none of its own branches reported no errors over ninety variants for four tasks, and only a negative control said otherwise.",
+    "tasks": 95,
+    "freeze": 28,
+    "tokenizer": 9,
+    "harness": 36
+  }
+}

@@ -1,0 +1,88 @@
+import { createSignal, For } from 'solid-js'
+
+type Item = { id: number; name: string; quantity: number }
+
+function parseQuantity(raw: string): number | null {
+  const s = raw.trim()
+  if (!/^\d+$/.test(s)) return null
+  const n = Number(s)
+  if (!Number.isSafeInteger(n) || n <= 0) return null
+  return n
+}
+
+export default function TwoFieldForm() {
+  const [name, setName] = createSignal('')
+  const [quantity, setQuantity] = createSignal('')
+  const [items, setItems] = createSignal<Item[]>([])
+  let nextId = 1
+  let nameEl!: HTMLInputElement
+  let qtyEl!: HTMLInputElement
+
+  const valid = (n: string, q: string) => n.trim() !== '' && parseQuantity(q) !== null
+  const canAdd = () => valid(name(), quantity())
+
+  const sync = () => {
+    setName(nameEl.value)
+    setQuantity(qtyEl.value)
+  }
+
+  const add = () => {
+    const n = nameEl.value
+    const qRaw = qtyEl.value
+    if (!valid(n, qRaw)) {
+      sync()
+      return
+    }
+    const q = parseQuantity(qRaw)!
+    setItems([...items(), { id: nextId++, name: n.trim(), quantity: q }])
+    nameEl.value = ''
+    qtyEl.value = ''
+    setName('')
+    setQuantity('')
+  }
+
+  const onKey = (e: KeyboardEvent) => {
+    sync()
+    if (e.key === 'Enter') add()
+  }
+
+  return (
+    <div data-app>
+      <input
+        data-name
+        ref={nameEl}
+        type="text"
+        placeholder="Name"
+        aria-label="Name"
+        value={name()}
+        on:input={sync}
+        on:change={sync}
+        on:keyup={onKey}
+      />
+      <input
+        data-quantity
+        ref={qtyEl}
+        type="text"
+        inputmode="numeric"
+        placeholder="Quantity"
+        aria-label="Quantity"
+        value={quantity()}
+        on:input={sync}
+        on:change={sync}
+        on:keyup={onKey}
+      />
+      <button data-add type="button" disabled={!canAdd()} on:click={add}>
+        Add
+      </button>
+      <ul>
+        <For each={items()}>
+          {(item) => (
+            <li data-row>
+              <span data-label>{`${item.name} x${item.quantity}`}</span>
+            </li>
+          )}
+        </For>
+      </ul>
+    </div>
+  )
+}

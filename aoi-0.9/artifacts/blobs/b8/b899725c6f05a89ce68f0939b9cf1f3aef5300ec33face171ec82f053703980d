@@ -1,0 +1,48 @@
+import { Component, computed, signal } from '@angular/core';
+import { Item, add, change, remove, total, wanted } from '../lib/basket';
+
+@Component({
+  selector: 'app-root',
+  template: `
+    <div data-app>
+      <input data-new [value]="draft()" (input)="draft.set($any($event.target).value)" />
+      <button data-add (click)="addItem()">Add</button>
+      <button data-only-wanted (click)="onlyWanted.set(!onlyWanted())">Only what is wanted</button>
+      <ul>
+        @for (item of shown(); track item.id) {
+          <li data-row>
+            <span data-name>{{ item.name }}</span>
+            <span data-qty>{{ item.qty }}</span>
+            <button data-more (click)="change(item.id, 1)">More</button>
+            <button data-less (click)="change(item.id, -1)">Fewer</button>
+            <button data-remove (click)="removeItem(item.id)">Take out</button>
+          </li>
+        }
+      </ul>
+      <span data-total>{{ total() }}</span>
+    </div>
+  `,
+})
+export class App {
+  protected readonly items = signal<Item[]>([]);
+  protected readonly draft = signal('');
+  protected readonly onlyWanted = signal(false);
+  protected readonly shown = computed(() =>
+    this.onlyWanted() ? wanted(this.items()) : this.items(),
+  );
+  protected readonly total = computed(() => total(this.items()));
+
+  protected addItem() {
+    if (this.draft().trim() === '') return;
+    this.items.update((l) => add(l, this.draft()));
+    this.draft.set('');
+  }
+
+  protected change(id: string, by: number) {
+    this.items.update((l) => change(l, id, by));
+  }
+
+  protected removeItem(id: string) {
+    this.items.update((l) => remove(l, id));
+  }
+}

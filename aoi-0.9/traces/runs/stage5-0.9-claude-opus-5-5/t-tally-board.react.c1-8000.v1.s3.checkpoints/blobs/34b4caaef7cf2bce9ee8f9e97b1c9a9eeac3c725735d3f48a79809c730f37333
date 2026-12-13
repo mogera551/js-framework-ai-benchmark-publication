@@ -1,0 +1,35 @@
+import { useState } from 'react'
+import { START, bump, reset, total, type Tally } from './lib/tally'
+
+export default function TallyBoard() {
+  const [tallies, setTallies] = useState<Tally[]>(START)
+  const sum = total(tallies)
+
+  return (
+    <div data-app>
+      <ul>
+        {tallies.map((t) => (
+          <li data-row key={t.id}>
+            <span data-label>{t.label}</span>{' '}
+            <span data-count>{t.count}</span>{' '}
+            <button
+              type="button"
+              data-bump
+              onClick={() => setTallies((list) => bump(list, t.id))}
+            >
+              Count
+            </button>
+          </li>
+        ))}
+      </ul>
+      Total: <span data-total>{sum}</span>{' '}
+      <button
+        type="button"
+        data-reset
+        onClick={() => setTallies((list) => reset(list))}
+      >
+        Start again
+      </button>
+    </div>
+  )
+}

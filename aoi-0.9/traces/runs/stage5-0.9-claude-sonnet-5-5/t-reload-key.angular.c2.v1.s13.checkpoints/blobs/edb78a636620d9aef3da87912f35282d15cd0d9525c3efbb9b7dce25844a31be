@@ -1,0 +1,56 @@
+import { Component, signal } from '@angular/core';
+import { loadItems, Item } from '../lib/api';
+
+@Component({
+  selector: 'app-root',
+  template: `
+    <div data-app>
+      <button data-open (click)="open()">Open</button>
+      <span data-asked>{{ asked() }}</span>
+      <span data-state>{{ state() }}</span>
+      @if (isOpen()) {
+        <div data-panel>
+          <button data-close (click)="close()">Close</button>
+          <ul>
+            @for (item of items(); track item.id) {
+              <li data-row>{{ item.label }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  `,
+  host: { '(document:keydown)': 'onKey($event)' },
+})
+export class App {
+  protected readonly isOpen = signal(false);
+  protected readonly asked = signal(0);
+  protected readonly state = signal<'idle' | 'loading' | 'ready'>('idle');
+  protected readonly items = signal<Item[]>([]);
+  private token = 0;
+
+  protected open(): void {
+    if (this.isOpen()) return;
+    this.isOpen.set(true);
+    this.ask();
+  }
+
+  protected close(): void {
+    this.isOpen.set(false);
+  }
+
+  protected onKey(e: KeyboardEvent): void {
+    if (e.key === 'r' && this.isOpen()) this.ask();
+  }
+
+  private ask(): void {
+    const mine = ++this.token;
+    this.asked.update((n) => n + 1);
+    this.state.set('loading');
+    loadItems().then((list) => {
+      if (mine !== this.token) return;
+      this.items.set(list);
+      this.state.set('ready');
+    });
+  }
+}

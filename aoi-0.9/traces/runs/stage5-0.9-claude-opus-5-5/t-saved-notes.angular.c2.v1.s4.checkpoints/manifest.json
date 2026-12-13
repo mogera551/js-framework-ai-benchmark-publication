@@ -1,0 +1,41 @@
+{
+  "schema": "aoi-checkpoint-trees/0.1",
+  "_what": "One entry per run.end checkpoint, in order: the files of the tree that differ from the starting tree (path to the sha256 of its bytes, under blobs/), taken before the harness built it, and the starting paths it no longer holds. 'start' gives the starting side of every path an entry changed or deleted. §2.2's evidential test reads these; the trace's evidential is true on every checkpoint until scoring computes it (audit §255).",
+  "trace": "t-saved-notes.angular.c2.v1.s4.json",
+  "start_files": 24,
+  "start": {
+    "src/app/app.spec.ts": "48c1473c200f1afcac09e53fcbe7d3a1c8ee7372f4a22429a7e87734233c7847",
+    "src/app/app.ts": "12424b7e82b2158c13822e4503aa5bb2db568327795a47510c77ce0723aa1c49",
+    "src/lib/notes.ts": "a8414a9305a1cd9e6e2be106efbd0765b937b8ae50045ef1566f98ab4eb05c89"
+  },
+  "checkpoints": [
+    {
+      "index": 1,
+      "kind": "hint",
+      "changed": {},
+      "deleted": []
+    },
+    {
+      "index": 2,
+      "kind": "submission",
+      "changed": {
+        "src/app/app.spec.ts": "96249dd12ca56318e114bf50c0c780f4b170279225edcedf0a1a3bcf3c63a347",
+        "src/app/app.ts": "a4fe345ffd689998d129b18229cd47fedf9b38d8c6ba1757c801bdd1b2e95ffd",
+        "src/app/saved-notes.ts": "768cedfde02b349366a7ab08da4823c955fced7325e5a8536d764fce559aa84f",
+        "src/lib/notes.ts": "adb74889c3c1a43214b758ead7e70bc7de10890ed7a2603e3fd6f8ff09239b4a"
+      },
+      "deleted": []
+    },
+    {
+      "index": 3,
+      "kind": "run_end",
+      "changed": {
+        "src/app/app.spec.ts": "96249dd12ca56318e114bf50c0c780f4b170279225edcedf0a1a3bcf3c63a347",
+        "src/app/app.ts": "a4fe345ffd689998d129b18229cd47fedf9b38d8c6ba1757c801bdd1b2e95ffd",
+        "src/app/saved-notes.ts": "768cedfde02b349366a7ab08da4823c955fced7325e5a8536d764fce559aa84f",
+        "src/lib/notes.ts": "adb74889c3c1a43214b758ead7e70bc7de10890ed7a2603e3fd6f8ff09239b4a"
+      },
+      "deleted": []
+    }
+  ]
+}

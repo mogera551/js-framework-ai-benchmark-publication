@@ -1,0 +1,140 @@
+{
+  "schema": "aoi-trace/0.7",
+  "run": {
+    "index_version": "AOI@2026-12",
+    "task": {
+      "id": "t-note-list",
+      "version": "0.6",
+      "variant": "public"
+    },
+    "framework": {
+      "name": "svelte",
+      "version": "5.56.10"
+    },
+    "model": {
+      "name": "claude-sonnet-5-5",
+      "version": "claude-sonnet-5-5"
+    },
+    "components": {
+      "harness": "harness@e1c207775371fdf6",
+      "corpus": "sealed@6fb61f8e16cfbead adversarial@edfcb93cef5ac4a7 c-mix@8cfd6795b6668956",
+      "retriever": "6e6f2469529678d6",
+      "catalog": "catalog@ae7844876bccf164 angular@20.3.29+react@19.2.8+solid@1.9.15+svelte@5.56.10+vue@3.5.41",
+      "tasks": "tasks@cf2c85b9a402e192",
+      "weights": "weights@820e3c287b76b388 excluded@893bb9c4cee2f9dd",
+      "registry": "registry@ef3852f8a1966801",
+      "judge": "2b6794a45f33a0d6",
+      "tokenizer": "3e3644762e322beb",
+      "mode": "documented default development configuration (§3.6); scaffold svelte@17bdc4cf34a729bd"
+    },
+    "condition": {
+      "tau": 32000,
+      "pull": "none"
+    },
+    "prompt_variant": "v1",
+    "seed": 14,
+    "trial": 14,
+    "knobs": {
+      "n_sub": 10,
+      "N_stall": 3,
+      "N_idle": 10,
+      "run_limit": {
+        "wall_clock": 60,
+        "tokens": 920100,
+        "tool_calls": 600
+      }
+    }
+  },
+  "events": [
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "e57165045db378d2"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "1e1270da740e81dd"
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/lib/NoteList.svelte",
+        "src/routes/+page.svelte"
+      ],
+      "tokens_out": 229
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 1,
+      "tree_hash": "cc3b72168a2d9463fcf56a306710a277e0ce5e0d15ddab8bc25b7c3cdef1edb1",
+      "files": [
+        ".gitignore",
+        ".npmrc",
+        ".vscode/extensions.json",
+        "package-lock.json",
+        "package.json",
+        "src/app.d.ts",
+        "src/app.html",
+        "src/lib/NoteList.svelte",
+        "src/lib/assets/favicon.svg",
+        "src/lib/index.ts",
+        "src/routes/+layout.svelte",
+        "src/routes/+page.svelte",
+        "tsconfig.json",
+        "vite.config.ts"
+      ]
+    },
+    {
+      "type": "exec.build",
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 1,
+      "core": [
+        {
+          "test_id": "rows render in order, with the labels the list gives",
+          "passed": true
+        },
+        {
+          "test_id": "a note typed into a row reads back from that row",
+          "passed": true
+        },
+        {
+          "test_id": "a note follows its item across a reorder",
+          "passed": true
+        },
+        {
+          "test_id": "removing a row leaves the other rows’ notes alone",
+          "passed": true
+        }
+      ],
+      "new_regressions": [],
+      "green": true
+    },
+    {
+      "type": "run.end",
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "checkpoints": [
+        {
+          "kind": "submission",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "run_end",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        }
+      ]
+    }
+  ]
+}

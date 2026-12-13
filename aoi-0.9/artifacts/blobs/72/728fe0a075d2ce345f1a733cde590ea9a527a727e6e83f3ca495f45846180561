@@ -1,0 +1,7 @@
+import ShoutBox from './ShoutBox.tsx'
+
+function App() {
+  return <ShoutBox />
+}
+
+export default App

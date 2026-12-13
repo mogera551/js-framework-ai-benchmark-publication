@@ -1,0 +1,53 @@
+import { Component, signal } from '@angular/core';
+import { Note, addNote, parse, removeNote, serialise } from '../lib/notes';
+import { read, write } from '../lib/store';
+
+export const UNREADABLE = 'the saved notes could not be read';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.html',
+  styleUrl: './app.css',
+})
+export class App {
+  protected readonly notes = signal<Note[]>([]);
+  protected readonly draft = signal('');
+  protected readonly status = signal('ready');
+
+  protected onInput(event: Event): void {
+    this.draft.set((event.target as HTMLInputElement).value);
+  }
+
+  protected add(input: HTMLInputElement): void {
+    const text = input.value;
+    this.draft.set(text);
+    if (text.trim() === '') return;
+    this.notes.update((list) => addNote(list, text));
+    this.draft.set('');
+    input.value = '';
+  }
+
+  protected remove(id: string): void {
+    this.notes.update((list) => removeNote(list, id));
+  }
+
+  protected save(): void {
+    write(serialise(this.notes()));
+    this.status.set('saved');
+  }
+
+  protected load(): void {
+    let loaded: Note[] | null;
+    try {
+      loaded = parse(read());
+    } catch {
+      loaded = null;
+    }
+    if (loaded === null) {
+      this.status.set(UNREADABLE);
+      return;
+    }
+    this.notes.set(loaded);
+    this.status.set('loaded');
+  }
+}

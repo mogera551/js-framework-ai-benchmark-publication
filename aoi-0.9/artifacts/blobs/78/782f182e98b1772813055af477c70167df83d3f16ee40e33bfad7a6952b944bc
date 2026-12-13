@@ -1,0 +1,67 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  it('should create the app', () => {
+    const fixture = TestBed.createComponent(App);
+    const app = fixture.componentInstance;
+    expect(app).toBeTruthy();
+  });
+
+  it('should render title', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, app');
+  });
+
+  function noteOf(root: HTMLElement, id: string): string {
+    const input = root.querySelector(
+      `[data-row][data-row-id="${id}"] [data-note]`,
+    ) as HTMLInputElement;
+    return input.value;
+  }
+
+  function type(root: HTMLElement, id: string, value: string): void {
+    const input = root.querySelector(
+      `[data-row][data-row-id="${id}"] [data-note]`,
+    ) as HTMLInputElement;
+    input.value = value;
+    input.dispatchEvent(new Event('input'));
+  }
+
+  it('keeps notes with their items across reverse and remove', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const labels = () =>
+      Array.from(root.querySelectorAll('[data-app] [data-row] [data-label]')).map(
+        (e) => e.textContent?.trim(),
+      );
+    expect(labels()).toEqual(['Apple', 'Banana', 'Cherry']);
+
+    type(root, 'a', 'red');
+    type(root, 'b', 'yellow');
+    type(root, 'c', 'dark');
+    fixture.detectChanges();
+
+    (root.querySelector('[data-reorder]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(labels()).toEqual(['Cherry', 'Banana', 'Apple']);
+    expect(noteOf(root, 'a')).toBe('red');
+    expect(noteOf(root, 'b')).toBe('yellow');
+    expect(noteOf(root, 'c')).toBe('dark');
+
+    (root.querySelector('[data-remove][data-remove-id="b"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(labels()).toEqual(['Cherry', 'Apple']);
+    expect(noteOf(root, 'a')).toBe('red');
+    expect(noteOf(root, 'c')).toBe('dark');
+  });
+});

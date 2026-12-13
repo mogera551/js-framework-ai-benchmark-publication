@@ -1,0 +1,68 @@
+// The board and the four ways it changes. No framework anywhere in this file.
+//
+// Every one of these takes a board and gives back another. None of them touches
+// the one it was given, which is what makes a history of them possible at all:
+// a change that edited the board in place would leave nothing to go back to.
+
+export type Card = { id: string; text: string; over: boolean };
+export type Board = { cards: Card[]; issued: number };
+
+export function empty(): Board {
+  return { cards: [], issued: 0 };
+}
+
+export function add(board: Board, text: string): Board {
+  const trimmed = text.trim();
+  if (trimmed === '') return board;
+  const issued = board.issued + 1;
+  return { cards: [...board.cards, { id: String(issued), text: trimmed, over: false }], issued };
+}
+
+export function rename(board: Board, id: string, text: string): Board {
+  const trimmed = text.trim();
+  if (trimmed === '') return board;
+  return { ...board, cards: board.cards.map((c) => (c.id === id ? { ...c, text: trimmed } : c)) };
+}
+
+export function remove(board: Board, id: string): Board {
+  return { ...board, cards: board.cards.filter((c) => c.id !== id) };
+}
+
+export function turn(board: Board, id: string): Board {
+  return { ...board, cards: board.cards.map((c) => (c.id === id ? { ...c, over: !c.over } : c)) };
+}
+
+// What has happened: boards before this one, this one, boards that could be done again.
+export type History = { past: Board[]; present: Board; future: Board[] };
+
+export function begin(board: Board = empty()): History {
+  return { past: [], present: board, future: [] };
+}
+
+// Make a change. A change that changes nothing is not recorded.
+// A real change forgets whatever could have been done again.
+export function commit(history: History, next: Board): History {
+  if (next === history.present) return history;
+  return { past: [...history.past, history.present], present: next, future: [] };
+}
+
+export function canUndo(history: History): boolean {
+  return history.past.length > 0;
+}
+
+export function canRedo(history: History): boolean {
+  return history.future.length > 0;
+}
+
+export function undo(history: History): History {
+  if (history.past.length === 0) return history;
+  const past = history.past.slice(0, -1);
+  const previous = history.past[history.past.length - 1];
+  return { past, present: previous, future: [history.present, ...history.future] };
+}
+
+export function redo(history: History): History {
+  if (history.future.length === 0) return history;
+  const [next, ...future] = history.future;
+  return { past: [...history.past, history.present], present: next, future };
+}

@@ -1,0 +1,35 @@
+import { Component, computed, signal } from '@angular/core';
+
+@Component({
+  selector: 'app-shout-box',
+  template: `
+    <div data-app>
+      <input
+        data-message
+        type="text"
+        aria-label="Message"
+        [value]="message()"
+        (input)="onInput($event)"
+      />
+      <span data-count>{{ count() }}</span>
+      <button type="button" data-shout (click)="shout()">Shout</button>
+      <button type="button" data-clear (click)="clear()">Clear</button>
+    </div>
+  `,
+})
+export class ShoutBox {
+  readonly message = signal('');
+  readonly count = computed(() => this.message().length);
+
+  onInput(event: Event): void {
+    this.message.set((event.target as HTMLInputElement).value);
+  }
+
+  shout(): void {
+    this.message.update((m) => m.toUpperCase());
+  }
+
+  clear(): void {
+    this.message.set('');
+  }
+}

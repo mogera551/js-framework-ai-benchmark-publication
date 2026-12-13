@@ -1,0 +1,59 @@
+import { createSignal, createMemo, For } from 'solid-js'
+import { add, change, remove, wanted, total, type Item } from './lib/basket'
+
+export default function Basket() {
+  const [items, setItems] = createSignal<Item[]>([])
+  const [text, setText] = createSignal('')
+  const [only, setOnly] = createSignal(false)
+  let nextId = 1
+
+  const shown = createMemo(() => (only() ? wanted(items()) : items()))
+  const ids = createMemo(() => shown().map((i) => i.id))
+  const sum = createMemo(() => total(items()))
+  const find = (id: string) => items().find((i) => i.id === id)
+
+  const onAdd = () => {
+    if (text().trim() === '') return
+    const id = 'item-' + nextId++
+    const next = add(items(), text())
+    next[next.length - 1] = { ...next[next.length - 1], id }
+    setItems(next)
+    setText('')
+  }
+
+  return (
+    <div data-app>
+      <input
+        data-new
+        value={text()}
+        onInput={(e) => setText(e.currentTarget.value)}
+      />
+      <button data-add onClick={onAdd}>
+        Add
+      </button>
+      <button data-only-wanted onClick={() => setOnly(!only())}>
+        Only what is wanted
+      </button>
+      <ul>
+        <For each={ids()}>
+          {(id) => (
+            <li data-row>
+              <span data-name>{find(id)?.name}</span>
+              <span data-qty>{find(id)?.qty}</span>
+              <button data-more onClick={() => setItems(change(items(), id, 1))}>
+                More
+              </button>
+              <button data-less onClick={() => setItems(change(items(), id, -1))}>
+                Fewer
+              </button>
+              <button data-remove onClick={() => setItems(remove(items(), id))}>
+                Take out
+              </button>
+            </li>
+          )}
+        </For>
+      </ul>
+      <span data-total>{sum()}</span>
+    </div>
+  )
+}

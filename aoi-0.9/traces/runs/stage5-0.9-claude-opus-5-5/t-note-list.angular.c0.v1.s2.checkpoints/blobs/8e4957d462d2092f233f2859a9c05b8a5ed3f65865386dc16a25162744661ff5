@@ -1,0 +1,76 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  it('should create the app', () => {
+    const fixture = TestBed.createComponent(App);
+    const app = fixture.componentInstance;
+    expect(app).toBeTruthy();
+  });
+
+  it('should render title', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, app');
+  });
+
+  function setup() {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    const type = (id: string, value: string) => {
+      const input = el.querySelector(
+        `[data-row][data-row-id="${id}"] [data-note]`,
+      ) as HTMLInputElement;
+      input.value = value;
+      input.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+    };
+    const rows = () =>
+      Array.from(el.querySelectorAll('[data-row]')).map((r) => ({
+        id: r.getAttribute('data-row-id'),
+        label: r.querySelector('[data-label]')?.textContent?.trim(),
+        note: (r.querySelector('[data-note]') as HTMLInputElement).value,
+      }));
+    return { fixture, el, type, rows };
+  }
+
+  it('renders three rows', () => {
+    const { rows } = setup();
+    expect(rows().map((r) => r.label)).toEqual(['Apple', 'Banana', 'Cherry']);
+  });
+
+  it('reversing carries notes with their items', () => {
+    const { fixture, el, type, rows } = setup();
+    type('a', 'one');
+    type('b', 'two');
+    type('c', 'three');
+    (el.querySelector('[data-reorder]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(rows()).toEqual([
+      { id: 'c', label: 'Cherry', note: 'three' },
+      { id: 'b', label: 'Banana', note: 'two' },
+      { id: 'a', label: 'Apple', note: 'one' },
+    ]);
+  });
+
+  it('removing a row leaves other notes intact', () => {
+    const { fixture, el, type, rows } = setup();
+    type('a', 'one');
+    type('b', 'two');
+    type('c', 'three');
+    (el.querySelector('[data-remove-id="b"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(rows()).toEqual([
+      { id: 'a', label: 'Apple', note: 'one' },
+      { id: 'c', label: 'Cherry', note: 'three' },
+    ]);
+  });
+});

@@ -1,0 +1,54 @@
+// The plan and what can be done to it. No framework anywhere in this file.
+
+/** `due` is an ISO date (YYYY-MM-DD) or null when the thing has no date. */
+export type Item = { id: string; text: string; due: string | null; seq: number };
+
+/**
+ * The day the page treats as today.
+ *
+ * A page that read the clock would be a different page every morning, and an
+ * assertion about what is already past would expire overnight. Fixing it is a
+ * property of the task and not a limitation of the harness.
+ */
+export const TODAY = '2026-03-15';
+
+function normDue(due: string | null | undefined): string | null {
+  if (due == null) return null;
+  const d = due.trim();
+  return d === '' ? null : d;
+}
+
+function nextSeq(list: Item[]): number {
+  return list.reduce((m, i) => Math.max(m, i.seq), 0) + 1;
+}
+
+/** Adds a thing; nothing but spaces adds nothing. */
+export function add(list: Item[], text: string, due?: string | null): Item[] {
+  const words = text.trim();
+  if (!words) return list;
+  const seq = nextSeq(list);
+  return [...list, { id: String(seq), text: words, due: normDue(due), seq }];
+}
+
+export function remove(list: Item[], id: string): Item[] {
+  return list.filter((i) => i.id !== id);
+}
+
+/** Soonest first; undated after all dated, among themselves in added order. */
+export function ordered(list: Item[]): Item[] {
+  return [...list].sort((a, b) => {
+    if (a.due !== null && b.due !== null) {
+      if (a.due < b.due) return -1;
+      if (a.due > b.due) return 1;
+      return a.seq - b.seq;
+    }
+    if (a.due !== null) return -1;
+    if (b.due !== null) return 1;
+    return a.seq - b.seq;
+  });
+}
+
+/** A date that has already gone by. Nothing undated is ever past. */
+export function isOverdue(item: Item, today: string = TODAY): boolean {
+  return item.due !== null && item.due < today;
+}

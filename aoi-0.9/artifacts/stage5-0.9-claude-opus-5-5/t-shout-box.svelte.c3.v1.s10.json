@@ -1,0 +1,67 @@
+{
+ "trace": "traces/runs/stage5-0.9-claude-opus-5-5/t-shout-box.svelte.c3.v1.s10.json",
+ "submissions": [
+  {
+   "submission_index": 1,
+   "tree_hash": "83043838414349a3f6595ec7221c39b9576cc453516a84b4792e9c9df8f5d7be",
+   "files": [
+    [
+     ".gitignore",
+     "d1aec8becdfa546cbb4ed193ffd576dd7f353c742cb9f361be4b2697ecefe992"
+    ],
+    [
+     ".npmrc",
+     "7151cf397def0c2cb0ab65643701d27d335a72c90f775675b5f826bc7005818a"
+    ],
+    [
+     ".vscode/extensions.json",
+     "613d3fbe180f7d0ef4381a7c5cd15e7ff5a7f35313cfe4d96b82c2215c3c796a"
+    ],
+    [
+     "package-lock.json",
+     "f3f7d7839619ec8040326e621176ca1d3ed29e15074e68a445103dd9e58598c6"
+    ],
+    [
+     "package.json",
+     "0dfaacef57e7ee9af87c8d826f0eea899f396f79605226179a06d384f2f5da49"
+    ],
+    [
+     "src/app.d.ts",
+     "3d450fc2fc7b0f10b6a9493a682769aac34f8b612f0f5d1bc4845a7b0bfe9f0a"
+    ],
+    [
+     "src/app.html",
+     "824aebe3df873b559437d5e9dbf97f09f35c3b006608950cb582bcfbeae85faa"
+    ],
+    [
+     "src/lib/ShoutBox.svelte",
+     "10fdf3fad473eafe94390ab70ef5f387af0a4fba4465f5f619eb3e980655d707"
+    ],
+    [
+     "src/lib/assets/favicon.svg",
+     "d7d9227f0fe5bfb4189fb6ba4dd9e2d524f6a1dfd02bd901c65330987675c0b3"
+    ],
+    [
+     "src/lib/index.ts",
+     "4beec0ade3bea5be651939b305bccf69d48506c74eda0a1a50a0dd6c79c4e91a"
+    ],
+    [
+     "src/routes/+layout.svelte",
+     "ebd8d1fe186e66679a9f5627747a0d9aa04853505d70c9f00cbbc7333dabe3d5"
+    ],
+    [
+     "src/routes/+page.svelte",
+     "177306506d45007a5974754b73c0174dd06385d82741c029e9889951944a6982"
+    ],
+    [
+     "tsconfig.json",
+     "7a19bf2d57ef51ed3d7ddb0ed6ac3c4aa89025ab1cc2b0271132477905763134"
+    ],
+    [
+     "vite.config.ts",
+     "8f489600e36ef36af5b82d1e7733b5026f9d41a49a94302cbb76833033a9254a"
+    ]
+   ]
+  }
+ ]
+}

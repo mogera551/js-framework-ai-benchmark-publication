@@ -1,0 +1,60 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  function setup() {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    return { fixture, el };
+  }
+
+  function type(fixture: any, el: HTMLElement, id: string, text: string) {
+    const input = el.querySelector(`[data-row-id="${id}"] [data-note]`) as HTMLInputElement;
+    input.value = text;
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+  }
+
+  function note(el: HTMLElement, id: string) {
+    return (el.querySelector(`[data-row-id="${id}"] [data-note]`) as HTMLInputElement).value;
+  }
+
+  it('renders three rows', () => {
+    const { el } = setup();
+    expect(el.querySelector('[data-app]')).toBeTruthy();
+    const labels = Array.from(el.querySelectorAll('[data-label]')).map((l) => l.textContent?.trim());
+    expect(labels).toEqual(['Apple', 'Banana', 'Cherry']);
+  });
+
+  it('keeps notes with items on reverse', () => {
+    const { fixture, el } = setup();
+    type(fixture, el, 'a', 'one');
+    type(fixture, el, 'c', 'three');
+    (el.querySelector('[data-reorder]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    const ids = Array.from(el.querySelectorAll('[data-row]')).map((r) => r.getAttribute('data-row-id'));
+    expect(ids).toEqual(['c', 'b', 'a']);
+    expect(note(el, 'a')).toBe('one');
+    expect(note(el, 'b')).toBe('');
+    expect(note(el, 'c')).toBe('three');
+  });
+
+  it('keeps other notes on remove', () => {
+    const { fixture, el } = setup();
+    type(fixture, el, 'a', 'one');
+    type(fixture, el, 'b', 'two');
+    type(fixture, el, 'c', 'three');
+    (el.querySelector('[data-remove-id="b"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(el.querySelectorAll('[data-row]').length).toBe(2);
+    expect(note(el, 'a')).toBe('one');
+    expect(note(el, 'c')).toBe('three');
+  });
+});

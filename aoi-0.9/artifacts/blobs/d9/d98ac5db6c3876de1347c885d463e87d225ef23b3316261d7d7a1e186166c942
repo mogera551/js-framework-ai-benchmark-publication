@@ -1,0 +1,68 @@
+import { useRef, useState } from 'react'
+import { add, change, wanted, total, type Item } from './lib/basket'
+
+// Each row carries its own React key, so rows stay distinct regardless of item ids.
+type Entry = { key: number; item: Item }
+
+export default function Basket() {
+  const [entries, setEntries] = useState<Entry[]>([])
+  const [text, setText] = useState('')
+  const [onlyWanted, setOnlyWanted] = useState(false)
+  const nextKey = useRef(1)
+
+  const wantedItems = new Set(wanted(entries.map((e) => e.item)))
+  const shown = onlyWanted ? entries.filter((e) => wantedItems.has(e.item)) : entries
+  const sum = total(entries.map((e) => e.item))
+
+  function handleAdd() {
+    if (text.trim() === '') return
+    const [item] = add([], text)
+    const key = nextKey.current++
+    setEntries((prev) => [...prev, { key, item }])
+    setText('')
+  }
+
+  function adjust(key: number, by: number) {
+    setEntries((prev) =>
+      prev.map((e) => (e.key === key ? { key: e.key, item: change([e.item], e.item.id, by)[0] } : e)),
+    )
+  }
+
+  function take(key: number) {
+    setEntries((prev) => prev.filter((e) => e.key !== key))
+  }
+
+  return (
+    <div data-app>
+      <input data-new value={text} onChange={(e) => setText(e.target.value)} />
+      <button data-add onClick={handleAdd}>
+        Add
+      </button>
+      <button
+        data-only-wanted
+        aria-pressed={onlyWanted}
+        onClick={() => setOnlyWanted((v) => !v)}
+      >
+        Only what is wanted
+      </button>
+      <ul>
+        {shown.map((e) => (
+          <li data-row key={e.key}>
+            <span data-name>{e.item.name}</span>
+            <span data-qty>{e.item.qty}</span>
+            <button data-more onClick={() => adjust(e.key, 1)}>
+              More
+            </button>
+            <button data-less onClick={() => adjust(e.key, -1)}>
+              Fewer
+            </button>
+            <button data-remove onClick={() => take(e.key)}>
+              Take out
+            </button>
+          </li>
+        ))}
+      </ul>
+      <span data-total>{sum}</span>
+    </div>
+  )
+}

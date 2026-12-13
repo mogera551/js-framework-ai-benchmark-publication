@@ -1,0 +1,67 @@
+// The notes and what can be done to them. No framework anywhere in this file.
+//
+// The logic lives here rather than in the component so that §4.5-d's pairs can
+// state ONE edit each: a transformation of this file lands identically in all
+// five editions.
+
+export type Note = { id: string; text: string };
+
+/** An id that no note on the list already carries. */
+function freshId(notes: Note[]): string {
+  const taken = new Set(notes.map((n) => n.id));
+  let i = notes.length + 1;
+  while (taken.has(String(i))) i++;
+  return String(i);
+}
+
+export function addNote(notes: Note[], text: string): Note[] {
+  const trimmed = text.trim();
+  if (trimmed === '') return notes;
+  return [...notes, { id: freshId(notes), text: trimmed }];
+}
+
+export function removeNote(notes: Note[], id: string): Note[] {
+  return notes.filter((n) => n.id !== id);
+}
+
+/** What goes into the store. */
+export function serialise(notes: Note[]): string {
+  return JSON.stringify(notes.map((n) => ({ id: n.id, text: n.text })));
+}
+
+/**
+ * What comes out of it — or null, where what came out is not notes.
+ *
+ * A store outlives the version that wrote it, so what is in it is not always
+ * what this page would have written. An empty store is not a failure: it is a
+ * page that has saved nothing yet.
+ */
+export function parse(raw: string | null | undefined): Note[] | null {
+  if (raw === null || raw === undefined) return [];
+  if (typeof raw !== 'string') return null;
+  if (raw.trim() === '') return [];
+  let held: unknown;
+  try {
+    held = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  if (!Array.isArray(held)) return null;
+  const ok = held.every((n) => n !== null && typeof n === 'object' && !Array.isArray(n)
+    && typeof (n as Note).id === 'string' && typeof (n as Note).text === 'string');
+  if (!ok) return null;
+  // Re-issue ids that repeat, so each note on the list can be taken off alone.
+  const out: Note[] = [];
+  const seen = new Set<string>();
+  for (const n of held as Note[]) {
+    let id = n.id;
+    if (seen.has(id)) {
+      let i = 1;
+      while (seen.has(`${n.id}-${i}`)) i++;
+      id = `${n.id}-${i}`;
+    }
+    seen.add(id);
+    out.push({ id, text: n.text });
+  }
+  return out;
+}

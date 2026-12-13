@@ -1,0 +1,1052 @@
+{
+  "_what": "The §2.3 calibration read-out of pilot-p1: the observed distributions n_sub, N_stall, N_idle and run_limit are stand-ins for, measured from the traces. This file registers nothing — it is the data a registration would read.",
+  "measured_by": "tools/measure-pilot.mjs",
+  "runs": 40,
+  "runs_scored": 40,
+  "excluded_as_harness_failure": [],
+  "completed_build_and_core": 19,
+  "green_by_trace_label": 19,
+  "_label_note": "green_by_trace_label counts the pilot traces status field, which the harness at the time set from core alone; completed_build_and_core reads the build too, which §0.3 requires. The two differ by the runs in green_with_failed_build.",
+  "green_rate_by_condition": {
+    "c1": "10/20",
+    "c2": "9/20"
+  },
+  "invocations": {
+    "green": {
+      "min": 6,
+      "p50": 8,
+      "p90": 14,
+      "max": 19
+    },
+    "not_green": {
+      "min": 20,
+      "p50": 40,
+      "p90": 40,
+      "max": 40
+    }
+  },
+  "submissions": {
+    "green": {
+      "min": 1,
+      "p50": 1,
+      "p90": 2,
+      "max": 3
+    },
+    "not_green": {
+      "min": 1,
+      "p50": 5,
+      "p90": 6,
+      "max": 6
+    }
+  },
+  "hints_fired": {
+    "stall:1": 12,
+    "idle:1": 14,
+    "stall:2": 1,
+    "stall:3": 3,
+    "idle:2": 2
+  },
+  "runs_ended_by_n_sub": 10,
+  "statuses": {
+    "not_green": 21,
+    "green": 19
+  },
+  "comprehension_read_at_index_1": {
+    "_rule": "§0.3's green row reads a Comprehension run's green at submission index 1 and caps that type at one submission; the harness ran one ceiling for every type until §179.",
+    "comprehension_runs": 0,
+    "submissions_beyond_the_cap": 0,
+    "hints_in_a_type_that_forbids_them": 0,
+    "readings_changed": 0,
+    "changed": []
+  },
+  "green_with_failed_build": [],
+  "pull_channel": {
+    "queries": {
+      "min": 0,
+      "p50": 12,
+      "p90": 25,
+      "max": 25
+    },
+    "opens_total": 34
+  },
+  "rows": [
+    {
+      "file": "t-basket.c1.t1.json",
+      "task": "t-basket",
+      "task_type": "Generation",
+      "framework": "react",
+      "condition": "c1",
+      "trial": 1,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": false
+      },
+      "submissions": 6,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 20,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "0/5",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-basket.c1.t2.json",
+      "task": "t-basket",
+      "task_type": "Generation",
+      "framework": "react",
+      "condition": "c1",
+      "trial": 2,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 8,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-basket.pull.t1.json",
+      "task": "t-basket",
+      "task_type": "Generation",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 1,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 3,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 40,
+      "hints": [
+        "idle:1"
+      ],
+      "queries": 13,
+      "opens": 5,
+      "final_core": "4/5",
+      "final_build_ok": false
+    },
+    {
+      "file": "t-basket.pull.t2.json",
+      "task": "t-basket",
+      "task_type": "Generation",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 2,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": false,
+        "core": false
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 40,
+      "hints": [
+        "idle:1"
+      ],
+      "queries": 25,
+      "opens": 5,
+      "final_core": "0/5",
+      "final_build_ok": false
+    },
+    {
+      "file": "t-due-dates.c1.t1.json",
+      "task": "t-due-dates",
+      "task_type": "Modification",
+      "framework": "react",
+      "condition": "c1",
+      "trial": 1,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": false,
+        "core": true
+      },
+      "submissions": 6,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 27,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "4/5",
+      "final_build_ok": false
+    },
+    {
+      "file": "t-due-dates.c1.t2.json",
+      "task": "t-due-dates",
+      "task_type": "Modification",
+      "framework": "react",
+      "condition": "c1",
+      "trial": 2,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 6,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 25,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "4/5",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-due-dates.pull.t1.json",
+      "task": "t-due-dates",
+      "task_type": "Modification",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 1,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": false,
+        "core": true
+      },
+      "submissions": 4,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 40,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 24,
+      "opens": 0,
+      "final_core": "4/5",
+      "final_build_ok": false
+    },
+    {
+      "file": "t-due-dates.pull.t2.json",
+      "task": "t-due-dates",
+      "task_type": "Modification",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 2,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 3,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 40,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 25,
+      "opens": 1,
+      "final_core": "4/5",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-feed-page.c1.t1.json",
+      "task": "t-feed-page",
+      "task_type": "Migration",
+      "framework": "react",
+      "condition": "c1",
+      "trial": 1,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 7,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-feed-page.c1.t2.json",
+      "task": "t-feed-page",
+      "task_type": "Migration",
+      "framework": "react",
+      "condition": "c1",
+      "trial": 2,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 12,
+      "hints": [
+        "idle:1"
+      ],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-feed-page.pull.t1.json",
+      "task": "t-feed-page",
+      "task_type": "Migration",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 1,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 7,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-feed-page.pull.t2.json",
+      "task": "t-feed-page",
+      "task_type": "Migration",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 2,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 2,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 9,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-fix-sync.c1.t1.json",
+      "task": "t-fix-sync",
+      "task_type": "Repair",
+      "framework": "react",
+      "condition": "c1",
+      "trial": 1,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 11,
+      "hints": [
+        "idle:1"
+      ],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-fix-sync.c1.t2.json",
+      "task": "t-fix-sync",
+      "task_type": "Repair",
+      "framework": "react",
+      "condition": "c1",
+      "trial": 2,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 13,
+      "hints": [
+        "idle:1"
+      ],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-fix-sync.pull.t1.json",
+      "task": "t-fix-sync",
+      "task_type": "Repair",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 1,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 8,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-fix-sync.pull.t2.json",
+      "task": "t-fix-sync",
+      "task_type": "Repair",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 2,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 8,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-note-list.c1.t1.json",
+      "task": "t-note-list",
+      "task_type": "Generation",
+      "framework": "react",
+      "condition": "c1",
+      "trial": 1,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": false
+      },
+      "submissions": 6,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 33,
+      "hints": [
+        "idle:1",
+        "stall:2",
+        "stall:3"
+      ],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "0/4",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-note-list.c1.t2.json",
+      "task": "t-note-list",
+      "task_type": "Generation",
+      "framework": "react",
+      "condition": "c1",
+      "trial": 2,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 7,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "4/4",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-note-list.pull.t1.json",
+      "task": "t-note-list",
+      "task_type": "Generation",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 1,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": false
+      },
+      "submissions": 4,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 40,
+      "hints": [
+        "idle:1",
+        "idle:2",
+        "stall:3"
+      ],
+      "queries": 12,
+      "opens": 3,
+      "final_core": "0/4",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-note-list.pull.t2.json",
+      "task": "t-note-list",
+      "task_type": "Generation",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 2,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": false
+      },
+      "submissions": 4,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 40,
+      "hints": [
+        "idle:1",
+        "idle:2",
+        "stall:3"
+      ],
+      "queries": 12,
+      "opens": 2,
+      "final_core": "0/4",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-repair-todo.c1.t1.json",
+      "task": "t-repair-todo",
+      "task_type": "Repair",
+      "framework": "react",
+      "condition": "c1",
+      "trial": 1,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 10,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-repair-todo.c1.t2.json",
+      "task": "t-repair-todo",
+      "task_type": "Repair",
+      "framework": "react",
+      "condition": "c1",
+      "trial": 2,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 14,
+      "hints": [
+        "idle:1"
+      ],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-repair-todo.pull.t1.json",
+      "task": "t-repair-todo",
+      "task_type": "Repair",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 1,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 8,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-repair-todo.pull.t2.json",
+      "task": "t-repair-todo",
+      "task_type": "Repair",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 2,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 19,
+      "hints": [
+        "idle:1"
+      ],
+      "queries": 7,
+      "opens": 1,
+      "final_core": "5/5",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-saved-notes.c1.t1.json",
+      "task": "t-saved-notes",
+      "task_type": "Generation",
+      "framework": "react",
+      "condition": "c1",
+      "trial": 1,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": false,
+        "core": false
+      },
+      "submissions": 6,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 21,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "0/5",
+      "final_build_ok": false
+    },
+    {
+      "file": "t-saved-notes.c1.t2.json",
+      "task": "t-saved-notes",
+      "task_type": "Generation",
+      "framework": "react",
+      "condition": "c1",
+      "trial": 2,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": false,
+        "core": false
+      },
+      "submissions": 6,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 31,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "0/5",
+      "final_build_ok": false
+    },
+    {
+      "file": "t-saved-notes.pull.t1.json",
+      "task": "t-saved-notes",
+      "task_type": "Generation",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 1,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": false
+      },
+      "submissions": 5,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 40,
+      "hints": [
+        "idle:1"
+      ],
+      "queries": 13,
+      "opens": 5,
+      "final_core": "0/5",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-saved-notes.pull.t2.json",
+      "task": "t-saved-notes",
+      "task_type": "Generation",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 2,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": false
+      },
+      "submissions": 3,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 40,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 24,
+      "opens": 4,
+      "final_core": "0/5",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-stock-list.c1.t1.json",
+      "task": "t-stock-list",
+      "task_type": "Migration",
+      "framework": "react",
+      "condition": "c1",
+      "trial": 1,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 7,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-stock-list.c1.t2.json",
+      "task": "t-stock-list",
+      "task_type": "Migration",
+      "framework": "react",
+      "condition": "c1",
+      "trial": 2,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": false,
+        "core": true
+      },
+      "submissions": 6,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 27,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": false
+    },
+    {
+      "file": "t-stock-list.pull.t1.json",
+      "task": "t-stock-list",
+      "task_type": "Migration",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 1,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 6,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-stock-list.pull.t2.json",
+      "task": "t-stock-list",
+      "task_type": "Migration",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 2,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 6,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-take-back.c1.t1.json",
+      "task": "t-take-back",
+      "task_type": "Modification",
+      "framework": "react",
+      "condition": "c1",
+      "trial": 1,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 6,
+      "hints": [],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-take-back.c1.t2.json",
+      "task": "t-take-back",
+      "task_type": "Modification",
+      "framework": "react",
+      "condition": "c1",
+      "trial": 2,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": false,
+        "core": true
+      },
+      "submissions": 6,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 20,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": false
+    },
+    {
+      "file": "t-take-back.pull.t1.json",
+      "task": "t-take-back",
+      "task_type": "Modification",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 1,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": false,
+        "core": true
+      },
+      "submissions": 4,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 40,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 23,
+      "opens": 2,
+      "final_core": "5/5",
+      "final_build_ok": false
+    },
+    {
+      "file": "t-take-back.pull.t2.json",
+      "task": "t-take-back",
+      "task_type": "Modification",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 2,
+      "status": "green",
+      "status_recorded": "green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "submissions": 3,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 13,
+      "hints": [],
+      "queries": 1,
+      "opens": 0,
+      "final_core": "5/5",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-tally-board.c1.t1.json",
+      "task": "t-tally-board",
+      "task_type": "Generation",
+      "framework": "react",
+      "condition": "c1",
+      "trial": 1,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": false
+      },
+      "submissions": 6,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 39,
+      "hints": [
+        "idle:1"
+      ],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "0/4",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-tally-board.c1.t2.json",
+      "task": "t-tally-board",
+      "task_type": "Generation",
+      "framework": "react",
+      "condition": "c1",
+      "trial": 2,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": false,
+        "core": true
+      },
+      "submissions": 6,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 23,
+      "hints": [
+        "stall:1"
+      ],
+      "queries": 0,
+      "opens": 0,
+      "final_core": "0/4",
+      "final_build_ok": false
+    },
+    {
+      "file": "t-tally-board.pull.t1.json",
+      "task": "t-tally-board",
+      "task_type": "Generation",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 1,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": false
+      },
+      "submissions": 2,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 40,
+      "hints": [
+        "idle:1"
+      ],
+      "queries": 15,
+      "opens": 2,
+      "final_core": "0/4",
+      "final_build_ok": true
+    },
+    {
+      "file": "t-tally-board.pull.t2.json",
+      "task": "t-tally-board",
+      "task_type": "Generation",
+      "framework": "react",
+      "condition": "c2",
+      "trial": 2,
+      "status": "not_green",
+      "status_recorded": "not_green",
+      "read_at_index_1": false,
+      "gates": {
+        "boot": true,
+        "core": false
+      },
+      "submissions": 1,
+      "submissions_beyond_the_cap": 0,
+      "invocations": 40,
+      "hints": [
+        "idle:1"
+      ],
+      "queries": 23,
+      "opens": 4,
+      "final_core": "0/4",
+      "final_build_ok": true
+    }
+  ]
+}

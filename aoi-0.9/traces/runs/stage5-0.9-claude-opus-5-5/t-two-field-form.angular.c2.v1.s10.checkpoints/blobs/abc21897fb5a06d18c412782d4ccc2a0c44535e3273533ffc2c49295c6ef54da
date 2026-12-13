@@ -1,0 +1,55 @@
+import { Component, computed, signal } from '@angular/core';
+import { isValidName, parseQuantity } from './two-field-form';
+
+interface Row {
+  id: number;
+  label: string;
+}
+
+@Component({
+  selector: 'app-root',
+  template: `
+    <div data-app>
+      <input
+        data-name
+        aria-label="Name"
+        [value]="name()"
+        (input)="name.set($any($event.target).value)"
+        (change)="name.set($any($event.target).value)"
+      />
+      <input
+        data-quantity
+        aria-label="Quantity"
+        inputmode="numeric"
+        [value]="quantity()"
+        (input)="quantity.set($any($event.target).value)"
+        (change)="quantity.set($any($event.target).value)"
+      />
+      <button type="button" data-add [disabled]="!canAdd()" (click)="add()">Add</button>
+      <ul>
+        @for (row of rows(); track row.id) {
+          <li data-row><span data-label>{{ row.label }}</span></li>
+        }
+      </ul>
+    </div>
+  `,
+})
+export class App {
+  protected readonly name = signal('');
+  protected readonly quantity = signal('');
+  protected readonly rows = signal<Row[]>([]);
+  private nextId = 1;
+
+  protected readonly canAdd = computed(
+    () => isValidName(this.name()) && parseQuantity(this.quantity()) !== null,
+  );
+
+  protected add(): void {
+    const qty = parseQuantity(this.quantity());
+    if (!isValidName(this.name()) || qty === null) return;
+    const label = `${this.name().trim()} x${qty}`;
+    this.rows.update((r) => [...r, { id: this.nextId++, label }]);
+    this.name.set('');
+    this.quantity.set('');
+  }
+}

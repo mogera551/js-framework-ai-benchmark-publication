@@ -1,0 +1,61 @@
+import { Component, signal, computed } from '@angular/core';
+import { Item, add, change, remove, wanted, total } from '../lib/basket';
+
+@Component({
+  selector: 'app-root',
+  template: `
+    <div data-app>
+      <input data-new [value]="draft()" (input)="onInput($event)" />
+      <button data-add (click)="addItem()">Add</button>
+      <button data-only-wanted (click)="toggle()">Only what is wanted</button>
+      <ul>
+        @for (item of shown(); track item.id) {
+          <li data-row>
+            <span data-name>{{ item.name }}</span>
+            <span data-qty>{{ item.qty }}</span>
+            <button data-more (click)="bump(item.id, 1)">More</button>
+            <button data-less (click)="bump(item.id, -1)">Fewer</button>
+            <button data-remove (click)="take(item.id)">Take out</button>
+          </li>
+        }
+      </ul>
+      <span data-total>{{ totalQty() }}</span>
+    </div>
+  `,
+})
+export class App {
+  protected readonly items = signal<Item[]>([]);
+  protected readonly draft = signal('');
+  protected readonly only = signal(false);
+  private nextId = 1;
+
+  protected readonly shown = computed(() =>
+    this.only() ? wanted(this.items()) : this.items(),
+  );
+  protected readonly totalQty = computed(() => total(this.items()));
+
+  protected onInput(e: Event) {
+    this.draft.set((e.target as HTMLInputElement).value);
+  }
+
+  protected addItem() {
+    const name = this.draft();
+    if (name.trim() === '') return;
+    const next = add(this.items(), name);
+    next[next.length - 1] = { ...next[next.length - 1], id: 'n' + this.nextId++ };
+    this.items.set(next);
+    this.draft.set('');
+  }
+
+  protected toggle() {
+    this.only.update((v) => !v);
+  }
+
+  protected bump(id: string, by: number) {
+    this.items.set(change(this.items(), id, by));
+  }
+
+  protected take(id: string) {
+    this.items.set(remove(this.items(), id));
+  }
+}

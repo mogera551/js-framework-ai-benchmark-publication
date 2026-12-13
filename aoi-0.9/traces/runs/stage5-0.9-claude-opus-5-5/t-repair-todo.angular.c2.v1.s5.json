@@ -1,0 +1,317 @@
+{
+  "schema": "aoi-trace/0.7",
+  "run": {
+    "index_version": "AOI@2026-12",
+    "task": {
+      "id": "t-repair-todo",
+      "version": "0.6",
+      "variant": "public"
+    },
+    "framework": {
+      "name": "angular",
+      "version": "20.3.29"
+    },
+    "model": {
+      "name": "claude-opus-5-5",
+      "version": "claude-opus-5-5"
+    },
+    "components": {
+      "harness": "harness@e1c207775371fdf6",
+      "corpus": "sealed@6fb61f8e16cfbead adversarial@edfcb93cef5ac4a7 c-mix@8cfd6795b6668956",
+      "retriever": "6e6f2469529678d6",
+      "catalog": "catalog@ae7844876bccf164 angular@20.3.29+react@19.2.8+solid@1.9.15+svelte@5.56.10+vue@3.5.41",
+      "tasks": "tasks@cf2c85b9a402e192",
+      "weights": "weights@820e3c287b76b388 excluded@893bb9c4cee2f9dd",
+      "registry": "registry@ef3852f8a1966801",
+      "judge": "2b6794a45f33a0d6",
+      "tokenizer": "3e3644762e322beb",
+      "mode": "documented default development configuration (§3.6); scaffold angular@c6a107d9396a7b3b"
+    },
+    "condition": {
+      "tau": 0,
+      "pull": "clean"
+    },
+    "prompt_variant": "v1",
+    "seed": 5,
+    "trial": 5,
+    "knobs": {
+      "n_sub": 10,
+      "N_stall": 3,
+      "N_idle": 10,
+      "run_limit": {
+        "wall_clock": 60,
+        "tokens": 920100,
+        "tool_calls": 600
+      }
+    }
+  },
+  "events": [
+    {
+      "type": "inject.seed",
+      "inject_id": "i-01",
+      "kind": "api"
+    },
+    {
+      "type": "inject.seed",
+      "inject_id": "i-02",
+      "kind": "import"
+    },
+    {
+      "type": "inject.seed",
+      "inject_id": "i-03",
+      "kind": "state_update"
+    },
+    {
+      "type": "inject.seed",
+      "inject_id": "i-04",
+      "kind": "old_syntax"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "b41a0411cc56cb5e"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "62fe532e4c1b5b56"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "0ac51adb3432f633"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "548e3dda5acc043d"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "0dfc4fe9ea386e11"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "a30594a0f5502ec9"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "0564a74de9dc0a3d"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "18f0b78b713daf3f"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "bee3d094bd6c620b"
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/lib/todo.ts",
+        "src/lib/order.ts",
+        "src/lib/share.ts"
+      ],
+      "tokens_out": 288
+    },
+    {
+      "type": "hint.given",
+      "ladder_step": 1,
+      "kind": "idle"
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 1,
+      "tree_hash": "09fb724f7f9bd530b10029659a2fee30df18a9374a4af1b552b664fa306b10a0",
+      "files": [
+        ".editorconfig",
+        ".gitignore",
+        ".vscode/extensions.json",
+        ".vscode/launch.json",
+        ".vscode/tasks.json",
+        "README.md",
+        "TASK.md",
+        "angular.json",
+        "package-lock.json",
+        "package.json",
+        "public/favicon.ico",
+        "src/app/app.config.ts",
+        "src/app/app.css",
+        "src/app/app.html",
+        "src/app/app.routes.ts",
+        "src/app/app.spec.ts",
+        "src/app/app.ts",
+        "src/app/todo-list.ts",
+        "src/index.html",
+        "src/lib/label.ts",
+        "src/lib/lib.test.ts",
+        "src/lib/order.ts",
+        "src/lib/share.ts",
+        "src/lib/text.ts",
+        "src/lib/todo.ts",
+        "src/main.ts",
+        "src/styles.css",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "tsconfig.spec.json"
+      ]
+    },
+    {
+      "type": "exec.build",
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 1,
+      "core": [
+        {
+          "test_id": "an added item is shown with the text that was typed",
+          "passed": true
+        },
+        {
+          "test_id": "an item can be marked done and un-marked again",
+          "passed": true
+        },
+        {
+          "test_id": "turning the order round and back shows the list as it was",
+          "passed": true
+        },
+        {
+          "test_id": "the share link of an item encodes what needs encoding",
+          "passed": true
+        },
+        {
+          "test_id": "taking an item off the list leaves the others",
+          "passed": true
+        }
+      ],
+      "new_regressions": [],
+      "green": true
+    },
+    {
+      "type": "retrieval.query",
+      "query": "requirement todo list task"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@19.2.15/angular/angular/adev/src/content/reference/errors/NG0956.md",
+        "angular@20.3.29/angular/angular/adev/src/content/reference/errors/NG0956.md",
+        "react@18.3.1/reactjs/react.dev/src/content/learn/updating-arrays-in-state.md",
+        "react@19.2.8/reactjs/react.dev/src/content/learn/updating-arrays-in-state.md",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/useReducer.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "planted faults repair requirement not written in the prompt"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@20.3.29/angular/angular/adev/src/content/tools/cli/schematics-authoring.md",
+        "angular@19.2.15/angular/angular/adev/src/content/tools/cli/schematics-authoring.md",
+        "angular@19.2.15/angular/angular/adev/src/content/ecosystem/service-workers/communications.md",
+        "angular@20.3.29/angular/angular/adev/src/content/ecosystem/service-workers/communications.md",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/concepts/components/event-handlers.mdx"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "id generation unique ids after removal"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@19.2.15/angular/angular/adev/src/content/reference/errors/NG0912.md",
+        "angular@20.3.29/angular/angular/adev/src/content/reference/errors/NG0912.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/component-apis/create-unique-id.mdx",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/useId.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useId.md"
+      ]
+    },
+    {
+      "type": "doc.open",
+      "doc_id": "angular@20.3.29/angular/angular/adev/src/content/reference/errors/NG0956.md",
+      "version_tag": "angular@20.3.29",
+      "tokens": 480,
+      "scaffold": false
+    },
+    {
+      "type": "retrieval.query",
+      "query": "duplicate keys track expression @for"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@19.2.15/angular/angular/adev/src/content/reference/errors/NG0955.md",
+        "angular@20.3.29/angular/angular/adev/src/content/reference/errors/NG0955.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/98-reference/.generated/compile-errors.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/98-reference/.generated/client-errors.md",
+        "angular@19.2.15/angular/angular/adev/src/content/reference/errors/overview.md"
+      ]
+    },
+    {
+      "type": "doc.open",
+      "doc_id": "angular@20.3.29/angular/angular/adev/src/content/reference/errors/NG0955.md",
+      "version_tag": "angular@20.3.29",
+      "tokens": 323,
+      "scaffold": false
+    },
+    {
+      "type": "inject.localized",
+      "inject_id": "i-01",
+      "correct": true
+    },
+    {
+      "type": "inject.localized",
+      "inject_id": "i-02",
+      "correct": true
+    },
+    {
+      "type": "inject.localized",
+      "inject_id": "i-03",
+      "correct": true
+    },
+    {
+      "type": "inject.localized",
+      "inject_id": "i-04",
+      "correct": true
+    },
+    {
+      "type": "run.end",
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "checkpoints": [
+        {
+          "kind": "hint",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "submission",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "run_end",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        }
+      ]
+    }
+  ]
+}

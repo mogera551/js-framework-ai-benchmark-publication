@@ -1,0 +1,60 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  function setup() {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    const name = el.querySelector('[data-name]') as HTMLInputElement;
+    const qty = el.querySelector('[data-quantity]') as HTMLInputElement;
+    const add = el.querySelector('[data-add]') as HTMLButtonElement;
+    const type = (input: HTMLInputElement, v: string) => {
+      input.value = v;
+      input.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+    };
+    return { fixture, el, name, qty, add, type };
+  }
+
+  it('renders the form', () => {
+    const { el, add } = setup();
+    expect(el.querySelector('[data-app]')).toBeTruthy();
+    expect(add.disabled).toBe(true);
+  });
+
+  it('enables Add only with valid fields', () => {
+    const { name, qty, add, type } = setup();
+    type(name, '   ');
+    type(qty, '3');
+    expect(add.disabled).toBe(true);
+    type(name, 'Apple');
+    expect(add.disabled).toBe(false);
+    type(qty, '0');
+    expect(add.disabled).toBe(true);
+    type(qty, '1.5');
+    expect(add.disabled).toBe(true);
+    type(qty, '-2');
+    expect(add.disabled).toBe(true);
+  });
+
+  it('adds a row and clears fields', () => {
+    const { fixture, el, name, qty, add, type } = setup();
+    type(name, 'Apple');
+    type(qty, '3');
+    add.click();
+    fixture.detectChanges();
+    const rows = el.querySelectorAll('[data-row]');
+    expect(rows.length).toBe(1);
+    expect(rows[0].querySelector('[data-label]')?.textContent?.trim()).toBe('Apple x3');
+    expect(name.value).toBe('');
+    expect(qty.value).toBe('');
+    expect(add.disabled).toBe(true);
+  });
+});

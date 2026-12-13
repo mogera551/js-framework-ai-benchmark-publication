@@ -1,0 +1,54 @@
+import { Component, computed, signal } from '@angular/core';
+import { Item, add, change, remove, total, wanted } from '../lib/basket';
+
+@Component({
+  selector: 'app-basket',
+  template: `
+    <div data-app>
+      <input data-new [value]="draft()" (input)="draft.set($any($event.target).value)" (keydown.enter)="onAdd()" />
+      <button data-add type="button" (click)="onAdd()">Add</button>
+      <button data-only-wanted type="button" [attr.aria-pressed]="onlyWanted()" (click)="onlyWanted.set(!onlyWanted())">Only what is wanted</button>
+      <ul>
+        @for (item of shown(); track item.id) {
+          <li data-row>
+            <span data-name>{{ item.name }}</span>
+            <span data-qty>{{ item.qty }}</span>
+            <button data-more type="button" (click)="more(item.id)">More</button>
+            <button data-less type="button" (click)="less(item.id)">Fewer</button>
+            <button data-remove type="button" (click)="takeOut(item.id)">Take out</button>
+          </li>
+        }
+      </ul>
+      <span data-total>{{ sum() }}</span>
+    </div>
+  `,
+})
+export class Basket {
+  protected readonly items = signal<Item[]>([]);
+  protected readonly draft = signal('');
+  protected readonly onlyWanted = signal(false);
+
+  protected readonly shown = computed(() =>
+    this.onlyWanted() ? wanted(this.items()) : this.items(),
+  );
+  protected readonly sum = computed(() => total(this.items()));
+
+  protected onAdd(): void {
+    const name = this.draft();
+    if (name.trim() === '') return;
+    this.items.set(add(this.items(), name));
+    this.draft.set('');
+  }
+
+  protected more(id: string): void {
+    this.items.set(change(this.items(), id, 1));
+  }
+
+  protected less(id: string): void {
+    this.items.set(change(this.items(), id, -1));
+  }
+
+  protected takeOut(id: string): void {
+    this.items.set(remove(this.items(), id));
+  }
+}

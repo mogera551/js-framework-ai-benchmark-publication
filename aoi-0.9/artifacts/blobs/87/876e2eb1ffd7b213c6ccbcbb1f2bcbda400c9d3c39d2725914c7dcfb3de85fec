@@ -1,0 +1,57 @@
+// The board for solid.
+import { createSignal, For, Show, type JSX } from 'solid-js';
+import { add, empty, remove, rename, turn, type Board } from './lib/board';
+import { canRedo, canUndo, record, redo, start, undo, type History } from './lib/history';
+
+export function Board_(): JSX.Element {
+  const [history, setHistory] = createSignal<History<Board>>(start(empty()));
+  const [fresh, setFresh] = createSignal('');
+  const [status, setStatus] = createSignal('');
+
+  const board = () => history().present;
+
+  const change = (f: (was: Board) => Board) => {
+    setStatus('');
+    setHistory((h) => record(h, f(h.present)));
+  };
+
+  const takeBack = () => {
+    const h = history();
+    if (!canUndo(h)) {
+      setStatus('nothing to take back');
+      return;
+    }
+    setStatus('');
+    setHistory(undo(h));
+  };
+
+  const doAgain = () => {
+    const h = history();
+    setStatus('');
+    if (!canRedo(h)) return;
+    setHistory(redo(h));
+  };
+
+  return (
+    <div data-app>
+      <input data-new value={fresh()} onInput={(e) => setFresh(e.currentTarget.value)} />
+      <button data-add onClick={() => change((was) => add(was, fresh()))}>Add</button>
+      <button data-undo onClick={takeBack}>Take back</button>
+      <button data-redo onClick={doAgain}>Do again</button>
+      <span data-status>{status()}</span>
+      <ul>
+        <For each={board().cards}>{(card) => (
+          <li data-card>
+            <span data-text>{card.text}</span>
+            <Show when={card.over}><span data-over>turned</span></Show>
+            <button data-rename onClick={() => change((was) => rename(was, card.id, fresh()))}>Rename</button>
+            <button data-turn onClick={() => change((was) => turn(was, card.id))}>Turn</button>
+            <button data-remove onClick={() => change((was) => remove(was, card.id))}>Take off</button>
+          </li>
+        )}</For>
+      </ul>
+    </div>
+  );
+}
+
+export { Board_ as Board };

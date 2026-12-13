@@ -1,0 +1,42 @@
+import { useState } from 'react'
+
+export default function TwoFieldForm() {
+  const [name, setName] = useState('')
+  const [quantity, setQuantity] = useState('')
+  const [rows, setRows] = useState<{ name: string; qty: number }[]>([])
+
+  const q = quantity.trim()
+  const valid = name.trim() !== '' && /^\d+$/.test(q) && parseInt(q, 10) > 0
+
+  const add = () => {
+    if (!valid) return
+    setRows([...rows, { name: name.trim(), qty: parseInt(q, 10) }])
+    setName('')
+    setQuantity('')
+  }
+
+  return (
+    <div data-app>
+      <input
+        data-name
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
+      <input
+        data-quantity
+        value={quantity}
+        onChange={(e) => setQuantity(e.target.value)}
+      />
+      <button data-add type="button" disabled={!valid} onClick={add}>
+        Add
+      </button>
+      <ul>
+        {rows.map((r, i) => (
+          <li data-row key={i}>
+            <span data-label>{`${r.name} x${r.qty}`}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

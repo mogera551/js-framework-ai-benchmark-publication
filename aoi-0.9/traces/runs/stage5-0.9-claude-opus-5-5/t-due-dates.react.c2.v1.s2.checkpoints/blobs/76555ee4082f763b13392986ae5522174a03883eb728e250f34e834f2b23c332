@@ -1,0 +1,46 @@
+// The plan and what can be done to it. No framework anywhere in this file.
+
+export type Item = { id: string; text: string; due: string; seq: number };
+
+/**
+ * The day the page treats as today.
+ *
+ * A page that read the clock would be a different page every morning, and an
+ * assertion about what is already past would expire overnight. Fixing it is a
+ * property of the task and not a limitation of the harness.
+ */
+export const TODAY = '2026-03-15';
+
+function nextSeq(list: Item[]): number {
+  return list.reduce((m, i) => Math.max(m, i.seq), 0) + 1;
+}
+
+/** Adds a thing; blank text adds nothing. `due` is 'YYYY-MM-DD' or empty. */
+export function add(list: Item[], text: string, due: string = ''): Item[] {
+  const t = text.trim();
+  if (!t) return list;
+  const seq = nextSeq(list);
+  return [...list, { id: String(seq), text: t, due: (due ?? '').trim(), seq }];
+}
+
+export function remove(list: Item[], id: string): Item[] {
+  return list.filter((i) => i.id !== id);
+}
+
+/** Soonest first; undated after all dated; ties in the order added. */
+export function ordered(list: Item[]): Item[] {
+  return [...list].sort((a, b) => {
+    if (a.due && b.due) {
+      if (a.due < b.due) return -1;
+      if (a.due > b.due) return 1;
+      return a.seq - b.seq;
+    }
+    if (a.due && !b.due) return -1;
+    if (!a.due && b.due) return 1;
+    return a.seq - b.seq;
+  });
+}
+
+export function isOverdue(item: Item, today: string = TODAY): boolean {
+  return !!item.due && item.due < today;
+}

@@ -1,0 +1,94 @@
+import { Component, OnDestroy, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { inject } from '@angular/core';
+import { Item, loadItems } from '../lib/api';
+
+type PanelState = 'idle' | 'loading' | 'ready';
+
+@Component({
+  selector: 'app-reload-panel',
+  template: `
+    <div data-app>
+      <button data-open type="button" (click)="open()">Open</button>
+      <span data-asked>{{ asked() }}</span>
+      <span data-state>{{ state() }}</span>
+      @if (isOpen()) {
+        <div data-panel>
+          <button data-close type="button" (click)="close()">Close</button>
+          <ul>
+            @for (item of items(); track item.id) {
+              <li data-row>{{ item.label }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  `,
+})
+export class ReloadPanel implements OnDestroy {
+  private readonly doc = inject(DOCUMENT);
+
+  protected readonly asked = signal(0);
+  protected readonly state = signal<PanelState>('idle');
+  protected readonly isOpen = signal(false);
+  protected readonly items = signal<Item[]>([]);
+
+  private requestSeq = 0;
+  private destroyed = false;
+  private listening = false;
+
+  private readonly onKeydown = (event: KeyboardEvent) => {
+    if (!this.isOpen()) return;
+    if (event.key !== 'r') return;
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    this.fetch();
+  };
+
+  open(): void {
+    if (this.isOpen()) return;
+    this.isOpen.set(true);
+    this.listen();
+    this.fetch();
+  }
+
+  close(): void {
+    if (!this.isOpen()) return;
+    this.isOpen.set(false);
+    this.unlisten();
+  }
+
+  ngOnDestroy(): void {
+    this.destroyed = true;
+    this.unlisten();
+  }
+
+  private listen(): void {
+    if (this.listening) return;
+    this.doc.addEventListener('keydown', this.onKeydown);
+    this.listening = true;
+  }
+
+  private unlisten(): void {
+    if (!this.listening) return;
+    this.doc.removeEventListener('keydown', this.onKeydown);
+    this.listening = false;
+  }
+
+  private fetch(): void {
+    const seq = ++this.requestSeq;
+    this.asked.update((n) => n + 1);
+    this.state.set('loading');
+    loadItems().then(
+      (items) => {
+        if (this.destroyed || seq !== this.requestSeq) return;
+        this.items.set(items);
+        this.state.set('ready');
+      },
+      () => {
+        if (this.destroyed || seq !== this.requestSeq) return;
+        this.items.set([]);
+        this.state.set('ready');
+      },
+    );
+  }
+}
