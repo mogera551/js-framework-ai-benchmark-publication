@@ -23,4 +23,10 @@ Each set's README.md says what is in it, what is withheld and why, and where
 it departs from §2.4.
 
 The files are stored byte for byte (`.gitattributes` turns off line-ending
-conversion), so a checkout verifies on any platform.
+conversion), so a checkout verifies on any platform. The longest path is 172
+characters from the repository root, which passes Windows' 260-character limit
+under all but a short clone directory; on Windows, clone with long paths on:
+
+```
+git clone -c core.longpaths=true <this repository's URL>
+```
