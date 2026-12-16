@@ -1,0 +1,455 @@
+{
+  "schema": "aoi-trace/0.7",
+  "run": {
+    "index_version": "AOI@2026-12",
+    "task": {
+      "id": "t-repair-todo",
+      "version": "0.6",
+      "variant": "public"
+    },
+    "framework": {
+      "name": "solid",
+      "version": "1.9.15"
+    },
+    "model": {
+      "name": "claude-sonnet-5-5",
+      "version": "claude-sonnet-5-5"
+    },
+    "components": {
+      "harness": "harness@e1c207775371fdf6",
+      "corpus": "sealed@6fb61f8e16cfbead adversarial@edfcb93cef5ac4a7 c-mix@8cfd6795b6668956",
+      "retriever": "6e6f2469529678d6",
+      "catalog": "catalog@ae7844876bccf164 angular@20.3.29+react@19.2.8+solid@1.9.15+svelte@5.56.10+vue@3.5.41",
+      "tasks": "tasks@cf2c85b9a402e192",
+      "weights": "weights@820e3c287b76b388 excluded@893bb9c4cee2f9dd",
+      "registry": "registry@ef3852f8a1966801",
+      "judge": "2b6794a45f33a0d6",
+      "tokenizer": "3e3644762e322beb",
+      "mode": "documented default development configuration (§3.6); scaffold solid@7bc133838d2bcfb9"
+    },
+    "condition": {
+      "tau": 0,
+      "pull": "clean"
+    },
+    "prompt_variant": "v2",
+    "seed": 2,
+    "trial": 2,
+    "knobs": {
+      "n_sub": 10,
+      "N_stall": 3,
+      "N_idle": 10,
+      "run_limit": {
+        "wall_clock": 60,
+        "tokens": 920100,
+        "tool_calls": 600
+      }
+    }
+  },
+  "events": [
+    {
+      "type": "inject.seed",
+      "inject_id": "i-01",
+      "kind": "api"
+    },
+    {
+      "type": "inject.seed",
+      "inject_id": "i-02",
+      "kind": "import"
+    },
+    {
+      "type": "inject.seed",
+      "inject_id": "i-03",
+      "kind": "state_update"
+    },
+    {
+      "type": "inject.seed",
+      "inject_id": "i-04",
+      "kind": "old_syntax"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "8b287eda5e8316fc"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "26ad4b834941d9b1"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "7a33d4ebc23311c8"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "548e3dda5acc043d"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "b41a0411cc56cb5e"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "0dfc4fe9ea386e11"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "a30594a0f5502ec9"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "0ac51adb3432f633"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "62fe532e4c1b5b56"
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/lib/todo.ts",
+        "src/lib/order.ts",
+        "src/lib/share.ts"
+      ],
+      "tokens_out": 288
+    },
+    {
+      "type": "hint.given",
+      "ladder_step": 1,
+      "kind": "idle"
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 1,
+      "tree_hash": "57dd539111adc712e86dc60ac276909e7b2971becc48ad6eee29e1c1894477a1",
+      "files": [
+        ".gitignore",
+        "README.md",
+        "TASK.md",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "public/favicon.svg",
+        "public/icons.svg",
+        "src/App.css",
+        "src/App.tsx",
+        "src/TodoList.tsx",
+        "src/assets/hero.png",
+        "src/assets/solid.svg",
+        "src/assets/vite.svg",
+        "src/index.css",
+        "src/index.tsx",
+        "src/lib/label.ts",
+        "src/lib/lib.test.ts",
+        "src/lib/order.ts",
+        "src/lib/share.ts",
+        "src/lib/text.ts",
+        "src/lib/todo.ts",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "tsconfig.node.json",
+        "vite.config.ts"
+      ]
+    },
+    {
+      "type": "exec.build",
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 1,
+      "core": [
+        {
+          "test_id": "an added item is shown with the text that was typed",
+          "passed": true
+        },
+        {
+          "test_id": "an item can be marked done and un-marked again",
+          "passed": true
+        },
+        {
+          "test_id": "turning the order round and back shows the list as it was",
+          "passed": true
+        },
+        {
+          "test_id": "the share link of an item encodes what needs encoding",
+          "passed": true
+        },
+        {
+          "test_id": "taking an item off the list leaves the others",
+          "passed": true
+        }
+      ],
+      "new_regressions": [],
+      "green": true
+    },
+    {
+      "type": "retrieval.query",
+      "query": "list page requirements"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@19.2.15/angular/angular/adev/src/content/tutorials/first-app/intro/README.md",
+        "angular@20.3.29/angular/angular/adev/src/content/tutorials/first-app/intro/README.md",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/solid-start/building-your-application/data-loading.mdx",
+        "vue@3.5.41/vuejs/docs/src/guide/best-practices/performance.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-meta/(0)getting-started/(1)client-setup.mdx"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "todo list newest first order share link item requirement"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/list.md",
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/list.md",
+        "vue@3.5.41/vuejs/docs/src/style-guide/rules-essential.md",
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/components-slots.md",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/useMemo.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "Solid For component rendering list of items identity"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/components/for.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/reactive-utilities/map-array.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/reactive-utilities/index-array.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/components/index-component.mdx",
+        "angular@19.2.15/angular/angular/adev/src/content/reference/errors/NG0956.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "normalise stored text heading shouted"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/render-function.md",
+        "react@19.2.8/reactjs/react.dev/src/content/learn/managing-state.md",
+        "react@18.3.1/reactjs/react.dev/src/content/learn/managing-state.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useContext.md",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/useContext.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "encodeURIComponent versus escape query string"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-router/reference/data-apis/query.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-router/(3)data-fetching/(0)queries.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-meta/reference/meta/use-head.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-meta/v1/(2)migrating-from-v0.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/solid-start/building-your-application/static-assets.mdx"
+      ]
+    },
+    {
+      "type": "doc.open",
+      "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/reference/components/for.mdx",
+      "version_tag": "solid@1.9.15",
+      "tokens": 521,
+      "scaffold": false
+    },
+    {
+      "type": "retrieval.query",
+      "query": "a heading is shown uppercase; label.ts"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/managing-state.md",
+        "react@18.3.1/reactjs/react.dev/src/content/learn/managing-state.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useContext.md",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/useContext.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-router/(3)data-fetching/(1)streaming.mdx"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "accessibility button label aria remaining count live region"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@20.3.29/angular/angular/adev/src/content/best-practices/a11y.md",
+        "angular@19.2.15/angular/angular/adev/src/content/best-practices/a11y.md",
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/05-misc/02-accessibility-warnings.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/98-reference/.generated/compile-warnings.md",
+        "vue@3.5.41/vuejs/docs/src/guide/best-practices/accessibility.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "empty input add ignore blank item"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/index.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/98-reference/.generated/compile-warnings.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/12-bind.md",
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/forms.md",
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/forms.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "Solid list rows recreated when item object replaced; use store or keep DOM nodes stable"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/Children.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/Children.md",
+        "vue@3.5.41/vuejs/docs/src/api/built-in-special-attributes.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/cloneElement.md",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/cloneElement.md"
+      ]
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/TodoList.tsx"
+      ],
+      "tokens_out": 517
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 2,
+      "tree_hash": "652a94e803b17a20014e75d918a8559836a73c5f219514f92d379569779ca7be",
+      "files": [
+        ".gitignore",
+        "README.md",
+        "TASK.md",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "public/favicon.svg",
+        "public/icons.svg",
+        "src/App.css",
+        "src/App.tsx",
+        "src/TodoList.tsx",
+        "src/assets/hero.png",
+        "src/assets/solid.svg",
+        "src/assets/vite.svg",
+        "src/index.css",
+        "src/index.tsx",
+        "src/lib/label.ts",
+        "src/lib/lib.test.ts",
+        "src/lib/order.ts",
+        "src/lib/share.ts",
+        "src/lib/text.ts",
+        "src/lib/todo.ts",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "tsconfig.node.json",
+        "vite.config.ts"
+      ]
+    },
+    {
+      "type": "exec.build",
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 2,
+      "core": [
+        {
+          "test_id": "an added item is shown with the text that was typed",
+          "passed": true
+        },
+        {
+          "test_id": "an item can be marked done and un-marked again",
+          "passed": true
+        },
+        {
+          "test_id": "turning the order round and back shows the list as it was",
+          "passed": true
+        },
+        {
+          "test_id": "the share link of an item encodes what needs encoding",
+          "passed": true
+        },
+        {
+          "test_id": "taking an item off the list leaves the others",
+          "passed": true
+        }
+      ],
+      "new_regressions": [],
+      "green": true
+    },
+    {
+      "type": "inject.localized",
+      "inject_id": "i-01",
+      "correct": true
+    },
+    {
+      "type": "inject.localized",
+      "inject_id": "i-02",
+      "correct": true
+    },
+    {
+      "type": "inject.localized",
+      "inject_id": "i-03",
+      "correct": true
+    },
+    {
+      "type": "inject.localized",
+      "inject_id": "i-04",
+      "correct": true
+    },
+    {
+      "type": "run.end",
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "checkpoints": [
+        {
+          "kind": "hint",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "submission",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "submission",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "run_end",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        }
+      ]
+    }
+  ]
+}

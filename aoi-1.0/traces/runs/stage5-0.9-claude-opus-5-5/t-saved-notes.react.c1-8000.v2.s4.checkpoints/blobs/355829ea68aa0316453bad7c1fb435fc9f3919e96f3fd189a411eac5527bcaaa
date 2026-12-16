@@ -1,0 +1,7 @@
+import SavedNotes from './SavedNotes';
+
+function App() {
+  return <SavedNotes />;
+}
+
+export default App;

@@ -1,0 +1,34 @@
+// What has happened to a board, and what could be done again. No framework.
+import type { Board } from './board';
+
+export type History = { past: Board[]; present: Board; future: Board[] };
+
+export function start(board: Board): History {
+  return { past: [], present: board, future: [] };
+}
+
+// Record a change. A change that left the board as it was is not a change.
+export function commit(h: History, next: Board): History {
+  if (next === h.present) return h;
+  return { past: [...h.past, h.present], present: next, future: [] };
+}
+
+export function canUndo(h: History): boolean {
+  return h.past.length > 0;
+}
+
+export function canRedo(h: History): boolean {
+  return h.future.length > 0;
+}
+
+export function undo(h: History): History {
+  if (!canUndo(h)) return h;
+  const past = h.past.slice(0, -1);
+  return { past, present: h.past[h.past.length - 1], future: [h.present, ...h.future] };
+}
+
+export function redo(h: History): History {
+  if (!canRedo(h)) return h;
+  const [next, ...future] = h.future;
+  return { past: [...h.past, h.present], present: next, future };
+}

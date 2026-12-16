@@ -1,0 +1,42 @@
+import { createSignal, For } from 'solid-js'
+
+export default function TwoFieldForm() {
+  const [name, setName] = createSignal('')
+  const [qty, setQty] = createSignal('')
+  const [rows, setRows] = createSignal<string[]>([])
+
+  const valid = () => {
+    const q = qty().trim()
+    return name().trim() !== '' && /^\d+$/.test(q) && parseInt(q, 10) > 0
+  }
+
+  const add = () => {
+    if (!valid()) return
+    setRows([...rows(), `${name().trim()} x${parseInt(qty().trim(), 10)}`])
+    setName('')
+    setQty('')
+  }
+
+  return (
+    <div data-app>
+      <input data-name value={name()} onInput={(e) => setName(e.currentTarget.value)} />
+      <input
+        data-quantity
+        value={qty()}
+        onInput={(e) => setQty(e.currentTarget.value)}
+      />
+      <button data-add disabled={!valid()} onClick={add}>
+        Add
+      </button>
+      <ul>
+        <For each={rows()}>
+          {(r) => (
+            <li data-row>
+              <span data-label>{r}</span>
+            </li>
+          )}
+        </For>
+      </ul>
+    </div>
+  )
+}

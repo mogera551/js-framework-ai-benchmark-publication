@@ -1,0 +1,44 @@
+import { useState } from 'react'
+
+type Item = { id: string; label: string; note: string }
+
+const INITIAL: Item[] = [
+  { id: 'a', label: 'Apple', note: '' },
+  { id: 'b', label: 'Banana', note: '' },
+  { id: 'c', label: 'Cherry', note: '' },
+]
+
+export default function NoteList() {
+  const [items, setItems] = useState<Item[]>(INITIAL)
+
+  return (
+    <div data-app>
+      <button type="button" data-reorder onClick={() => setItems((l) => [...l].reverse())}>
+        Reverse
+      </button>
+      <ul>
+        {items.map((it) => (
+          <li data-row data-row-id={it.id} key={it.id}>
+            <span data-label>{it.label}</span>
+            <input
+              data-note
+              value={it.note}
+              onChange={(e) => {
+                const v = e.target.value
+                setItems((l) => l.map((x) => (x.id === it.id ? { ...x, note: v } : x)))
+              }}
+            />
+            <button
+              type="button"
+              data-remove
+              data-remove-id={it.id}
+              onClick={() => setItems((l) => l.filter((x) => x.id !== it.id))}
+            >
+              Remove
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

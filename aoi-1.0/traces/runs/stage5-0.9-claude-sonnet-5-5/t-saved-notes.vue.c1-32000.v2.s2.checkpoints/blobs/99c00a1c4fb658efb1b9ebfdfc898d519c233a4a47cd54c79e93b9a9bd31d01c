@@ -1,0 +1,58 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import { addNote, serialise, parse, type Note } from './lib/notes'
+import { read, write } from './lib/store'
+
+const notes = ref<Note[]>([])
+const draft = ref('')
+const status = ref('ready')
+let counter = 0
+
+function add() {
+  if (draft.value.trim() === '') return
+  const added = addNote(notes.value, draft.value)
+  const last = added[added.length - 1]
+  notes.value = [...notes.value, { id: 'n' + ++counter, text: last.text }]
+  draft.value = ''
+}
+
+function remove(index: number) {
+  notes.value = notes.value.filter((_, i) => i !== index)
+}
+
+function save() {
+  write(serialise(notes.value))
+  status.value = 'saved'
+}
+
+function load() {
+  let parsed: Note[] | null
+  try {
+    parsed = parse(read())
+  } catch {
+    parsed = null
+  }
+  if (parsed === null) {
+    status.value = 'the saved notes could not be read'
+    return
+  }
+  notes.value = parsed.map((n) => ({ id: 'n' + ++counter, text: n.text }))
+  status.value = 'loaded'
+}
+</script>
+
+<template>
+  <div data-app>
+    <input data-new v-model="draft" />
+    <button data-add @click="add">Write it down</button>
+    <button data-save @click="save">Save</button>
+    <button data-load @click="load">Load</button>
+    <span data-status>{{ status }}</span>
+    <ul>
+      <li v-for="(note, i) in notes" :key="note.id" data-row>
+        <span data-text>{{ note.text }}</span>
+        <button data-remove @click="remove(i)">Take off</button>
+      </li>
+    </ul>
+  </div>
+</template>

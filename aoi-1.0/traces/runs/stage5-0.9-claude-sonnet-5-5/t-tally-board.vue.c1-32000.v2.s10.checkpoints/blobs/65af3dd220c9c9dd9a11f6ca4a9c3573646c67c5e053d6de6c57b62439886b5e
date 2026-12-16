@@ -1,0 +1,28 @@
+<script setup lang="ts">
+import { ref, computed } from 'vue'
+import { START, bump, reset, total } from './lib/tally'
+
+const tallies = ref(START.map((t) => ({ ...t })))
+const sum = computed(() => total(tallies.value))
+
+function onBump(id: string) {
+  tallies.value = bump(tallies.value, id)
+}
+function onReset() {
+  tallies.value = reset(tallies.value)
+}
+</script>
+
+<template>
+  <div data-app>
+    <ul>
+      <li v-for="t in tallies" :key="t.id" data-row>
+        <span data-label>{{ t.label }}</span>
+        <span data-count>{{ t.count }}</span>
+        <button data-bump @click="onBump(t.id)">Count</button>
+      </li>
+    </ul>
+    <span data-total>{{ sum }}</span>
+    <button data-reset @click="onReset">Start again</button>
+  </div>
+</template>

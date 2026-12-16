@@ -1,0 +1,73 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  function setup() {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    return { fixture, root };
+  }
+
+  function labels(root: HTMLElement): string[] {
+    return Array.from(root.querySelectorAll('[data-row] [data-label]')).map(
+      (el) => el.textContent?.trim() ?? '',
+    );
+  }
+
+  function noteFor(root: HTMLElement, id: string): HTMLInputElement {
+    return root.querySelector(`[data-row][data-row-id="${id}"] [data-note]`) as HTMLInputElement;
+  }
+
+  it('renders three rows', () => {
+    const { root } = setup();
+    expect(root.querySelector('[data-app]')).toBeTruthy();
+    expect(labels(root)).toEqual(['Apple', 'Banana', 'Cherry']);
+  });
+
+  it('keeps notes with their items when reversed', () => {
+    const { fixture, root } = setup();
+    const a = noteFor(root, 'a');
+    a.value = 'red';
+    a.dispatchEvent(new Event('input'));
+    const c = noteFor(root, 'c');
+    c.value = 'small';
+    c.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    (root.querySelector('[data-reorder]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+
+    expect(labels(root)).toEqual(['Cherry', 'Banana', 'Apple']);
+    expect(noteFor(root, 'a').value).toBe('red');
+    expect(noteFor(root, 'c').value).toBe('small');
+    expect(noteFor(root, 'b').value).toBe('');
+  });
+
+  it('leaves other notes intact when a row is removed', () => {
+    const { fixture, root } = setup();
+    for (const [id, v] of [
+      ['a', 'one'],
+      ['b', 'two'],
+      ['c', 'three'],
+    ]) {
+      const input = noteFor(root, id);
+      input.value = v;
+      input.dispatchEvent(new Event('input'));
+    }
+    fixture.detectChanges();
+
+    (root.querySelector('[data-remove][data-remove-id="b"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+
+    expect(labels(root)).toEqual(['Apple', 'Cherry']);
+    expect(noteFor(root, 'a').value).toBe('one');
+    expect(noteFor(root, 'c').value).toBe('three');
+  });
+});

@@ -1,0 +1,40 @@
+<script lang="ts">
+  import { add, remove, rename, shown, toggle, type Filter, type Item } from './stock';
+
+  let items = $state<Item[]>([]);
+  let name = $state('');
+  let count = $state('');
+  let filter = $state<Filter>('all');
+  let seq = 0;
+
+  const visible = $derived(shown(items, filter));
+
+  const put = () => {
+    const next = add(items, name, Number(count));
+    if (next === items) return;
+    // ids from add() can repeat after a removal; keep each row's key unique.
+    const last = next[next.length - 1];
+    items = [...next.slice(0, -1), { ...last, id: `row-${++seq}` }];
+  };
+</script>
+
+<div data-app>
+  <input data-new-name bind:value={name} />
+  <input data-new-count bind:value={count} />
+  <button data-add onclick={put}>Add</button>
+  <button data-filter-all onclick={() => (filter = 'all')}>All</button>
+  <button data-filter-in onclick={() => (filter = 'in')}>In stock</button>
+  <button data-filter-out onclick={() => (filter = 'out')}>Out of stock</button>
+  <ul>
+    {#each visible as item (item.id)}
+      <li data-row>
+        <span data-name>{item.name}</span>
+        <span data-count>{item.count}</span>
+        {#if item.inStock}<span data-in-stock>in stock</span>{/if}
+        <button data-rename onclick={() => (items = rename(items, item.id, name))}>Rename</button>
+        <button data-toggle onclick={() => (items = toggle(items, item.id))}>Toggle</button>
+        <button data-remove onclick={() => (items = remove(items, item.id))}>Take off</button>
+      </li>
+    {/each}
+  </ul>
+</div>

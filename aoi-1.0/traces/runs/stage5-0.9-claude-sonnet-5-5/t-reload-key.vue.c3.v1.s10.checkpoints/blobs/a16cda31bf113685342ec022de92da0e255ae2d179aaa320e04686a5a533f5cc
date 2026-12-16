@@ -1,0 +1,57 @@
+<script setup lang="ts">
+import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { loadItems, type Item } from '@/lib/api'
+
+const open = ref(false)
+const asked = ref(0)
+const state = ref<'idle' | 'loading' | 'ready'>('idle')
+const items = ref<Item[]>([])
+let latest = 0
+
+async function ask() {
+  asked.value++
+  state.value = 'loading'
+  const mine = ++latest
+  try {
+    const result = await loadItems()
+    if (mine !== latest) return
+    items.value = result
+    state.value = 'ready'
+  } catch {
+    if (mine === latest) state.value = 'idle'
+  }
+}
+
+function openPanel() {
+  if (open.value) return
+  open.value = true
+  ask()
+}
+
+function closePanel() {
+  open.value = false
+}
+
+function onKey(e: KeyboardEvent) {
+  if (!open.value) return
+  if (e.key !== 'r' || e.ctrlKey || e.metaKey || e.altKey) return
+  ask()
+}
+
+onMounted(() => window.addEventListener('keydown', onKey))
+onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
+</script>
+
+<template>
+  <div data-app>
+    <button data-open @click="openPanel">Open</button>
+    <span data-asked>{{ asked }}</span>
+    <span data-state>{{ state }}</span>
+    <div v-if="open" data-panel>
+      <button data-close @click="closePanel">Close</button>
+      <ul>
+        <li v-for="item in items" :key="item.id" data-row>{{ item.label }}</li>
+      </ul>
+    </div>
+  </div>
+</template>

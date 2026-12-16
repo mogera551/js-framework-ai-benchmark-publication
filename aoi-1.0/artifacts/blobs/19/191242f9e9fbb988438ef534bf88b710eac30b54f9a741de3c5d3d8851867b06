@@ -1,0 +1,20 @@
+import { Component, signal } from '@angular/core';
+import { Fruit, INITIAL_FRUITS } from './note-list';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {
+  protected readonly title = signal('app');
+  protected readonly rows = signal<Fruit[]>([...INITIAL_FRUITS]);
+
+  protected reverse(): void {
+    this.rows.update((r) => [...r].reverse());
+  }
+
+  protected remove(id: string): void {
+    this.rows.update((r) => r.filter((x) => x.id !== id));
+  }
+}

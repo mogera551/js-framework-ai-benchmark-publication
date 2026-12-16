@@ -1,0 +1,35 @@
+// What has happened to the board, and what could be done again. No framework.
+import type { Board } from './board';
+import { empty } from './board';
+
+export type History = { past: Board[]; present: Board; future: Board[] };
+
+export function fresh(): History {
+  return { past: [], present: empty(), future: [] };
+}
+
+export function change(h: History, fn: (b: Board) => Board): History {
+  const next = fn(h.present);
+  if (next === h.present) return h;
+  return { past: [...h.past, h.present], present: next, future: [] };
+}
+
+export function canUndo(h: History): boolean {
+  return h.past.length > 0;
+}
+
+export function canRedo(h: History): boolean {
+  return h.future.length > 0;
+}
+
+export function undo(h: History): History {
+  if (h.past.length === 0) return h;
+  const past = h.past.slice(0, -1);
+  return { past, present: h.past[h.past.length - 1], future: [h.present, ...h.future] };
+}
+
+export function redo(h: History): History {
+  if (h.future.length === 0) return h;
+  const [next, ...future] = h.future;
+  return { past: [...h.past, h.present], present: next, future };
+}

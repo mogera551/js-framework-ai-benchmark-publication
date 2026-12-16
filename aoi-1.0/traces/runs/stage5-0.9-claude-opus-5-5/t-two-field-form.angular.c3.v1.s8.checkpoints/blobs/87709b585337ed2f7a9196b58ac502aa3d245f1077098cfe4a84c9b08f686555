@@ -1,0 +1,66 @@
+import { Component, computed, signal } from '@angular/core';
+
+export interface ItemRow {
+  id: number;
+  name: string;
+  quantity: number;
+}
+
+export function parseQuantity(raw: string): number | null {
+  const text = raw.trim();
+  if (!/^\d+$/.test(text)) return null;
+  const n = Number(text);
+  return Number.isSafeInteger(n) && n > 0 ? n : null;
+}
+
+@Component({
+  selector: 'app-two-field-form',
+  template: `
+    <div data-app>
+      <input
+        data-name
+        aria-label="Name"
+        [value]="name()"
+        (input)="name.set(asValue($event))"
+        (change)="name.set(asValue($event))"
+      />
+      <input
+        data-quantity
+        aria-label="Quantity"
+        inputmode="numeric"
+        [value]="quantity()"
+        (input)="quantity.set(asValue($event))"
+        (change)="quantity.set(asValue($event))"
+      />
+      <button type="button" data-add [disabled]="!canAdd()" (click)="add()">Add</button>
+      <ul>
+        @for (row of rows(); track row.id) {
+          <li data-row><span data-label>{{ row.name }} x{{ row.quantity }}</span></li>
+        }
+      </ul>
+    </div>
+  `,
+})
+export class TwoFieldForm {
+  readonly name = signal('');
+  readonly quantity = signal('');
+  readonly rows = signal<ItemRow[]>([]);
+  private nextId = 1;
+
+  readonly canAdd = computed(
+    () => this.name().trim().length > 0 && parseQuantity(this.quantity()) !== null,
+  );
+
+  asValue(event: Event): string {
+    return (event.target as HTMLInputElement).value;
+  }
+
+  add(): void {
+    const name = this.name().trim();
+    const qty = parseQuantity(this.quantity());
+    if (!name || qty === null) return;
+    this.rows.update((rows) => [...rows, { id: this.nextId++, name, quantity: qty }]);
+    this.name.set('');
+    this.quantity.set('');
+  }
+}

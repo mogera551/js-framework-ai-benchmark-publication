@@ -1,0 +1,66 @@
+import { Component, computed, signal } from '@angular/core';
+
+export interface ListItem {
+  id: number;
+  name: string;
+  quantity: number;
+}
+
+export function parseQuantity(raw: string): number | null {
+  const text = raw.trim();
+  if (!/^\+?\d+$/.test(text)) return null;
+  const n = Number(text);
+  return Number.isSafeInteger(n) && n > 0 ? n : null;
+}
+
+@Component({
+  selector: 'app-two-field-form',
+  template: `
+    <div data-app>
+      <form (submit)="$event.preventDefault(); add()">
+        <input
+          data-name
+          type="text"
+          aria-label="Name"
+          placeholder="Name"
+          [value]="name()"
+          (input)="name.set($any($event.target).value)"
+        />
+        <input
+          data-quantity
+          type="text"
+          inputmode="numeric"
+          aria-label="Quantity"
+          placeholder="Quantity"
+          [value]="quantity()"
+          (input)="quantity.set($any($event.target).value)"
+        />
+        <button data-add type="submit" [disabled]="!valid()">Add</button>
+      </form>
+      <ul>
+        @for (item of items(); track item.id) {
+          <li data-row><span data-label>{{ item.name }} x{{ item.quantity }}</span></li>
+        }
+      </ul>
+    </div>
+  `,
+})
+export class TwoFieldForm {
+  protected readonly name = signal('');
+  protected readonly quantity = signal('');
+  protected readonly items = signal<ListItem[]>([]);
+  private nextId = 1;
+
+  protected readonly valid = computed(
+    () => this.name().trim().length > 0 && parseQuantity(this.quantity()) !== null,
+  );
+
+  add(): void {
+    const name = this.name().trim();
+    const qty = parseQuantity(this.quantity());
+    if (!name || qty === null) return;
+    this.items.update((list) => [...list, { id: this.nextId++, name, quantity: qty }]);
+    this.name.set('');
+    this.quantity.set('');
+  }
+}

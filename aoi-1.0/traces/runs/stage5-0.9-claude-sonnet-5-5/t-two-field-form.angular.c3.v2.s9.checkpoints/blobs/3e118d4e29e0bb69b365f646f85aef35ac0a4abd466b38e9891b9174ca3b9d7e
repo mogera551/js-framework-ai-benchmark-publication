@@ -1,0 +1,36 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  it('should create the app', () => {
+    const fixture = TestBed.createComponent(App);
+    expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('adds a row', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    const set = (sel: string, v: string) => {
+      const i = el.querySelector(sel) as HTMLInputElement;
+      i.value = v;
+      i.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+    };
+    const btn = el.querySelector('[data-add]') as HTMLButtonElement;
+    expect(btn.disabled).toBe(true);
+    set('[data-name]', 'Apple');
+    set('[data-quantity]', '3');
+    expect(btn.disabled).toBe(false);
+    btn.click();
+    fixture.detectChanges();
+    expect(el.querySelector('[data-label]')?.textContent).toContain('Apple x3');
+    expect((el.querySelector('[data-name]') as HTMLInputElement).value).toBe('');
+  });
+});

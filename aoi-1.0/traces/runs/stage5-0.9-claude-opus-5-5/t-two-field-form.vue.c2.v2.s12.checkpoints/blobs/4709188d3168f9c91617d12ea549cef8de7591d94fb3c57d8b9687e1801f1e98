@@ -1,0 +1,52 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+
+interface Item {
+  id: number
+  name: string
+  quantity: number
+}
+
+const name = ref('')
+const quantity = ref('')
+const items = ref<Item[]>([])
+let nextId = 1
+
+const parsedQuantity = computed<number | null>(() => {
+  const q = String(quantity.value).trim()
+  if (!/^\d+$/.test(q)) return null
+  const n = Number(q)
+  return Number.isSafeInteger(n) && n > 0 ? n : null
+})
+
+const canAdd = computed(() => name.value.trim() !== '' && parsedQuantity.value !== null)
+
+function add() {
+  if (!canAdd.value || parsedQuantity.value === null) return
+  items.value.push({ id: nextId++, name: name.value.trim(), quantity: parsedQuantity.value })
+  name.value = ''
+  quantity.value = ''
+}
+</script>
+
+<template>
+  <div data-app>
+    <form @submit.prevent="add">
+      <input data-name type="text" v-model="name" placeholder="Name" aria-label="Name" />
+      <input
+        data-quantity
+        type="text"
+        inputmode="numeric"
+        v-model="quantity"
+        placeholder="Quantity"
+        aria-label="Quantity"
+      />
+      <button data-add type="submit" :disabled="!canAdd">Add</button>
+    </form>
+    <ul>
+      <li v-for="item in items" :key="item.id" data-row>
+        <span data-label>{{ item.name }} x{{ item.quantity }}</span>
+      </li>
+    </ul>
+  </div>
+</template>

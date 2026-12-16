@@ -1,0 +1,14 @@
+import { Component, signal } from '@angular/core';
+import { ShoutBox } from './shout-box';
+
+@Component({
+  selector: 'app-root',
+  imports: [ShoutBox],
+  template: `
+    <h1>Hello, {{ title() }}</h1>
+    <app-shout-box />
+  `,
+})
+export class App {
+  protected readonly title = signal('app');
+}

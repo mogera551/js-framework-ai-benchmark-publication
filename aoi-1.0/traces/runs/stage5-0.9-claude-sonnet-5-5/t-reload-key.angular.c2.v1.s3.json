@@ -1,0 +1,161 @@
+{
+  "schema": "aoi-trace/0.7",
+  "run": {
+    "index_version": "AOI@2026-12",
+    "task": {
+      "id": "t-reload-key",
+      "version": "0.6",
+      "variant": "public"
+    },
+    "framework": {
+      "name": "angular",
+      "version": "20.3.29"
+    },
+    "model": {
+      "name": "claude-sonnet-5-5",
+      "version": "claude-sonnet-5-5"
+    },
+    "components": {
+      "harness": "harness@e1c207775371fdf6",
+      "corpus": "sealed@6fb61f8e16cfbead adversarial@edfcb93cef5ac4a7 c-mix@8cfd6795b6668956",
+      "retriever": "6e6f2469529678d6",
+      "catalog": "catalog@ae7844876bccf164 angular@20.3.29+react@19.2.8+solid@1.9.15+svelte@5.56.10+vue@3.5.41",
+      "tasks": "tasks@cf2c85b9a402e192",
+      "weights": "weights@820e3c287b76b388 excluded@893bb9c4cee2f9dd",
+      "registry": "registry@ef3852f8a1966801",
+      "judge": "2b6794a45f33a0d6",
+      "tokenizer": "3e3644762e322beb",
+      "mode": "documented default development configuration (§3.6); scaffold angular@c6a107d9396a7b3b"
+    },
+    "condition": {
+      "tau": 0,
+      "pull": "clean"
+    },
+    "prompt_variant": "v1",
+    "seed": 3,
+    "trial": 3,
+    "knobs": {
+      "n_sub": 10,
+      "N_stall": 3,
+      "N_idle": 10,
+      "run_limit": {
+        "wall_clock": 60,
+        "tokens": 920100,
+        "tool_calls": 600
+      }
+    }
+  },
+  "events": [
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "18f0b78b713daf3f"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "0f9d85ecd9bd34a5"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "400f714a60b9cf9c"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "bee3d094bd6c620b"
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/app/app.ts"
+      ],
+      "tokens_out": 380
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 1,
+      "tree_hash": "86afbb097cf0db50f51aa9a0ead30edd0eed429d4d8eeae107f8f05abc8eaa92",
+      "files": [
+        ".editorconfig",
+        ".gitignore",
+        ".vscode/extensions.json",
+        ".vscode/launch.json",
+        ".vscode/tasks.json",
+        "angular.json",
+        "package-lock.json",
+        "package.json",
+        "public/favicon.ico",
+        "src/app/app.config.ts",
+        "src/app/app.css",
+        "src/app/app.html",
+        "src/app/app.routes.ts",
+        "src/app/app.spec.ts",
+        "src/app/app.ts",
+        "src/index.html",
+        "src/lib/api.ts",
+        "src/main.ts",
+        "src/styles.css",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "tsconfig.spec.json"
+      ]
+    },
+    {
+      "type": "exec.build",
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 1,
+      "core": [
+        {
+          "test_id": "the panel is not there until it is opened, and nothing has been asked for",
+          "passed": true
+        },
+        {
+          "test_id": "opening the panel asks once and the rows arrive",
+          "passed": true
+        },
+        {
+          "test_id": "while the panel is open, one press of r asks again",
+          "passed": true
+        },
+        {
+          "test_id": "after the panel has been opened and closed twice, one press of r still asks once",
+          "passed": true
+        },
+        {
+          "test_id": "while the panel is closed, a press of r asks for nothing",
+          "passed": true
+        }
+      ],
+      "new_regressions": [],
+      "green": true
+    },
+    {
+      "type": "run.end",
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "checkpoints": [
+        {
+          "kind": "submission",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "run_end",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        }
+      ]
+    }
+  ]
+}

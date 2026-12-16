@@ -1,0 +1,33 @@
+import { Component, signal } from '@angular/core';
+
+interface Row {
+  id: string;
+  label: string;
+}
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {
+  protected readonly rows = signal<Row[]>([
+    { id: 'a', label: 'Apple' },
+    { id: 'b', label: 'Banana' },
+    { id: 'c', label: 'Cherry' },
+  ]);
+  protected readonly notes = signal<Record<string, string>>({});
+
+  protected reverse(): void {
+    this.rows.update((r) => [...r].reverse());
+  }
+
+  protected remove(id: string): void {
+    this.rows.update((r) => r.filter((x) => x.id !== id));
+  }
+
+  protected setNote(id: string, event: Event): void {
+    const value = (event.target as HTMLInputElement).value;
+    this.notes.update((n) => ({ ...n, [id]: value }));
+  }
+}

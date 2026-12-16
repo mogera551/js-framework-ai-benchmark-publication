@@ -1,0 +1,29 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  it('should create the app', () => {
+    const fixture = TestBed.createComponent(App);
+    expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('keeps notes with their items', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    const input = el.querySelector('[data-row-id="a"] [data-note]') as HTMLInputElement;
+    input.value = 'x';
+    input.dispatchEvent(new Event('input'));
+    (el.querySelector('[data-reorder]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    const rows = el.querySelectorAll('[data-row]');
+    expect(rows[2].getAttribute('data-row-id')).toBe('a');
+    expect((rows[2].querySelector('[data-note]') as HTMLInputElement).value).toBe('x');
+  });
+});

@@ -1,0 +1,244 @@
+{
+  "schema": "aoi-trace/0.7",
+  "run": {
+    "index_version": "0.7",
+    "task": {
+      "id": "t-due-dates",
+      "version": "0.6",
+      "variant": "public"
+    },
+    "framework": {
+      "name": "solid",
+      "version": "1.9.15"
+    },
+    "model": {
+      "name": "claude-opus-5-5",
+      "version": "claude-opus-5-5"
+    },
+    "components": {
+      "harness": "harness@504f476c366e99dc",
+      "corpus": "6fb61f8e16cfbead",
+      "retriever": "6e6f2469529678d6",
+      "catalog": "angular@20.3.29+react@19.2.8+solid@1.9.15+svelte@5.56.10+vue@3.5.41",
+      "tasks": "0.6",
+      "weights": "none — §6.4 registers them and no artifact here carries them",
+      "registry": "none — the calibration registry is not carried here",
+      "judge": "9a406a330d9d17f1",
+      "tokenizer": "3e3644762e322beb",
+      "mode": "documented default development configuration (§3.6); scaffold solid@7bc133838d2bcfb9"
+    },
+    "condition": {
+      "tau": 0,
+      "pull": "clean"
+    },
+    "prompt_variant": "v2",
+    "seed": 3,
+    "trial": 3,
+    "knobs": {
+      "n_sub": 10,
+      "N_stall": 3,
+      "N_idle": 10,
+      "run_limit": {
+        "wall_clock": 60,
+        "tokens": 920100,
+        "tool_calls": 600
+      }
+    }
+  },
+  "events": [
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "0509dae4e0fdfd38"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "21a6bb9f5316f0e6"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "26ad4b834941d9b1"
+    },
+    {
+      "type": "retrieval.query",
+      "query": "due date input overdue"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/components-props.md",
+        "vue@3.5.41/vuejs/docs/src/guide/best-practices/accessibility.md",
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/migration.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/basic-reactivity/create-memo.mdx",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/PureComponent.md"
+      ]
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/lib/plan.ts",
+        "src/Plan.tsx"
+      ],
+      "tokens_out": 742
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 1,
+      "tree_hash": "931e284d584604f1d58fd02a5bc41d36c09ac800c136b2749de3a6d1ef164e24",
+      "files": [
+        ".gitignore",
+        "README.md",
+        "TASK.md",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "public/favicon.svg",
+        "public/icons.svg",
+        "src/App.css",
+        "src/App.tsx",
+        "src/Plan.tsx",
+        "src/assets/hero.png",
+        "src/assets/solid.svg",
+        "src/assets/vite.svg",
+        "src/index.css",
+        "src/index.tsx",
+        "src/lib/plan.ts",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "tsconfig.node.json",
+        "vite.config.ts"
+      ]
+    },
+    {
+      "type": "exec.build",
+      "ok": false,
+      "diagnostics": []
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 1,
+      "core": [
+        {
+          "test_id": "the plan starts empty, and what is added is on it",
+          "passed": true
+        },
+        {
+          "test_id": "a thing added with a date shows that date, and one without shows none",
+          "passed": true
+        },
+        {
+          "test_id": "the plan is in date order, with the undated at the end",
+          "passed": true
+        },
+        {
+          "test_id": "a date already past is marked, and one still to come is not",
+          "passed": true
+        },
+        {
+          "test_id": "taking something off the plan leaves the rest",
+          "passed": true
+        }
+      ],
+      "new_regressions": [],
+      "green": true
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/Plan.tsx"
+      ],
+      "tokens_out": 338
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 2,
+      "tree_hash": "65b2a9a30f78b274635aea1563292fa49366d649a9520bfaeba1282283d54026",
+      "files": [
+        ".gitignore",
+        "README.md",
+        "TASK.md",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "public/favicon.svg",
+        "public/icons.svg",
+        "src/App.css",
+        "src/App.tsx",
+        "src/Plan.tsx",
+        "src/assets/hero.png",
+        "src/assets/solid.svg",
+        "src/assets/vite.svg",
+        "src/index.css",
+        "src/index.tsx",
+        "src/lib/plan.ts",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "tsconfig.node.json",
+        "vite.config.ts"
+      ]
+    },
+    {
+      "type": "exec.build",
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 2,
+      "core": [
+        {
+          "test_id": "the plan starts empty, and what is added is on it",
+          "passed": true
+        },
+        {
+          "test_id": "a thing added with a date shows that date, and one without shows none",
+          "passed": true
+        },
+        {
+          "test_id": "the plan is in date order, with the undated at the end",
+          "passed": true
+        },
+        {
+          "test_id": "a date already past is marked, and one still to come is not",
+          "passed": true
+        },
+        {
+          "test_id": "taking something off the plan leaves the rest",
+          "passed": true
+        }
+      ],
+      "new_regressions": [],
+      "green": true
+    },
+    {
+      "type": "run.end",
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "checkpoints": [
+        {
+          "kind": "submission",
+          "build_ok": false,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "submission",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "run_end",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        }
+      ]
+    }
+  ]
+}

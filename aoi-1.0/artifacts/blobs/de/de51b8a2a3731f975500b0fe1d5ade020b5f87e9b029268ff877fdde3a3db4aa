@@ -1,0 +1,74 @@
+import { createSignal, For } from 'solid-js'
+
+type Item = { id: number; name: string; quantity: number }
+
+function parseQuantity(raw: string): number | null {
+  const s = raw.trim()
+  if (!/^\d+$/.test(s)) return null
+  const n = Number(s)
+  return Number.isSafeInteger(n) && n > 0 ? n : null
+}
+
+export function TwoFieldForm() {
+  const [name, setName] = createSignal('')
+  const [quantity, setQuantity] = createSignal('')
+  const [items, setItems] = createSignal<Item[]>([])
+  let nextId = 0
+
+  const canAdd = () => name().trim() !== '' && parseQuantity(quantity()) !== null
+
+  const add = () => {
+    if (!canAdd()) return
+    const q = parseQuantity(quantity())!
+    setItems([...items(), { id: nextId++, name: name().trim(), quantity: q }])
+    setName('')
+    setQuantity('')
+  }
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'Enter') {
+      e.preventDefault()
+      add()
+    }
+  }
+
+  return (
+    <div data-app>
+      <input
+        data-name
+        type="text"
+        aria-label="Name"
+        placeholder="Name"
+        value={name()}
+        on:input={(e) => setName((e.currentTarget as HTMLInputElement).value)}
+        on:change={(e) => setName((e.currentTarget as HTMLInputElement).value)}
+        on:keydown={onKeyDown}
+      />
+      <input
+        data-quantity
+        type="text"
+        inputmode="numeric"
+        aria-label="Quantity"
+        placeholder="Quantity"
+        value={quantity()}
+        on:input={(e) => setQuantity((e.currentTarget as HTMLInputElement).value)}
+        on:change={(e) => setQuantity((e.currentTarget as HTMLInputElement).value)}
+        on:keydown={onKeyDown}
+      />
+      <button data-add type="button" disabled={!canAdd()} on:click={add}>
+        Add
+      </button>
+      <ul>
+        <For each={items()}>
+          {(item) => (
+            <li data-row>
+              <span data-label>{`${item.name} x${item.quantity}`}</span>
+            </li>
+          )}
+        </For>
+      </ul>
+    </div>
+  )
+}
+
+export default TwoFieldForm

@@ -1,0 +1,47 @@
+// The feed for react, written against the current API: a function component
+// that holds what it has with useState and loads from useEffect.
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { asking, failed, loaded, parse, reasonOf, starting, type Feed as FeedState } from './lib/feed';
+import { get } from './lib/transport';
+
+export function Feed() {
+  const [feed, setFeed] = useState<FeedState>(starting);
+  const latest = useRef(0);
+  const mounted = useRef(true);
+
+  const load = useCallback(async () => {
+    const ticket = ++latest.current;
+    setFeed((s) => asking(s));
+    try {
+      const posts = parse(await get());
+      if (!mounted.current || ticket !== latest.current) return;
+      setFeed((s) => (posts === null ? failed('the feed could not be read') : loaded(s, posts)));
+    } catch (e) {
+      if (!mounted.current || ticket !== latest.current) return;
+      setFeed(failed(reasonOf(e)));
+    }
+  }, []);
+
+  useEffect(() => {
+    mounted.current = true;
+    void load();
+    return () => {
+      mounted.current = false;
+    };
+  }, [load]);
+
+  return (
+    <div data-app>
+      <span data-state>{feed.state}</span>
+      <span data-problem>{feed.problem}</span>
+      <button data-again onClick={() => void load()}>Load again</button>
+      <ul>
+        {feed.posts.map((post) => (
+          <li key={post.id} data-post>
+            <span data-title>{post.title}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

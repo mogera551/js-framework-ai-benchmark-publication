@@ -1,0 +1,30 @@
+<script>
+	let message = $state('');
+
+	/** @param {string} s */
+	function countChars(s) {
+		if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+			let n = 0;
+			for (const _ of new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(s)) n++;
+			return n;
+		}
+		return [...s].length;
+	}
+
+	let count = $derived(countChars(message));
+
+	function shout() {
+		message = message.toUpperCase();
+	}
+
+	function clear() {
+		message = '';
+	}
+</script>
+
+<div data-app>
+	<input data-message type="text" aria-label="Message" bind:value={message} />
+	<span data-count>{count}</span>
+	<button type="button" data-shout onclick={shout}>Shout</button>
+	<button type="button" data-clear onclick={clear}>Clear</button>
+</div>

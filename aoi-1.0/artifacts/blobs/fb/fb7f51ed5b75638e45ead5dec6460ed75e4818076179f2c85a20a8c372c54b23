@@ -1,0 +1,20 @@
+import { Component, computed, signal } from '@angular/core';
+import { START, bump, reset, total } from '../lib/tally';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {
+  protected readonly tallies = signal(START);
+  protected readonly sum = computed(() => total(this.tallies()));
+
+  protected bump(id: string): void {
+    this.tallies.update((l) => bump(l, id));
+  }
+
+  protected reset(): void {
+    this.tallies.update((l) => reset(l));
+  }
+}

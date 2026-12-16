@@ -1,0 +1,43 @@
+// The notes and what can be done to them. No framework anywhere in this file.
+
+export type Note = { id: string; text: string };
+
+let nextId = 1;
+function freshId(): string {
+  return `n${nextId++}`;
+}
+
+export function addNote(notes: Note[], text: string): Note[] {
+  const t = text.trim();
+  if (t === '') return notes;
+  return [...notes, { id: freshId(), text: t }];
+}
+
+export function removeNote(notes: Note[], id: string): Note[] {
+  return notes.filter((n) => n.id !== id);
+}
+
+/** What goes into the store. */
+export function serialise(notes: Note[]): string {
+  return JSON.stringify(notes.map((n) => ({ id: n.id, text: n.text })));
+}
+
+/**
+ * What comes out of it — or null, where what came out is not notes.
+ * An empty store is not a failure: it is a page that has saved nothing yet.
+ */
+export function parse(raw: string | null | undefined): Note[] | null {
+  if (raw === null || raw === undefined || raw === '') return [];
+  let held: unknown;
+  try {
+    held = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  if (!Array.isArray(held)) return null;
+  const ok = held.every((n) => n !== null && typeof n === 'object' && !Array.isArray(n)
+    && typeof (n as Note).text === 'string');
+  if (!ok) return null;
+  // Ids are re-issued so that rows are always distinct, whatever the store held.
+  return (held as Note[]).map((n) => ({ id: freshId(), text: n.text }));
+}

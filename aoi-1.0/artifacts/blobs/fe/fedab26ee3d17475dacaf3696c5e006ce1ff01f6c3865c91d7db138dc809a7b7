@@ -1,0 +1,44 @@
+// The feed for solid, loaded with createResource: the resource makes the first
+// request when the page is created, carries the loading and failure states, and
+// refetch() asks again. What those states mean for the page is in ./lib/feed.
+import { createMemo, createResource, For, type JSX } from 'solid-js';
+import { asking, failed, loaded, parse, reasonOf, starting, type Feed, type Post } from './lib/feed';
+import { get } from './lib/transport';
+
+async function fetchFeed(): Promise<Post[]> {
+  const posts = parse(await get());
+  if (posts === null) throw new Error('the feed could not be read');
+  return posts;
+}
+
+export function Feed_(): JSX.Element {
+  const [posts, { refetch }] = createResource(fetchFeed);
+
+  const feed = createMemo<Feed>((was) => {
+    switch (posts.state) {
+      case 'errored':
+        return failed(reasonOf(posts.error));
+      case 'ready':
+        return loaded(was, posts() ?? []);
+      default:
+        return asking(was);
+    }
+  }, starting());
+
+  return (
+    <div data-app>
+      <span data-state>{feed().state}</span>
+      <span data-problem>{feed().problem}</span>
+      <button data-again onClick={() => void refetch()}>Load again</button>
+      <ul>
+        <For each={feed().posts}>{(post) => (
+          <li data-post>
+            <span data-title>{post.title}</span>
+          </li>
+        )}</For>
+      </ul>
+    </div>
+  );
+}
+
+export { Feed_ as Feed };

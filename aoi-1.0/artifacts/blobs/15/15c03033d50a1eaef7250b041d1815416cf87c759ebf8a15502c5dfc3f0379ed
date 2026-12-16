@@ -1,0 +1,28 @@
+import { createSignal } from 'solid-js'
+
+export default function ShoutBox() {
+  const [message, setMessage] = createSignal('')
+
+  const update = (e: Event) => {
+    setMessage((e.currentTarget as HTMLInputElement).value)
+  }
+
+  return (
+    <div data-app>
+      <input
+        data-message
+        type="text"
+        value={message()}
+        on:input={update}
+        on:change={update}
+      />
+      <span data-count>{message().length}</span>
+      <button type="button" data-shout on:click={() => setMessage(message().toUpperCase())}>
+        Shout
+      </button>
+      <button type="button" data-clear on:click={() => setMessage('')}>
+        Clear
+      </button>
+    </div>
+  )
+}

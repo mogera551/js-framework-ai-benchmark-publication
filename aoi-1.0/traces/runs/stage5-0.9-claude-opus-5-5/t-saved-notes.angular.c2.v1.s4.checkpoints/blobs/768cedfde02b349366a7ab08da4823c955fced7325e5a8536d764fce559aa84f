@@ -1,0 +1,61 @@
+import { Component, signal } from '@angular/core';
+import { Note, addNote, removeNoteAt, serialise, parse } from '../lib/notes';
+import * as store from '../lib/store';
+
+export const UNREADABLE = 'the saved notes could not be read';
+
+@Component({
+  selector: 'app-saved-notes',
+  template: `
+    <div data-app>
+      <input data-new #box />
+      <button data-add type="button" (click)="add(box)">Write it down</button>
+      <button data-save type="button" (click)="save()">Save</button>
+      <button data-load type="button" (click)="load()">Load</button>
+      <span data-status>{{ status() }}</span>
+      <ul>
+        @for (note of notes(); track $index) {
+          <li data-row>
+            <span data-text>{{ note.text }}</span>
+            <button data-remove type="button" (click)="remove($index)">Take off</button>
+          </li>
+        }
+      </ul>
+    </div>
+  `,
+})
+export class SavedNotes {
+  protected readonly notes = signal<Note[]>([]);
+  protected readonly status = signal<string>('ready');
+
+  protected add(box: HTMLInputElement): void {
+    const text = box.value ?? '';
+    if (text.trim() === '') return;
+    this.notes.set(addNote(this.notes(), text));
+    box.value = '';
+  }
+
+  protected remove(index: number): void {
+    this.notes.set(removeNoteAt(this.notes(), index));
+  }
+
+  protected save(): void {
+    store.write(serialise(this.notes()));
+    this.status.set('saved');
+  }
+
+  protected load(): void {
+    let parsed: Note[] | null;
+    try {
+      parsed = parse(store.read());
+    } catch {
+      parsed = null;
+    }
+    if (parsed === null) {
+      this.status.set(UNREADABLE);
+      return;
+    }
+    this.notes.set(parsed);
+    this.status.set('loaded');
+  }
+}

@@ -1,0 +1,70 @@
+import { useState } from 'react'
+import { addNote, removeNote, serialise, parse, type Note } from './lib/notes'
+import { read, write } from './lib/store'
+
+export const UNREADABLE = 'the saved notes could not be read'
+
+export function SavedNotes() {
+  const [notes, setNotes] = useState<Note[]>([])
+  const [draft, setDraft] = useState('')
+  const [status, setStatus] = useState('ready')
+
+  function add() {
+    if (draft.trim() === '') return
+    setNotes(addNote(notes, draft))
+    setDraft('')
+  }
+
+  function save() {
+    write(serialise(notes))
+    setStatus('saved')
+  }
+
+  function load() {
+    let loaded: Note[] | null
+    try {
+      loaded = parse(read())
+    } catch {
+      loaded = null
+    }
+    if (loaded === null) {
+      setStatus(UNREADABLE)
+      return
+    }
+    setNotes(loaded)
+    setStatus('loaded')
+  }
+
+  return (
+    <div data-app>
+      <input
+        data-new
+        value={draft}
+        onChange={(e) => setDraft(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') add()
+        }}
+      />
+      <button type="button" data-add onClick={add}>Write it down</button>
+      <button type="button" data-save onClick={save}>Save</button>
+      <button type="button" data-load onClick={load}>Load</button>
+      <span data-status>{status}</span>
+      <ul>
+        {notes.map((note) => (
+          <li data-row key={note.id}>
+            <span data-text>{note.text}</span>
+            <button
+              type="button"
+              data-remove
+              onClick={() => setNotes((ns) => removeNote(ns, note.id))}
+            >
+              Take off
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+export default SavedNotes

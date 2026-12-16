@@ -1,0 +1,49 @@
+// The notes and what can be done to them. No framework anywhere in this file.
+
+export type Note = { id: string; text: string };
+
+function freshId(notes: Note[]): string {
+  const taken = new Set(notes.map((n) => n.id));
+  let max = 0;
+  for (const n of notes) {
+    const v = Number(n.id);
+    if (Number.isInteger(v) && v > max) max = v;
+  }
+  let i = max + 1;
+  while (taken.has(String(i))) i++;
+  return String(i);
+}
+
+export function addNote(notes: Note[], text: string): Note[] {
+  const trimmed = text.trim();
+  if (trimmed === '') return notes;
+  return [...notes, { id: freshId(notes), text: trimmed }];
+}
+
+export function removeNote(notes: Note[], id: string): Note[] {
+  return notes.filter((n) => n.id !== id);
+}
+
+/** What goes into the store. */
+export function serialise(notes: Note[]): string {
+  return JSON.stringify(notes.map((n) => ({ id: n.id, text: n.text })));
+}
+
+/**
+ * What comes out of it — or null, where what came out is not notes.
+ * An empty store is not a failure: it is a page that has saved nothing yet.
+ */
+export function parse(raw: string | null): Note[] | null {
+  if (raw === null || raw === undefined) return [];
+  if (typeof raw !== 'string') return null;
+  let held: unknown;
+  try {
+    held = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  if (!Array.isArray(held)) return null;
+  const ok = held.every((n) => n !== null && typeof n === 'object' && !Array.isArray(n)
+    && typeof (n as Note).id === 'string' && typeof (n as Note).text === 'string');
+  return ok ? (held as Note[]).map((n) => ({ id: n.id, text: n.text })) : null;
+}

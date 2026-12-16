@@ -1,0 +1,11 @@
+<script>
+  let message = '';
+  $: count = Array.from(message).length;
+</script>
+
+<div data-app>
+  <input data-message bind:value={message} />
+  <span data-count>{count}</span>
+  <button data-shout on:click={() => (message = message.toUpperCase())}>Shout</button>
+  <button data-clear on:click={() => (message = '')}>Clear</button>
+</div>

@@ -1,0 +1,36 @@
+<script lang="ts">
+  import { untrack } from 'svelte';
+  import { asking, failed, loaded, parse, reasonOf, starting, type Feed } from './feed';
+  import { get } from './transport';
+
+  let feed = $state<Feed>(starting());
+
+  const load = async () => {
+    feed = asking(feed);
+    try {
+      const posts = parse(await get());
+      feed = posts === null ? failed('the feed could not be read') : loaded(feed, posts);
+    } catch (e) {
+      feed = failed(reasonOf(e));
+    }
+  };
+
+  $effect(() => {
+    untrack(() => {
+      void load();
+    });
+  });
+</script>
+
+<div data-app>
+  <span data-state>{feed.state}</span>
+  <span data-problem>{feed.problem}</span>
+  <button data-again onclick={() => { void load(); }}>Load again</button>
+  <ul>
+    {#each feed.posts as post (post.id)}
+      <li data-post>
+        <span data-title>{post.title}</span>
+      </li>
+    {/each}
+  </ul>
+</div>

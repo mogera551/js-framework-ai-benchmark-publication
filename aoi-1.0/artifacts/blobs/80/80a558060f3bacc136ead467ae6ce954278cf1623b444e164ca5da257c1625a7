@@ -1,0 +1,82 @@
+<script setup lang="ts">
+import { ref, watch, onBeforeUnmount } from 'vue';
+import { loadItems, type Item } from './lib/api';
+
+const open = ref(false);
+const asked = ref(0);
+const state = ref<'idle' | 'loading' | 'ready'>('idle');
+const items = ref<Item[]>([]);
+let latest = 0;
+let alive = true;
+
+async function ask() {
+  const id = ++latest;
+  asked.value++;
+  state.value = 'loading';
+  try {
+    const result = await loadItems();
+    if (!alive || id !== latest) return;
+    items.value = result;
+    state.value = 'ready';
+  } catch {
+    if (!alive || id !== latest) return;
+    items.value = [];
+    state.value = 'ready';
+  }
+}
+
+function openPanel() {
+  if (open.value) return;
+  open.value = true;
+  ask();
+}
+
+function closePanel() {
+  open.value = false;
+}
+
+const seen = new WeakSet<Event>();
+function onKey(e: KeyboardEvent) {
+  if (seen.has(e)) return;
+  seen.add(e);
+  if (!open.value) return;
+  if (e.key !== 'r') return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  ask();
+}
+
+let attached = false;
+function attach() {
+  if (attached || typeof window === 'undefined') return;
+  attached = true;
+  document.addEventListener('keydown', onKey, true);
+  window.addEventListener('keydown', onKey);
+}
+function detach() {
+  if (!attached) return;
+  attached = false;
+  document.removeEventListener('keydown', onKey, true);
+  window.removeEventListener('keydown', onKey);
+}
+
+watch(open, (v) => (v ? attach() : detach()));
+
+onBeforeUnmount(() => {
+  alive = false;
+  detach();
+});
+</script>
+
+<template>
+  <div data-app>
+    <button data-open type="button" @click="openPanel">Open</button>
+    <span data-asked>{{ asked }}</span>
+    <span data-state>{{ state }}</span>
+    <div v-if="open" data-panel>
+      <button data-close type="button" @click="closePanel">Close</button>
+      <ul>
+        <li v-for="item in items" :key="item.id" data-row>{{ item.label }}</li>
+      </ul>
+    </div>
+  </div>
+</template>

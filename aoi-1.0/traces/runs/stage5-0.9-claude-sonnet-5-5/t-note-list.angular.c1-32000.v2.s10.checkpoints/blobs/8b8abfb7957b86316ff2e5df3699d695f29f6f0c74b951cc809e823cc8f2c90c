@@ -1,0 +1,2 @@
+<h1 class="visually-hidden" hidden>Hello, {{ title() }}</h1>
+<app-note-list />

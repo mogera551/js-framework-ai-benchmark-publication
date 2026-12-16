@@ -1,0 +1,55 @@
+// What has happened to the board, and what was stepped back past. No framework here.
+//
+// A history is a present board, the boards that came before it (most recent last),
+// and the boards that were stepped back past (next one first). Every function takes
+// a history and gives back another, never touching the one it was given.
+
+import type { Board } from './board';
+
+export type History = { past: Board[]; present: Board; future: Board[] };
+
+export function start(present: Board): History {
+  return { past: [], present, future: [] };
+}
+
+function same(a: Board, b: Board): boolean {
+  if (a === b) return true;
+  if (a.issued !== b.issued || a.cards.length !== b.cards.length) return false;
+  return a.cards.every((c, i) => {
+    const d = b.cards[i];
+    return c.id === d.id && c.text === d.text && c.over === d.over;
+  });
+}
+
+/** Record a fresh change. Anything stepped back past is gone for good. */
+export function record(history: History, change: (board: Board) => Board): History {
+  const next = change(history.present);
+  if (same(next, history.present)) return history;
+  return { past: [...history.past, history.present], present: next, future: [] };
+}
+
+export function canUndo(history: History): boolean {
+  return history.past.length > 0;
+}
+
+export function canRedo(history: History): boolean {
+  return history.future.length > 0;
+}
+
+/** Step back one change; with nothing behind, the same history comes back. */
+export function undo(history: History): History {
+  if (history.past.length === 0) return history;
+  const previous = history.past[history.past.length - 1];
+  return {
+    past: history.past.slice(0, -1),
+    present: previous,
+    future: [history.present, ...history.future],
+  };
+}
+
+/** Step forward one change; with nothing ahead, the same history comes back. */
+export function redo(history: History): History {
+  if (history.future.length === 0) return history;
+  const [next, ...rest] = history.future;
+  return { past: [...history.past, history.present], present: next, future: rest };
+}

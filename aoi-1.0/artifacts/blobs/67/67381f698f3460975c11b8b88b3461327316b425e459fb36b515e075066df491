@@ -1,0 +1,81 @@
+<script setup lang="ts">
+import { ref, watch, onBeforeUnmount } from 'vue'
+import { loadItems, type Item } from './lib/api'
+
+type State = 'idle' | 'loading' | 'ready'
+
+const open = ref(false)
+const asked = ref(0)
+const state = ref<State>('idle')
+const items = ref<Item[]>([])
+
+let latest = 0
+
+async function ask() {
+  const id = ++latest
+  asked.value++
+  state.value = 'loading'
+  try {
+    const result = await loadItems()
+    if (id !== latest) return
+    items.value = result
+    state.value = 'ready'
+  } catch {
+    if (id !== latest) return
+    state.value = 'ready'
+  }
+}
+
+function onKey(e: KeyboardEvent) {
+  if (!open.value) return
+  if (e.key === 'r' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    ask()
+  }
+}
+
+let listening = false
+function attach() {
+  if (listening) return
+  window.addEventListener('keydown', onKey)
+  listening = true
+}
+function detach() {
+  if (!listening) return
+  window.removeEventListener('keydown', onKey)
+  listening = false
+}
+
+watch(open, (isOpen) => {
+  if (isOpen) attach()
+  else detach()
+})
+
+function openPanel() {
+  if (open.value) return
+  open.value = true
+  ask()
+}
+
+function closePanel() {
+  open.value = false
+}
+
+onBeforeUnmount(() => {
+  detach()
+  latest++
+})
+</script>
+
+<template>
+  <div data-app>
+    <button type="button" data-open @click="openPanel">Open</button>
+    <span data-asked>{{ asked }}</span>
+    <span data-state>{{ state }}</span>
+    <div v-if="open" data-panel>
+      <button type="button" data-close @click="closePanel">Close</button>
+      <ul>
+        <li v-for="item in items" :key="item.id" data-row>{{ item.label }}</li>
+      </ul>
+    </div>
+  </div>
+</template>

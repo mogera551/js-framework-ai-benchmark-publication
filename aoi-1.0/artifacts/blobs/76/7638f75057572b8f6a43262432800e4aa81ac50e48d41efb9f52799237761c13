@@ -1,0 +1,37 @@
+// What has happened to the board: the boards behind and the boards ahead.
+// No framework anywhere in this file.
+
+import type { Board } from './board';
+
+export type Timeline = { past: Board[]; present: Board; future: Board[] };
+
+export function start(board: Board): Timeline {
+  return { past: [], present: board, future: [] };
+}
+
+// Record a change. A change that changes nothing is not recorded.
+// Making a change forgets what could have been done again.
+export function commit(h: Timeline, next: Board): Timeline {
+  if (next === h.present) return h;
+  return { past: [...h.past, h.present], present: next, future: [] };
+}
+
+export function canUndo(h: Timeline): boolean {
+  return h.past.length > 0;
+}
+
+export function canRedo(h: Timeline): boolean {
+  return h.future.length > 0;
+}
+
+export function undo(h: Timeline): Timeline {
+  const previous: Board | undefined = h.past[h.past.length - 1];
+  if (previous === undefined) return h;
+  return { past: h.past.slice(0, -1), present: previous, future: [h.present, ...h.future] };
+}
+
+export function redo(h: Timeline): Timeline {
+  const next: Board | undefined = h.future[0];
+  if (next === undefined) return h;
+  return { past: [...h.past, h.present], present: next, future: h.future.slice(1) };
+}

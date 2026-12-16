@@ -1,0 +1,11 @@
+<script>
+  let message = $state('');
+  let count = $derived([...message].length);
+</script>
+
+<div data-app>
+  <input data-message bind:value={message} />
+  <span data-count>{count}</span>
+  <button data-shout onclick={() => (message = message.toUpperCase())}>Shout</button>
+  <button data-clear onclick={() => (message = '')}>Clear</button>
+</div>

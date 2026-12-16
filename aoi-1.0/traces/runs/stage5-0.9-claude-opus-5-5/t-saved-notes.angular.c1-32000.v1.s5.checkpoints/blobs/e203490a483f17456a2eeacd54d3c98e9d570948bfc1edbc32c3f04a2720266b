@@ -1,0 +1,9 @@
+import { Component } from '@angular/core';
+import { SavedNotes } from './saved-notes';
+
+@Component({
+  selector: 'app-root',
+  imports: [SavedNotes],
+  templateUrl: './app.html',
+})
+export class App {}

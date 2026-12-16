@@ -1,0 +1,28 @@
+import { useState } from 'react'
+
+export function countCharacters(text: string): number {
+  return Array.from(text).length
+}
+
+export default function ShoutBox() {
+  const [message, setMessage] = useState('')
+
+  return (
+    <div data-app>
+      <input
+        data-message
+        type="text"
+        aria-label="Message"
+        value={message}
+        onChange={(e) => setMessage(e.target.value)}
+      />
+      <span data-count aria-live="polite">{countCharacters(message)}</span>
+      <button type="button" data-shout onClick={() => setMessage((m) => m.toUpperCase())}>
+        Shout
+      </button>
+      <button type="button" data-clear onClick={() => setMessage('')}>
+        Clear
+      </button>
+    </div>
+  )
+}

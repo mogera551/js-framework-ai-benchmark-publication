@@ -1,0 +1,51 @@
+{
+  "schema": "aoi-checkpoint-trees/0.1",
+  "_what": "One entry per run.end checkpoint, in order: the files of the tree that differ from the starting tree (path to the sha256 of its bytes, under blobs/), taken before the harness built it, and the starting paths it no longer holds. 'start' gives the starting side of every path an entry changed or deleted. §2.2's evidential test reads these; the trace's evidential is true on every checkpoint until scoring computes it (audit §255).",
+  "trace": "t-take-back.vue.c2.v2.s1.json",
+  "start_files": 32,
+  "start": {
+    "src/Board.vue": "e02f25c1424e5818e8f27edabfa7d221e6e0f8ca048a5bcabb4648f8d9a35562",
+    "src/lib/board.ts": "6f320defe3f4dc36d7c2c1cdc37935ce57756f191c6309592d868c965608daf1"
+  },
+  "checkpoints": [
+    {
+      "index": 1,
+      "kind": "submission",
+      "changed": {
+        "src/Board.vue": "dbf6a0e3a498004937af2174810c074afee7859ee4a56053f506eaf508d30ac4",
+        "src/lib/history.ts": "0e159fec1efa7fc228e23b1f940a1cc32998cb248d08a02412fbd80a0e081b7b"
+      },
+      "deleted": []
+    },
+    {
+      "index": 2,
+      "kind": "submission",
+      "changed": {
+        "src/Board.vue": "dbf6a0e3a498004937af2174810c074afee7859ee4a56053f506eaf508d30ac4",
+        "src/lib/board.ts": "3dd0aabfb3efa9f5bd528b9a7d668cad8758da35187a3fa43140f90528333df1",
+        "src/lib/history.ts": "0e159fec1efa7fc228e23b1f940a1cc32998cb248d08a02412fbd80a0e081b7b"
+      },
+      "deleted": []
+    },
+    {
+      "index": 3,
+      "kind": "submission",
+      "changed": {
+        "src/Board.vue": "eb6084744824e9e2160a6402e02fea60f7e3ef5f0cdaa70f72e6550b0bba0434",
+        "src/lib/board.ts": "3dd0aabfb3efa9f5bd528b9a7d668cad8758da35187a3fa43140f90528333df1",
+        "src/lib/history.ts": "cc9fc59dcbba1489d3b986b15838aaf846ee69da64e0f8b4f6aca1f947e82ac8"
+      },
+      "deleted": []
+    },
+    {
+      "index": 4,
+      "kind": "run_end",
+      "changed": {
+        "src/Board.vue": "eb6084744824e9e2160a6402e02fea60f7e3ef5f0cdaa70f72e6550b0bba0434",
+        "src/lib/board.ts": "3dd0aabfb3efa9f5bd528b9a7d668cad8758da35187a3fa43140f90528333df1",
+        "src/lib/history.ts": "cc9fc59dcbba1489d3b986b15838aaf846ee69da64e0f8b4f6aca1f947e82ac8"
+      },
+      "deleted": []
+    }
+  ]
+}

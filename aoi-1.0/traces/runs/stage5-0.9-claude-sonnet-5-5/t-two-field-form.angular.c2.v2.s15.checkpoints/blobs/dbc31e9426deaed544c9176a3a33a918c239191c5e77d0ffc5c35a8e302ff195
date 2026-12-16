@@ -1,0 +1,37 @@
+import { Component, computed, signal } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  template: `
+    <div data-app>
+      <input data-name #nameBox [value]="name()" (input)="name.set(nameBox.value)" />
+      <input data-quantity #qtyBox [value]="quantity()" (input)="quantity.set(qtyBox.value)" />
+      <button data-add [disabled]="!valid()" (click)="add(nameBox, qtyBox)">Add</button>
+      <ul>
+        @for (item of items(); track $index) {
+          <li data-row><span data-label>{{ item }}</span></li>
+        }
+      </ul>
+    </div>
+  `,
+})
+export class App {
+  readonly name = signal('');
+  readonly quantity = signal('');
+  readonly items = signal<string[]>([]);
+
+  readonly valid = computed(() => {
+    const q = this.quantity().trim();
+    return this.name().trim().length > 0 && /^\d+$/.test(q) && parseInt(q, 10) > 0;
+  });
+
+  add(nameBox: HTMLInputElement, qtyBox: HTMLInputElement) {
+    if (!this.valid()) return;
+    const label = `${this.name().trim()} x${parseInt(this.quantity().trim(), 10)}`;
+    this.items.update((l) => [...l, label]);
+    this.name.set('');
+    this.quantity.set('');
+    nameBox.value = '';
+    qtyBox.value = '';
+  }
+}

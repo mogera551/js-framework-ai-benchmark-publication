@@ -1,0 +1,51 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+function labels(root: HTMLElement): string[] {
+  return Array.from(root.querySelectorAll('[data-row] [data-label]')).map(
+    (e) => e.textContent?.trim() ?? ''
+  );
+}
+
+function noteFor(root: HTMLElement, id: string): HTMLInputElement {
+  return root.querySelector(`[data-row][data-row-id="${id}"] [data-note]`) as HTMLInputElement;
+}
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  it('should create the app', () => {
+    const fixture = TestBed.createComponent(App);
+    expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('keeps notes with their items across reverse and remove', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(labels(root)).toEqual(['Apple', 'Banana', 'Cherry']);
+
+    for (const [id, text] of [['a', 'red'], ['b', 'yellow'], ['c', 'dark']]) {
+      const input = noteFor(root, id);
+      input.value = text;
+      input.dispatchEvent(new Event('input'));
+    }
+    fixture.detectChanges();
+
+    (root.querySelector('[data-reorder]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(labels(root)).toEqual(['Cherry', 'Banana', 'Apple']);
+    expect(noteFor(root, 'a').value).toBe('red');
+    expect(noteFor(root, 'c').value).toBe('dark');
+
+    (root.querySelector('[data-remove][data-remove-id="b"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(labels(root)).toEqual(['Cherry', 'Apple']);
+    expect(noteFor(root, 'a').value).toBe('red');
+    expect(noteFor(root, 'c').value).toBe('dark');
+  });
+});

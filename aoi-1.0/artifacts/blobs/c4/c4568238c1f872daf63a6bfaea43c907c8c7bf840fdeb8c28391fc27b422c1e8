@@ -1,0 +1,54 @@
+import { Component, computed, signal } from '@angular/core';
+import { canAdd, formatRow, parseQuantity } from './two-field-form';
+
+interface Row {
+  id: number;
+  label: string;
+}
+
+@Component({
+  selector: 'app-root',
+  template: `
+    <div data-app>
+      <input
+        data-name
+        type="text"
+        aria-label="Name"
+        [value]="name()"
+        (input)="name.set($any($event.target).value)"
+        (change)="name.set($any($event.target).value)"
+      />
+      <input
+        data-quantity
+        type="text"
+        inputmode="numeric"
+        aria-label="Quantity"
+        [value]="quantity()"
+        (input)="quantity.set($any($event.target).value)"
+        (change)="quantity.set($any($event.target).value)"
+      />
+      <button data-add type="button" [disabled]="!valid()" (click)="add()">Add</button>
+      <ul>
+        @for (row of rows(); track row.id) {
+          <li data-row><span data-label>{{ row.label }}</span></li>
+        }
+      </ul>
+    </div>
+  `,
+})
+export class App {
+  protected readonly name = signal('');
+  protected readonly quantity = signal('');
+  protected readonly rows = signal<Row[]>([]);
+  protected readonly valid = computed(() => canAdd(this.name(), this.quantity()));
+  private nextId = 1;
+
+  protected add(): void {
+    const q = parseQuantity(this.quantity());
+    if (!canAdd(this.name(), this.quantity()) || q === null) return;
+    const label = formatRow(this.name(), q);
+    this.rows.update((r) => [...r, { id: this.nextId++, label }]);
+    this.name.set('');
+    this.quantity.set('');
+  }
+}

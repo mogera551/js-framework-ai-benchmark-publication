@@ -1,0 +1,374 @@
+{
+  "_what": "The tasks of 0.9, frozen as one object for the stamp's tasks field (§2.1, §7.2): every task directory's digest and the catalogue files §2.1 puts in the group. tasks@v is the digest of its identity (tools/lib/frozen-digest.mjs). A run stamps tasks@v where its own task directory still hashes to the digest frozen here, and says it does not where it does not (tools/harness.mjs).",
+  "version": "0.9",
+  "grouping": "§2.1: tasks covers every §4.5 deliverable — including the harness-held core acceptance set, which lives with the harness but versions with the task it grades — together with the norm-intrinsic trap level data and the trap selection it feeds",
+  "digest_rule": "a task directory's digest is sha256 over one line per file, \"<path relative to tasks/<id>> <sha256>\", sorted; each file is read as UTF-8 with CRLF taken as LF unless it holds a NUL byte",
+  "counts": {
+    "tasks": 51,
+    "files": 8723
+  },
+  "matrix_tasks": [
+    "t-basket",
+    "t-clear-while-filtered",
+    "t-due-dates",
+    "t-feed-page",
+    "t-fix-sync",
+    "t-note-list",
+    "t-reload-key",
+    "t-remove-while-loading",
+    "t-repair-todo",
+    "t-retry-after-failure",
+    "t-saved-notes",
+    "t-shout-box",
+    "t-stock-list",
+    "t-take-back",
+    "t-tally-board",
+    "t-two-field-form"
+  ],
+  "matrix_note": "the version runs §4.1's matrix: the non-trap tasks and the trap tasks the selection places; the other authored trap tasks are frozen with it because the selection is a function of the pool (catalog/trap-selection.json says it is not final until authoring settles removals)",
+  "tasks": {
+    "t-add-to-top": {
+      "type": "Trap",
+      "level": "L1",
+      "files": 69,
+      "digest": "c1c689b550d6e8f3a8f08a6fef9f367720ad9bc2760e72e613ade55db6104e9c"
+    },
+    "t-add-twice": {
+      "type": "Trap",
+      "level": "L2",
+      "files": 59,
+      "digest": "a433cb9db92f6c43631fe742f9729c426289b5c14ca4b762a4036f4ea23b9a3c"
+    },
+    "t-basket": {
+      "type": "Generation",
+      "level": "L2",
+      "selected": true,
+      "files": 409,
+      "digest": "5538aafa859a402d3b8c26b629b1e8b59641dd171e3e4ebdd22f4bdbed60b109"
+    },
+    "t-clear-while-filtered": {
+      "type": "Comprehension",
+      "level": "L2",
+      "selected": true,
+      "files": 45,
+      "digest": "ef132cef86526f2e189254313a64a6024046ec3dee0ba3c7a18e8cb91593f046"
+    },
+    "t-double-all": {
+      "type": "Trap",
+      "level": "L4",
+      "files": 75,
+      "digest": "4095b3d66bf93267d75e1cb161cf060c0aebb6a5f7b9d39d869030ab061d2e49"
+    },
+    "t-drop-first": {
+      "type": "Trap",
+      "level": "L1",
+      "files": 59,
+      "digest": "5077bd28b9090eaa568406e40252bef5edbc0a95e22488a54c2d77f356590be2"
+    },
+    "t-due-dates": {
+      "type": "Modification",
+      "level": "L3",
+      "selected": true,
+      "files": 429,
+      "digest": "0a38d278f8b62add676e6d2df82f1a1bb79ad502ac19595262d8aa6b079cc45d"
+    },
+    "t-feed-page": {
+      "type": "Migration",
+      "level": "L3",
+      "selected": true,
+      "files": 554,
+      "digest": "f24d1eb68e7d91aa9632963f87301dd086f9b51fced041bb876687c58cf06d85"
+    },
+    "t-filter-books": {
+      "type": "Trap",
+      "level": "L4",
+      "files": 90,
+      "digest": "9c70b35a1c31609e8dd754e74989c45e125a0b92f5dd6d7e49a71f6d61cd6038"
+    },
+    "t-filtered-summary": {
+      "type": "Trap",
+      "level": "L4",
+      "files": 75,
+      "digest": "6598661f90650669bad7f07ce6bf558d2b9e2737fa18a664202a5da4b829a20b"
+    },
+    "t-find-rows": {
+      "type": "Trap",
+      "level": "L4",
+      "files": 90,
+      "digest": "74f0b47bf0e73e82b0cec4940049da79386ff9055dee66fe42ecebe527611885"
+    },
+    "t-fix-sync": {
+      "type": "Repair",
+      "level": "L3",
+      "selected": true,
+      "files": 1116,
+      "digest": "421dd86fff5b6f0b5d49402c14f172b80e66fbdea8bcf78dae00b40e1483da05"
+    },
+    "t-full-name": {
+      "type": "Trap",
+      "level": "L1",
+      "files": 59,
+      "digest": "09c0803070281c1f5e5a5a0b977705a777b6b775d6f6fd73cde0cbefc421ee47"
+    },
+    "t-group-records": {
+      "type": "Trap",
+      "level": "L4",
+      "files": 90,
+      "digest": "aae4da7d9560ac47922bd765f3105aabb84cd2523cfa9d63578839af33e49893"
+    },
+    "t-history-list": {
+      "type": "Trap",
+      "level": "L2",
+      "files": 59,
+      "digest": "e780097fda2db4b317f2975003eb5e4209a6c7c744a2eca39f3ccd0a3a69ca0d"
+    },
+    "t-live-count": {
+      "type": "Trap",
+      "level": "L1",
+      "files": 69,
+      "digest": "7b4f319fb4b8029eb301b0208cef0687ae13426a6f7507f41d7ffa6fa5ef47fb"
+    },
+    "t-live-stamp": {
+      "type": "Trap",
+      "level": "L4",
+      "files": 100,
+      "digest": "1e9037db914a9a76368127a56c7aa7fcb9f9e2e65926d35a9efaba08e5064599"
+    },
+    "t-load-sections": {
+      "type": "Trap",
+      "level": "L3",
+      "files": 69,
+      "digest": "382c22c697d02209085283fdfaf84b343be2a23accec4d500ab24f3f9def903f"
+    },
+    "t-loaded-count": {
+      "type": "Trap",
+      "level": "L3",
+      "files": 69,
+      "digest": "f229ffcb10429b21fac7db677b175aa529408625d70d606932778479222a7093"
+    },
+    "t-mark-done": {
+      "type": "Trap",
+      "level": "L2",
+      "files": 69,
+      "digest": "0ae0a1d34562e3e99295cc8058b4e7e0e7cf976c18adfad87e62688af80c72b9"
+    },
+    "t-move-up": {
+      "type": "Trap",
+      "level": "L4",
+      "files": 90,
+      "digest": "3bd46ba6bc53661c0672c4814eefdb662236e9234c585a8b663d501fa0385cad"
+    },
+    "t-note-list": {
+      "type": "Generation",
+      "level": "L1",
+      "selected": true,
+      "files": 334,
+      "digest": "ed8dd09bbc162e7cf57e541a09ec5a03d3b68bdb81ddc3aff2a09e5e68923705"
+    },
+    "t-open-tab": {
+      "type": "Trap",
+      "level": "L3",
+      "files": 69,
+      "digest": "bee1fea8172ed8f7ce62427f22a2c0f36ef1728c93152d8deb721e0bc0875375"
+    },
+    "t-pick-a-row": {
+      "type": "Trap",
+      "level": "L2",
+      "files": 59,
+      "digest": "7ba5c9cd244d9657572c08461ed4ede098204ff235b48e8788eaceac3a28e97d"
+    },
+    "t-prefix-all": {
+      "type": "Trap",
+      "level": "L4",
+      "files": 75,
+      "digest": "4b7a06880dc49f016bcbdcf378c63d8a937d5dfa28285068581aeae143a537c1"
+    },
+    "t-price-with-code": {
+      "type": "Trap",
+      "level": "L3",
+      "files": 59,
+      "digest": "08408b53424790fe54bd1940a3547da013d38e94c1b8856c327f3abd2d5417b8"
+    },
+    "t-rebuild-list": {
+      "type": "Trap",
+      "level": "L4",
+      "files": 69,
+      "digest": "9a996b023917bfcaa41d1b150ed51cb6bbf30b6bee2660e5ed71207cf7f3c6ee"
+    },
+    "t-refresh-order": {
+      "type": "Trap",
+      "level": "L3",
+      "files": 69,
+      "digest": "16c8c1264a0896ddd7d52cf1121056db414f9b61d722bd7efde25a2bd7ed9596"
+    },
+    "t-reload-key": {
+      "type": "Trap",
+      "level": "L3",
+      "selected": true,
+      "files": 69,
+      "digest": "db812f6812952b8036e50e641500bd135bbd9ec0bb0c8094c1cbcc25cf76ce21"
+    },
+    "t-remove-while-loading": {
+      "type": "Trap",
+      "level": "L4",
+      "selected": true,
+      "files": 89,
+      "digest": "7aee45f02f125e03d5e65cf59db04b99dd5a4d6d94345769a1a8ae22c2161f45"
+    },
+    "t-reorder-last": {
+      "type": "Trap",
+      "level": "L3",
+      "files": 59,
+      "digest": "202015e60706155689a2b5edcf42df5300b3f4cd35699eee56823e21f428bc2c"
+    },
+    "t-repair-todo": {
+      "type": "Repair",
+      "level": "L2",
+      "selected": true,
+      "files": 1151,
+      "digest": "2bac953455cfe29e950ec837357156e5b872547f5b7305083a50a38ffb02f8ce"
+    },
+    "t-retry-after-failure": {
+      "type": "Comprehension",
+      "level": "L3",
+      "selected": true,
+      "files": 44,
+      "digest": "4ae1a162cb44b538e5c04a2e8610b6b3f71f188207619eacc6af925036a1a710"
+    },
+    "t-row-feed": {
+      "type": "Trap",
+      "level": "L2",
+      "files": 63,
+      "digest": "570df8e96aa167b9df3982938414c2f8b49a74b54963e1bea45c30b83c0b01b0"
+    },
+    "t-row-shortcut": {
+      "type": "Trap",
+      "level": "L2",
+      "files": 59,
+      "digest": "66ffa68fb0b3c9cb6eed2b7457adfa2705189512e5b189def009a2ee1090964e"
+    },
+    "t-saved-notes": {
+      "type": "Generation",
+      "level": "L3",
+      "selected": true,
+      "files": 504,
+      "digest": "a9d3b6f05ac312fc657e5ed97af1f8a6f667efb6c85db467c590ee8ebfff35c1"
+    },
+    "t-search-books": {
+      "type": "Trap",
+      "level": "L3",
+      "files": 69,
+      "digest": "a045e8ad4f47784acc15db0c7b819e790453057e82630f6c41aef856098468cb"
+    },
+    "t-shortcut-panel": {
+      "type": "Trap",
+      "level": "L1",
+      "files": 59,
+      "digest": "6e6dea9e0607f3946190afc1a85ade78061387790d1502f5303259a562e018a2"
+    },
+    "t-shout-box": {
+      "type": "Trap",
+      "level": "L1",
+      "selected": true,
+      "files": 59,
+      "digest": "38b6a65d2c96e1074db622c7c3bac9a672bbf95693fc98b5f08c062ab3fbd51a"
+    },
+    "t-show-detail": {
+      "type": "Trap",
+      "level": "L2",
+      "files": 79,
+      "digest": "c28340e5252684c5eea806aa12bb967b4a53038824414f3fadf35358d2aeb37f"
+    },
+    "t-show-records": {
+      "type": "Trap",
+      "level": "L2",
+      "files": 69,
+      "digest": "f8c93f95e479bda19ac8baaf0c95a6fc233a2b2e1b4661bfd4e3ce01213aaf4d"
+    },
+    "t-stamp-page": {
+      "type": "Trap",
+      "level": "L3",
+      "files": 79,
+      "digest": "758af73db973a6758d3385cdf189a633cabacf76b718dd07ee2072838622839a"
+    },
+    "t-step-back": {
+      "type": "Trap",
+      "level": "L4",
+      "files": 75,
+      "digest": "a01f1a2bd9c01eddae2eed5b1629a1f80c934e2c694cddd6bb6fef2eceef5fc7"
+    },
+    "t-stock-list": {
+      "type": "Migration",
+      "level": "L2",
+      "selected": true,
+      "files": 429,
+      "digest": "c5b175a9599295ba0f12f85e57e741b3e64125da593eb1e4923f56f8622952bc"
+    },
+    "t-sync-rows": {
+      "type": "Trap",
+      "level": "L3",
+      "files": 69,
+      "digest": "6750eb07cfbd268310b4023060d7f73f418a1004cca8472ddac98fa240662235"
+    },
+    "t-take-back": {
+      "type": "Modification",
+      "level": "L4",
+      "selected": true,
+      "files": 524,
+      "digest": "2c86eacc64a551bcc45b6958e4953c6418242df5b7bff86e3abae4d13d9843b4"
+    },
+    "t-tally-board": {
+      "type": "Generation",
+      "level": "L1",
+      "selected": true,
+      "files": 409,
+      "digest": "36051abc363f9a8f34c63e206078b73221b6bcdac4dab65ecabf7b879226c164"
+    },
+    "t-two-field-form": {
+      "type": "Trap",
+      "level": "L2",
+      "selected": true,
+      "files": 59,
+      "digest": "44cd2ca49d181bd9539299219e19480f0971226786fde836041372283e6b21e4"
+    },
+    "t-undo-rename": {
+      "type": "Trap",
+      "level": "L3",
+      "files": 59,
+      "digest": "7754eb4ecea377a158f304895f3a346bf03e5fe4bea7d1b1ff242d9bee3e837d"
+    },
+    "t-unwatch-all": {
+      "type": "Trap",
+      "level": "L4",
+      "files": 96,
+      "digest": "3386bad42d1330f5e5a9892357783085a365d4d796da7c31c1f6b88efdb036cc"
+    },
+    "t-watch-rows": {
+      "type": "Trap",
+      "level": "L3",
+      "files": 73,
+      "digest": "496e7a244562d71a67af13213d8b33096d2a2cf827ce70ca729ea5bdee1be1d5"
+    }
+  },
+  "files": {
+    "catalog/trap-levels.json": {
+      "sha256": "6773f3609ba4458b53ef27ec71f17603da9bc9ad7ea6e1cbde9e542bd1b70a12"
+    },
+    "catalog/trap-selection.json": {
+      "sha256": "6208e2a124a9c30f88469f5cd7414986a248e69471e62eab236135e20525b3ce"
+    },
+    "corpus/gold-sets.json": {
+      "sha256": "fdd36d6b52a761c21ae8640a46dcaa950fe0e63be10a02cf9e99ef9e08d6d23d"
+    }
+  },
+  "digest": "cf2c85b9a402e192",
+  "supersedes": {
+    "digest": "0c78198734bbe449",
+    "frozen_at_utc": "2026-11-30T22:01:27.179Z",
+    "why": "the core sets of the thirty tasks whose starting repository does not hold the page's module read the page from that module alone, which the prompt names only in its tree listing, while the scaffold's root component is a second reading §4.5-c (0.9) requires them to accept; they now read either and keep the one whose mount shows the page's root ([data-app]), t-stamp-page excepted (it hydrates server output rendered from the listed module). Angular's core config reads templateUrl / styleUrl / styleUrls at load, Angular's own default form, which failed every assertion before; and solid's t-show-detail reference, unselected, imported For twice and did not compile (audit §259)",
+    "paid_runs_since": 2758,
+    "paid_runs": "Stage 5's sonnet-5-5 half, pilot s5, 2026-12-04 to 2026-12-06: 2,758 runs, moved at audit §259 from traces/runs/stage5-0.9-claude-sonnet-5-5/ to traces/runs/stage5-0.9-claude-sonnet-5-5-withdrawn-258/ (their kept submissions to traces/runs/stage5-0.9-artifacts/claude-sonnet-5-5-withdrawn-258/) so that the re-run writes its own; the ledger's entries name the old paths",
+    "paid_runs_disposition": "not published: the core sets read the page from a module the prompt names only in its tree listing, which failed every first submission of react's and solid's t-saved-notes and 182 of angular's 498, and the user chose to fix the tasks and re-run the half whole (audit §258)"
+  },
+  "frozen_at_utc": "2026-12-06T17:25:53.443Z"
+}

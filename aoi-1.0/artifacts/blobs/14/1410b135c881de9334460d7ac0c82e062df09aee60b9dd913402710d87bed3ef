@@ -1,0 +1,32 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+
+const name = ref('')
+const quantity = ref('')
+const rows = ref<{ name: string; quantity: number }[]>([])
+
+const valid = computed(() => {
+  const q = quantity.value.trim()
+  return name.value.trim() !== '' && /^\d+$/.test(q) && Number(q) > 0
+})
+
+function add() {
+  if (!valid.value) return
+  rows.value.push({ name: name.value.trim(), quantity: Number(quantity.value.trim()) })
+  name.value = ''
+  quantity.value = ''
+}
+</script>
+
+<template>
+  <div data-app>
+    <input data-name v-model="name" />
+    <input data-quantity v-model="quantity" />
+    <button data-add :disabled="!valid" @click="add">Add</button>
+    <ul>
+      <li v-for="(r, i) in rows" :key="i" data-row>
+        <span data-label>{{ r.name }} x{{ r.quantity }}</span>
+      </li>
+    </ul>
+  </div>
+</template>

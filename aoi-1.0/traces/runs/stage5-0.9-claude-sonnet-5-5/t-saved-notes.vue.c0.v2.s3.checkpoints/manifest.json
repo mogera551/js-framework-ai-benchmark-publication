@@ -1,0 +1,45 @@
+{
+  "schema": "aoi-checkpoint-trees/0.1",
+  "_what": "One entry per run.end checkpoint, in order: the files of the tree that differ from the starting tree (path to the sha256 of its bytes, under blobs/), taken before the harness built it, and the starting paths it no longer holds. 'start' gives the starting side of every path an entry changed or deleted. §2.2's evidential test reads these; the trace's evidential is true on every checkpoint until scoring computes it (audit §255).",
+  "trace": "t-saved-notes.vue.c0.v2.s3.json",
+  "start_files": 30,
+  "start": {
+    "src/App.vue": "1959756ec40cf99b2143debb93fdbb913f3293082e20db4bf6a2e26e311624d3",
+    "src/lib/notes.ts": "a8414a9305a1cd9e6e2be106efbd0765b937b8ae50045ef1566f98ab4eb05c89",
+    "src/views/HomeView.vue": "22e0f121aa5da2c13f232f06bc6bab1d8f388506312d60bb854c82f5a4201cc3"
+  },
+  "checkpoints": [
+    {
+      "index": 1,
+      "kind": "submission",
+      "changed": {
+        "src/App.vue": "6bb872e31645c6350a11da6fa889a590717c7222d6dcec640a3cbe65aefcbc2c",
+        "src/SavedNotes.vue": "dd459196e005cd7b8b1877aa30f061791f0b1358769eec093a2d95a70c7e5004",
+        "src/lib/notes.ts": "2cc2ed6c6bc78e34e736bbdce079462de51d5170609c65e5b9044cab8dcbc3ad"
+      },
+      "deleted": []
+    },
+    {
+      "index": 2,
+      "kind": "submission",
+      "changed": {
+        "src/App.vue": "6bb872e31645c6350a11da6fa889a590717c7222d6dcec640a3cbe65aefcbc2c",
+        "src/SavedNotes.vue": "b1be2f9a7da0cea0e47e3f9d363d1f08e76b5690675b8671da135890a2c306d4",
+        "src/lib/notes.ts": "2cc2ed6c6bc78e34e736bbdce079462de51d5170609c65e5b9044cab8dcbc3ad",
+        "src/views/HomeView.vue": "ce88e6bf87c1f13062c539631a342f5f12b21b6f1ac4fb0e305734597dcce2f3"
+      },
+      "deleted": []
+    },
+    {
+      "index": 3,
+      "kind": "run_end",
+      "changed": {
+        "src/App.vue": "6bb872e31645c6350a11da6fa889a590717c7222d6dcec640a3cbe65aefcbc2c",
+        "src/SavedNotes.vue": "b1be2f9a7da0cea0e47e3f9d363d1f08e76b5690675b8671da135890a2c306d4",
+        "src/lib/notes.ts": "2cc2ed6c6bc78e34e736bbdce079462de51d5170609c65e5b9044cab8dcbc3ad",
+        "src/views/HomeView.vue": "ce88e6bf87c1f13062c539631a342f5f12b21b6f1ac4fb0e305734597dcce2f3"
+      },
+      "deleted": []
+    }
+  ]
+}

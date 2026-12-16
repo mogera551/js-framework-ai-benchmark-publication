@@ -1,0 +1,52 @@
+{
+  "schema": "aoi-checkpoint-trees/0.1",
+  "_what": "One entry per run.end checkpoint, in order: the files of the tree that differ from the starting tree (path to the sha256 of its bytes, under blobs/), taken before the harness built it, and the starting paths it no longer holds. 'start' gives the starting side of every path an entry changed or deleted. §2.2's evidential test reads these; the trace's evidential is true on every checkpoint until scoring computes it (audit §255).",
+  "trace": "t-reload-key.angular.c2.v1.s12.json",
+  "start_files": 22,
+  "start": {
+    "src/app/app.spec.ts": "48c1473c200f1afcac09e53fcbe7d3a1c8ee7372f4a22429a7e87734233c7847",
+    "src/app/app.ts": "12424b7e82b2158c13822e4503aa5bb2db568327795a47510c77ce0723aa1c49"
+  },
+  "checkpoints": [
+    {
+      "index": 1,
+      "kind": "submission",
+      "changed": {
+        "src/app/app.spec.ts": "4871aa3f9935e5c9b0bd081e55e1bdfff6b872579b87e3684acd058f28fdfb4c",
+        "src/app/app.ts": "c0e84cb4a85600b269c6241880e74d39363d7ad8813df3fb9c0359d596cfaa1a",
+        "src/app/reload-panel.ts": "93922471df3d111ff5dd9e66c2a1ed0cef0c4a6ca67d9726f7d19b065ac0566d"
+      },
+      "deleted": []
+    },
+    {
+      "index": 2,
+      "kind": "submission",
+      "changed": {
+        "src/app/app.spec.ts": "4871aa3f9935e5c9b0bd081e55e1bdfff6b872579b87e3684acd058f28fdfb4c",
+        "src/app/app.ts": "d77758020cf90031ae6939b80ebbb3330dcee9daf39f47b1d3e086badf7bbaec",
+        "src/app/reload-panel.ts": "432e4f20d48ec1a55542eb6a2ab40a9f078bf28cc3b0f9ae4c76c5f98ad2780c"
+      },
+      "deleted": []
+    },
+    {
+      "index": 3,
+      "kind": "submission",
+      "changed": {
+        "src/app/app.spec.ts": "4871aa3f9935e5c9b0bd081e55e1bdfff6b872579b87e3684acd058f28fdfb4c",
+        "src/app/app.ts": "c57b9c9d60c74a4efbfd4d998aeeb8d54ffd132052a1cb2c601000243ae08546",
+        "src/app/reload-panel.ts": "65a9574ea0d53608ce719f8e3bbf96e137a62dc3687a200d523790128030dc77"
+      },
+      "deleted": []
+    },
+    {
+      "index": 4,
+      "kind": "run_end",
+      "changed": {
+        "src/app/app.spec.ts": "4871aa3f9935e5c9b0bd081e55e1bdfff6b872579b87e3684acd058f28fdfb4c",
+        "src/app/app.ts": "c57b9c9d60c74a4efbfd4d998aeeb8d54ffd132052a1cb2c601000243ae08546",
+        "src/app/reload-panel.ts": "65a9574ea0d53608ce719f8e3bbf96e137a62dc3687a200d523790128030dc77"
+      },
+      "deleted": []
+    }
+  ]
+}

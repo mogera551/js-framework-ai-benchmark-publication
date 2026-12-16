@@ -1,0 +1,65 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  function setup() {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    return { fixture, el: fixture.nativeElement as HTMLElement };
+  }
+
+  function type(el: HTMLElement, id: string, value: string) {
+    const input = el.querySelector(
+      `[data-row][data-row-id="${id}"] [data-note]`
+    ) as HTMLInputElement;
+    input.value = value;
+    input.dispatchEvent(new Event('input'));
+  }
+
+  function rows(el: HTMLElement) {
+    return Array.from(el.querySelectorAll('[data-row]')).map((r) => ({
+      id: r.getAttribute('data-row-id'),
+      label: r.querySelector('[data-label]')?.textContent?.trim(),
+      note: (r.querySelector('[data-note]') as HTMLInputElement).value,
+    }));
+  }
+
+  it('renders three fruits', () => {
+    const { el } = setup();
+    expect(el.querySelector('[data-app]')).toBeTruthy();
+    expect(rows(el).map((r) => r.label)).toEqual(['Apple', 'Banana', 'Cherry']);
+  });
+
+  it('keeps notes with items when reversed', () => {
+    const { fixture, el } = setup();
+    type(el, 'a', 'red');
+    type(el, 'b', 'yellow');
+    fixture.detectChanges();
+    (el.querySelector('[data-reorder]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(rows(el)).toEqual([
+      { id: 'c', label: 'Cherry', note: '' },
+      { id: 'b', label: 'Banana', note: 'yellow' },
+      { id: 'a', label: 'Apple', note: 'red' },
+    ]);
+  });
+
+  it('keeps other notes when a row is removed', () => {
+    const { fixture, el } = setup();
+    type(el, 'a', 'red');
+    type(el, 'c', 'dark');
+    fixture.detectChanges();
+    (el.querySelector('[data-remove-id="a"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(rows(el)).toEqual([
+      { id: 'b', label: 'Banana', note: '' },
+      { id: 'c', label: 'Cherry', note: 'dark' },
+    ]);
+  });
+});

@@ -1,0 +1,54 @@
+import { useState } from 'react'
+import { add, change, remove, wanted, total, type Item } from './lib/basket'
+
+export function Basket() {
+  const [items, setItems] = useState<Item[]>([])
+  const [text, setText] = useState('')
+  const [onlyWanted, setOnlyWanted] = useState(false)
+  const [counter, setCounter] = useState(1)
+
+  function handleAdd() {
+    if (text.trim() === '') return
+    const id = 'i' + counter
+    const next = add(items, text)
+    // keep ids unique even after removals
+    next[next.length - 1] = { ...next[next.length - 1], id }
+    setItems(next)
+    setCounter(counter + 1)
+    setText('')
+  }
+
+  const shown = onlyWanted ? wanted(items) : items
+
+  return (
+    <div data-app="">
+      <input data-new="" value={text} onChange={(e) => setText(e.target.value)} />
+      <button type="button" data-add="" onClick={handleAdd}>
+        Add
+      </button>
+      <button type="button" data-only-wanted="" onClick={() => setOnlyWanted(!onlyWanted)}>
+        Only what is wanted
+      </button>
+      <ul>
+        {shown.map((item) => (
+          <li data-row="" key={item.id}>
+            <span data-name="">{item.name}</span>
+            <span data-qty="">{item.qty}</span>
+            <button type="button" data-more="" onClick={() => setItems(change(items, item.id, 1))}>
+              More
+            </button>
+            <button type="button" data-less="" onClick={() => setItems(change(items, item.id, -1))}>
+              Fewer
+            </button>
+            <button type="button" data-remove="" onClick={() => setItems(remove(items, item.id))}>
+              Take out
+            </button>
+          </li>
+        ))}
+      </ul>
+      <span data-total="">{total(items)}</span>
+    </div>
+  )
+}
+
+export default Basket

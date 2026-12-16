@@ -1,0 +1,21 @@
+import { useState } from 'react'
+
+export default function ShoutBox() {
+  const [message, setMessage] = useState('')
+  return (
+    <div data-app>
+      <input
+        data-message
+        value={message}
+        onChange={(e) => setMessage(e.target.value)}
+      />
+      <span data-count>{Array.from(message).length}</span>
+      <button data-shout onClick={() => setMessage(message.toUpperCase())}>
+        Shout
+      </button>
+      <button data-clear onClick={() => setMessage('')}>
+        Clear
+      </button>
+    </div>
+  )
+}

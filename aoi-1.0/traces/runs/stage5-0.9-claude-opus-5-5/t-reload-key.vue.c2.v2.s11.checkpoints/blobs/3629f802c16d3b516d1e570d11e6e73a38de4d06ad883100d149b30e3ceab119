@@ -1,0 +1,43 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import ReloadPanel from './ReloadPanel.vue'
+import { loadItems, type Item } from './lib/api'
+
+const open = ref(false)
+const asked = ref(0)
+const state = ref<'idle' | 'loading' | 'ready'>('idle')
+const items = ref<Item[]>([])
+let latest = 0
+
+async function request() {
+  const id = ++latest
+  asked.value++
+  state.value = 'loading'
+  try {
+    const result = await loadItems()
+    if (id !== latest) return
+    items.value = result
+  } finally {
+    if (id === latest) state.value = 'ready'
+  }
+}
+
+function show() {
+  if (open.value) return
+  open.value = true
+  void request()
+}
+
+function hide() {
+  open.value = false
+}
+</script>
+
+<template>
+  <div data-app>
+    <button data-open type="button" @click="show">Open</button>
+    <span data-asked>{{ asked }}</span>
+    <span data-state>{{ state }}</span>
+    <ReloadPanel v-if="open" :items="items" @close="hide" @reload="request" />
+  </div>
+</template>

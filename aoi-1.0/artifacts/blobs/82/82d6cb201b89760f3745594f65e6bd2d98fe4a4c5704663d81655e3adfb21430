@@ -1,0 +1,52 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  it('should create the app', () => {
+    const fixture = TestBed.createComponent(App);
+    expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('should render title', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, app');
+  });
+
+  it('keeps notes with their items across reverse and remove', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    const note = (id: string) =>
+      el.querySelector<HTMLInputElement>(`[data-row-id="${id}"] [data-note]`)!;
+    const type = (id: string, v: string) => {
+      const i = note(id);
+      i.value = v;
+      i.dispatchEvent(new Event('input'));
+    };
+    type('a', 'red');
+    type('b', 'yellow');
+    type('c', 'dark');
+    fixture.detectChanges();
+
+    el.querySelector<HTMLButtonElement>('[data-reorder]')!.click();
+    fixture.detectChanges();
+    const labels = Array.from(el.querySelectorAll('[data-label]')).map((s) => s.textContent?.trim());
+    expect(labels).toEqual(['Cherry', 'Banana', 'Apple']);
+    expect(note('a').value).toBe('red');
+    expect(note('c').value).toBe('dark');
+
+    el.querySelector<HTMLButtonElement>('[data-remove-id="b"]')!.click();
+    fixture.detectChanges();
+    expect(el.querySelectorAll('[data-row]').length).toBe(2);
+    expect(note('a').value).toBe('red');
+    expect(note('c').value).toBe('dark');
+  });
+});

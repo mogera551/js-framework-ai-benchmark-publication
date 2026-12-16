@@ -1,0 +1,504 @@
+{
+  "schema": "aoi-trace/0.7",
+  "run": {
+    "index_version": "AOI@2026-12",
+    "task": {
+      "id": "t-saved-notes",
+      "version": "0.6",
+      "variant": "public"
+    },
+    "framework": {
+      "name": "angular",
+      "version": "20.3.29"
+    },
+    "model": {
+      "name": "claude-opus-5-5",
+      "version": "claude-opus-5-5"
+    },
+    "components": {
+      "harness": "harness@e1c207775371fdf6",
+      "corpus": "sealed@6fb61f8e16cfbead adversarial@edfcb93cef5ac4a7 c-mix@8cfd6795b6668956",
+      "retriever": "6e6f2469529678d6",
+      "catalog": "catalog@ae7844876bccf164 angular@20.3.29+react@19.2.8+solid@1.9.15+svelte@5.56.10+vue@3.5.41",
+      "tasks": "tasks@cf2c85b9a402e192",
+      "weights": "weights@820e3c287b76b388 excluded@893bb9c4cee2f9dd",
+      "registry": "registry@ef3852f8a1966801",
+      "judge": "2b6794a45f33a0d6",
+      "tokenizer": "3e3644762e322beb",
+      "mode": "documented default development configuration (§3.6); scaffold angular@c6a107d9396a7b3b"
+    },
+    "condition": {
+      "tau": 0,
+      "pull": "clean"
+    },
+    "prompt_variant": "v2",
+    "seed": 4,
+    "trial": 4,
+    "knobs": {
+      "n_sub": 10,
+      "N_stall": 3,
+      "N_idle": 10,
+      "run_limit": {
+        "wall_clock": 60,
+        "tokens": 920100,
+        "tool_calls": 600
+      }
+    }
+  },
+  "events": [
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "18f0b78b713daf3f"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "f3a06fc6b8580bed"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "bc053e184165f85e"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "276a0044b7db537e"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "b0ae384a2b28f364"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "4fab5baaca5c14d2"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "7ae45ad102eab3b6"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "fff0e6dc5626f82b"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "bee3d094bd6c620b"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "7d01226345966b27"
+    },
+    {
+      "type": "hint.given",
+      "ladder_step": 1,
+      "kind": "idle"
+    },
+    {
+      "type": "retrieval.query",
+      "query": "saved notes component requirement"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/rsc/server-components.md",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/rsc/server-components.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/browser.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/reactive-utilities/untrack.mdx",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/rsc/server-actions.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "store format version notes serialise"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/installation.md",
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/migration-vuex.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/rsc/server-components.md",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/rsc/server-components.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(3)configuration/(0)environment-variables.mdx"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "the saved notes could not be read"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/rsc/server-components.md",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/rsc/server-components.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/reactive-utilities/untrack.mdx",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/browser.md",
+        "vue@3.5.41/vuejs/docs/src/guide/typescript/overview.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "data-app data-status acceptance test contract"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@19.2.15/angular/angular/adev/src/content/best-practices/error-handling.md",
+        "angular@20.3.29/angular/angular/adev/src/content/best-practices/error-handling.md",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/Suspense.md",
+        "angular@20.3.29/angular/angular/adev/src/content/tutorials/signals/steps/5-component-communication-with-signals/README.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/forms/overview.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "Angular component selector bootstrap test harness"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/testing/using-component-harnesses.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/testing/using-component-harnesses.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/testing/creating-component-harnesses.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/testing/creating-component-harnesses.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/testing/component-harnesses-testing-environments.md"
+      ]
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "b335630551682c19"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "8b287eda5e8316fc"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "2d2675bb4687601a"
+    },
+    {
+      "type": "retrieval.query",
+      "query": "jotting Write it down Take off"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/99-legacy/31-legacy-svelte-self.md",
+        "react@19.2.8/reactjs/react.dev/src/content/learn/scaling-up-with-reducer-and-context.md",
+        "react@18.3.1/reactjs/react.dev/src/content/learn/scaling-up-with-reducer-and-context.md",
+        "vue@3.5.41/vuejs/docs/src/guide/extras/composition-api-faq.md",
+        "react@18.3.1/reactjs/react.dev/src/content/learn/your-first-component.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "project convention lib framework-free store outlives page"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@19.2.15/angular/angular/adev/src/content/tools/libraries/creating-libraries.md",
+        "angular@20.3.29/angular/angular/adev/src/content/tools/libraries/creating-libraries.md",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/solid-start/building-your-application/api-routes.mdx",
+        "angular@20.3.29/angular/angular/adev/src/content/tools/cli/schematics-for-libraries.md",
+        "angular@19.2.15/angular/angular/adev/src/content/tools/cli/schematics-for-libraries.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "saved-notes"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/rsc/server-components.md",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/rsc/server-components.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/browser.md",
+        "vue@3.5.41/vuejs/docs/src/guide/typescript/overview.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/reactive-utilities/untrack.mdx"
+      ]
+    },
+    {
+      "type": "doc.open",
+      "doc_id": "angular@20.3.29/angular/angular/adev/src/content/best-practices/error-handling.md",
+      "version_tag": "angular@20.3.29",
+      "tokens": 1245,
+      "scaffold": false
+    },
+    {
+      "type": "retrieval.query",
+      "query": "notes page store load save status ready loaded saved"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@19.2.15/angular/angular/adev/src/content/reference/migrations/overview.md",
+        "angular@20.3.29/angular/angular/adev/src/content/reference/migrations/overview.md",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/Suspense.md",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/solid-start/advanced/session.mdx",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react-dom/server/renderToReadableStream.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "§4.5-d editions"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/reactive-utilities/split-props.mdx",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/06-snippet.md",
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/05-misc/03-typescript.md",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/solid-router/reference/data-apis/cache.mdx",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/use.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "localStorage persist list parse JSON corrupt"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/cookbook/client-side-storage.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-start/v1/(1)advanced/(4)serialization.mdx",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/browser.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-start/v2/(1)advanced/(4)serialization.mdx",
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/04-compiler-and-api/01-svelte-compiler.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "data-row data-text data-remove"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useActionState.md",
+        "angular@19.2.15/angular/angular/adev/src/content/tutorials/first-app/steps/08-ngFor/README.md",
+        "angular@20.3.29/angular/angular/adev/src/content/tutorials/first-app/steps/08-ngFor/README.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/i18n/translation-files.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/i18n/translation-files.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "unreadable stored value status message list unchanged"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-router/reference/data-apis/query.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/advanced-concepts/fine-grained-reactivity.mdx",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/useDeferredValue.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(1)advanced-concepts/(0)fine-grained-reactivity.mdx",
+        "react@18.3.1/reactjs/react.dev/src/content/learn/tutorial-tic-tac-toe.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "store schema version migration older format stored data"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-start/v2/(2)migrating-from-v1.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-start/v1/(0)building-your-application/(1)api-routes.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/solid-start/building-your-application/api-routes.mdx",
+        "angular@20.3.29/angular/angular/adev/src/content/tools/cli/schematics-authoring.md",
+        "angular@19.2.15/angular/angular/adev/src/content/tools/cli/schematics-authoring.md"
+      ]
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "2ee894bf23aa44ff"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "b55cdbef4907b704"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "ce434ef5cc161194"
+    },
+    {
+      "type": "retrieval.query",
+      "query": "No framework anywhere in this file"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/add-react-to-an-existing-project.md",
+        "react@19.2.8/reactjs/react.dev/src/content/learn/add-react-to-an-existing-project.md",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/solid-start/building-your-application/css-and-styling.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-start/v1/(0)building-your-application/(2)css-and-styling.mdx",
+        "react@18.3.1/reactjs/react.dev/src/content/learn/start-a-new-react-project.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "Angular signals component list add remove input template track"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/directives/overview.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/binding.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/forms/template-driven-forms.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/forms/template-driven-forms.md",
+        "angular@20.3.29/angular/angular/adev/src/content/tutorials/signals/steps/5-component-communication-with-signals/README.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "NG0955 track expression duplicate keys"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@19.2.15/angular/angular/adev/src/content/reference/errors/overview.md",
+        "angular@20.3.29/angular/angular/adev/src/content/reference/errors/overview.md",
+        "angular@19.2.15/angular/angular/adev/src/content/reference/errors/NG0955.md",
+        "angular@20.3.29/angular/angular/adev/src/content/reference/errors/NG0955.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/98-reference/.generated/compile-errors.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "untrusted data from storage validate shape"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-start/v2/(2)guides/(0)security.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-start/v1/(2)guides/(0)security.mdx",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/rsc/use-server.md",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/rsc/use-server.md",
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/cookbook/client-side-storage.md"
+      ]
+    },
+    {
+      "type": "doc.open",
+      "doc_id": "angular@20.3.29/angular/angular/adev/src/content/reference/errors/NG0955.md",
+      "version_tag": "angular@20.3.29",
+      "tokens": 323,
+      "scaffold": false
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/lib/notes.ts",
+        "src/app/saved-notes.ts",
+        "src/app/app.ts",
+        "src/app/app.spec.ts"
+      ],
+      "tokens_out": 1159
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 1,
+      "tree_hash": "e9f4c8991b78fd23db66ec193914228512a8aeddf53ba7f68897aaca998e90c5",
+      "files": [
+        ".editorconfig",
+        ".gitignore",
+        ".vscode/extensions.json",
+        ".vscode/launch.json",
+        ".vscode/tasks.json",
+        "README.md",
+        "angular.json",
+        "package-lock.json",
+        "package.json",
+        "public/favicon.ico",
+        "src/app/app.config.ts",
+        "src/app/app.css",
+        "src/app/app.html",
+        "src/app/app.routes.ts",
+        "src/app/app.spec.ts",
+        "src/app/app.ts",
+        "src/app/saved-notes.ts",
+        "src/index.html",
+        "src/lib/notes.ts",
+        "src/lib/store.ts",
+        "src/main.ts",
+        "src/styles.css",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "tsconfig.spec.json"
+      ]
+    },
+    {
+      "type": "exec.build",
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 1,
+      "core": [
+        {
+          "test_id": "the page starts with no notes and nothing to report",
+          "passed": true
+        },
+        {
+          "test_id": "a note that is written down is on the list, and the field is cleared",
+          "passed": true
+        },
+        {
+          "test_id": "what is saved comes back when it is loaded",
+          "passed": true
+        },
+        {
+          "test_id": "a store holding something the page did not write is reported, not obeyed",
+          "passed": true
+        },
+        {
+          "test_id": "taking a note off leaves the others, and saving keeps that",
+          "passed": true
+        }
+      ],
+      "new_regressions": [],
+      "green": true
+    },
+    {
+      "type": "run.end",
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "checkpoints": [
+        {
+          "kind": "hint",
+          "build_ok": true,
+          "core_passed_any": false,
+          "evidential": true
+        },
+        {
+          "kind": "submission",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "run_end",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+import { Component, signal } from '@angular/core';
+import { NoteList } from './note-list';
+
+@Component({
+  selector: 'app-root',
+  imports: [NoteList],
+  template: `<app-note-list />`,
+})
+export class App {
+  protected readonly title = signal('app');
+}

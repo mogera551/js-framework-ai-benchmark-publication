@@ -1,0 +1,33 @@
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+
+@Component({
+  selector: 'app-shout-box',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div data-app>
+      <input
+        #box
+        data-message
+        type="text"
+        aria-label="Message"
+        [value]="message()"
+        (input)="message.set(box.value)"
+      />
+      <span data-count>{{ count() }}</span>
+      <button type="button" data-shout (click)="shout()">Shout</button>
+      <button type="button" data-clear (click)="clear()">Clear</button>
+    </div>
+  `,
+})
+export class ShoutBox {
+  readonly message = signal('');
+  readonly count = computed(() => this.message().length);
+
+  shout(): void {
+    this.message.update((m) => m.toUpperCase());
+  }
+
+  clear(): void {
+    this.message.set('');
+  }
+}

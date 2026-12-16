@@ -1,0 +1,19 @@
+<script lang="ts">
+	let message = $state('');
+	const count = $derived([...message].length);
+
+	function shout() {
+		message = message.toUpperCase();
+	}
+
+	function clear() {
+		message = '';
+	}
+</script>
+
+<div data-app>
+	<input data-message bind:value={message} />
+	<span data-count>{count}</span>
+	<button type="button" data-shout onclick={shout}>Shout</button>
+	<button type="button" data-clear onclick={clear}>Clear</button>
+</div>

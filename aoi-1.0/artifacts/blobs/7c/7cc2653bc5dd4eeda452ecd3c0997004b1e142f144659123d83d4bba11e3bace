@@ -1,0 +1,35 @@
+<script lang="ts">
+	type Item = { id: string; label: string; note: string };
+
+	let items: Item[] = $state([
+		{ id: 'a', label: 'Apple', note: '' },
+		{ id: 'b', label: 'Banana', note: '' },
+		{ id: 'c', label: 'Cherry', note: '' }
+	]);
+
+	function reorder() {
+		items = [...items].reverse();
+	}
+
+	function remove(id: string) {
+		items = items.filter((item) => item.id !== id);
+	}
+</script>
+
+<div data-app>
+	<button type="button" data-reorder onclick={reorder}>Reverse</button>
+	<ul>
+		{#each items as item (item.id)}
+			<li data-row data-row-id={item.id}>
+				<span data-label>{item.label}</span>
+				<input data-note type="text" aria-label={`Note for ${item.label}`} bind:value={item.note} />
+				<button
+					type="button"
+					data-remove
+					data-remove-id={item.id}
+					onclick={() => remove(item.id)}>Remove</button
+				>
+			</li>
+		{/each}
+	</ul>
+</div>

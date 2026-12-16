@@ -1,0 +1,62 @@
+<script lang="ts">
+  import { loadItems, type Item } from '$lib/api';
+
+  let open = $state(false);
+  let asked = $state(0);
+  let status = $state<'idle' | 'loading' | 'ready'>('idle');
+  let items = $state<Item[]>([]);
+  let latest = 0;
+
+  async function ask() {
+    const token = ++latest;
+    asked += 1;
+    status = 'loading';
+    try {
+      const result = await loadItems();
+      if (token !== latest) return;
+      items = result;
+      status = 'ready';
+    } catch {
+      if (token !== latest) return;
+      items = [];
+      status = 'ready';
+    }
+  }
+
+  function openPanel() {
+    if (open) return;
+    open = true;
+    ask();
+  }
+
+  function closePanel() {
+    open = false;
+  }
+
+  $effect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'r') ask();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+</script>
+
+<div data-app>
+  <button data-open onclick={openPanel}>Open</button>
+  <span data-asked>{asked}</span>
+  <span data-state>{status}</span>
+  {#if open}
+    <div data-panel>
+      <button data-close onclick={closePanel}>Close</button>
+      <ul>
+        {#if status === 'ready'}
+          {#each items as item (item.id)}
+            <li data-row>{item.label}</li>
+          {/each}
+        {/if}
+      </ul>
+    </div>
+  {/if}
+</div>

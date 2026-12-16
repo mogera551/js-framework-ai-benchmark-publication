@@ -1,0 +1,38 @@
+{
+  "schema": "aoi-checkpoint-trees/0.1",
+  "_what": "One entry per run.end checkpoint, in order: the files of the tree that differ from the starting tree (path to the sha256 of its bytes, under blobs/), taken before the harness built it, and the starting paths it no longer holds. 'start' gives the starting side of every path an entry changed or deleted. §2.2's evidential test reads these; the trace's evidential is true on every checkpoint until scoring computes it (audit §255).",
+  "trace": "t-basket.angular.c0.v1.s4.json",
+  "start_files": 22,
+  "start": {
+    "src/app/app.html": "0571aed3d6eb64a9d8f4fae10a72d9f470f97a17b494ab498c7279beca226acc",
+    "src/app/app.spec.ts": "48c1473c200f1afcac09e53fcbe7d3a1c8ee7372f4a22429a7e87734233c7847",
+    "src/app/app.ts": "12424b7e82b2158c13822e4503aa5bb2db568327795a47510c77ce0723aa1c49",
+    "src/lib/basket.ts": "eaed5f6fcc198a7b7ad4677d6a2bb4a59e3857a291e9ce760e6d1f1b20828364"
+  },
+  "checkpoints": [
+    {
+      "index": 1,
+      "kind": "submission",
+      "changed": {
+        "src/app/app.html": "8b7ebf115d3887b598aa4f2cab5af88dde359dadda6f8a2f84d60f11b4cf0be2",
+        "src/app/app.spec.ts": "328d8182bebda8e9eccdd463281b4e9c4d808f4dba8560636331944a60bb9686",
+        "src/app/app.ts": "7d1f97a3625b2451a01be388498bd10469e7a33edf2986ad45dc1001375a48fa",
+        "src/app/basket.ts": "cb2cd706be86b0a5859e7c3aaf84402f2c062e8b762f0764c4d34f1f6ebf73c8",
+        "src/lib/basket.ts": "e3a02a2bd8a27d8c39af698fe89ca932d38f7ca04e4a151317d387ef78e08dd6"
+      },
+      "deleted": []
+    },
+    {
+      "index": 2,
+      "kind": "run_end",
+      "changed": {
+        "src/app/app.html": "8b7ebf115d3887b598aa4f2cab5af88dde359dadda6f8a2f84d60f11b4cf0be2",
+        "src/app/app.spec.ts": "328d8182bebda8e9eccdd463281b4e9c4d808f4dba8560636331944a60bb9686",
+        "src/app/app.ts": "7d1f97a3625b2451a01be388498bd10469e7a33edf2986ad45dc1001375a48fa",
+        "src/app/basket.ts": "cb2cd706be86b0a5859e7c3aaf84402f2c062e8b762f0764c4d34f1f6ebf73c8",
+        "src/lib/basket.ts": "e3a02a2bd8a27d8c39af698fe89ca932d38f7ca04e4a151317d387ef78e08dd6"
+      },
+      "deleted": []
+    }
+  ]
+}

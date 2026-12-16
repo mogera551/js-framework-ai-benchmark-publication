@@ -1,0 +1,83 @@
+<script setup lang="ts">
+import { ref, onBeforeUnmount } from 'vue'
+import { loadItems, type Item } from './lib/api'
+
+type State = 'idle' | 'loading' | 'ready'
+
+const isOpen = ref(false)
+const asked = ref(0)
+const state = ref<State>('idle')
+const items = ref<Item[]>([])
+
+let latest = 0
+let listening = false
+let unmounted = false
+
+async function fetchList() {
+  const token = ++latest
+  asked.value++
+  state.value = 'loading'
+  try {
+    const result = await loadItems()
+    if (unmounted || token !== latest) return
+    items.value = result
+    state.value = 'ready'
+  } catch {
+    if (unmounted || token !== latest) return
+    items.value = []
+    state.value = 'ready'
+  }
+}
+
+function onKeydown(e: KeyboardEvent) {
+  if (!isOpen.value) return
+  if (e.ctrlKey || e.metaKey || e.altKey) return
+  if (e.key === 'r' || e.key === 'R') {
+    fetchList()
+  }
+}
+
+function addListener() {
+  if (listening) return
+  window.addEventListener('keydown', onKeydown)
+  listening = true
+}
+
+function removeListener() {
+  if (!listening) return
+  window.removeEventListener('keydown', onKeydown)
+  listening = false
+}
+
+function open() {
+  if (isOpen.value) return
+  isOpen.value = true
+  addListener()
+  fetchList()
+}
+
+function close() {
+  if (!isOpen.value) return
+  isOpen.value = false
+  removeListener()
+}
+
+onBeforeUnmount(() => {
+  unmounted = true
+  removeListener()
+})
+</script>
+
+<template>
+  <div data-app>
+    <button type="button" data-open @click="open">Open</button>
+    <span data-asked>{{ asked }}</span>
+    <span data-state>{{ state }}</span>
+    <div v-if="isOpen" data-panel>
+      <button type="button" data-close @click="close">Close</button>
+      <ul>
+        <li v-for="item in items" :key="item.id" data-row>{{ item.label }}</li>
+      </ul>
+    </div>
+  </div>
+</template>

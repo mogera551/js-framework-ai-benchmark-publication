@@ -1,0 +1,353 @@
+{
+  "schema": "aoi-trace/0.7",
+  "run": {
+    "index_version": "0.7",
+    "task": {
+      "id": "t-tally-board",
+      "version": "0.6",
+      "variant": "public"
+    },
+    "framework": {
+      "name": "angular",
+      "version": "20.3.29"
+    },
+    "model": {
+      "name": "claude-opus-5-5",
+      "version": "claude-opus-5-5"
+    },
+    "components": {
+      "harness": "harness@504f476c366e99dc",
+      "corpus": "6fb61f8e16cfbead",
+      "retriever": "6e6f2469529678d6",
+      "catalog": "angular@20.3.29+react@19.2.8+solid@1.9.15+svelte@5.56.10+vue@3.5.41",
+      "tasks": "0.6",
+      "weights": "none — §6.4 registers them and no artifact here carries them",
+      "registry": "none — the calibration registry is not carried here",
+      "judge": "9a406a330d9d17f1",
+      "tokenizer": "3e3644762e322beb",
+      "mode": "documented default development configuration (§3.6); scaffold angular@c6a107d9396a7b3b"
+    },
+    "condition": {
+      "tau": 0,
+      "pull": "clean"
+    },
+    "prompt_variant": "v2",
+    "seed": 5,
+    "trial": 5,
+    "knobs": {
+      "n_sub": 10,
+      "N_stall": 3,
+      "N_idle": 10,
+      "run_limit": {
+        "wall_clock": 60,
+        "tokens": 920100,
+        "tool_calls": 600
+      }
+    }
+  },
+  "events": [
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "18f0b78b713daf3f"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "c3517055de7e1ac5"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "c475d69e176afbf2"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "b0ae384a2b28f364"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "4fab5baaca5c14d2"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "fff0e6dc5626f82b"
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/app/tally-board.ts",
+        "src/app/app.ts",
+        "src/app/app.html"
+      ],
+      "tokens_out": 317
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "804847a527a74f0f"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "bee3d094bd6c620b"
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/app/app.spec.ts"
+      ],
+      "tokens_out": 152
+    },
+    {
+      "type": "hint.given",
+      "ladder_step": 1,
+      "kind": "idle"
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 1,
+      "tree_hash": "88f556d30d9e87788a6fc121e9a881070f5e4a6fc25a3e4cc562517f41599cc6",
+      "files": [
+        ".editorconfig",
+        ".gitignore",
+        ".vscode/extensions.json",
+        ".vscode/launch.json",
+        ".vscode/tasks.json",
+        "README.md",
+        "angular.json",
+        "package-lock.json",
+        "package.json",
+        "public/favicon.ico",
+        "src/app/app.config.ts",
+        "src/app/app.css",
+        "src/app/app.html",
+        "src/app/app.routes.ts",
+        "src/app/app.spec.ts",
+        "src/app/app.ts",
+        "src/app/tally-board.ts",
+        "src/index.html",
+        "src/lib/tally.ts",
+        "src/main.ts",
+        "src/styles.css",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "tsconfig.spec.json"
+      ]
+    },
+    {
+      "type": "exec.build",
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 1,
+      "core": [
+        {
+          "test_id": "the board starts with every tally at nothing, and a total of nothing",
+          "passed": true
+        },
+        {
+          "test_id": "counting one tally raises that one and leaves the other alone",
+          "passed": true
+        },
+        {
+          "test_id": "the total is what the tallies come to, however they were counted",
+          "passed": true
+        },
+        {
+          "test_id": "Start again puts every tally back to nothing",
+          "passed": true
+        }
+      ],
+      "new_regressions": [],
+      "green": true
+    },
+    {
+      "type": "retrieval.query",
+      "query": "tally board requirement"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/tutorial-tic-tac-toe.md",
+        "react@19.2.8/reactjs/react.dev/src/content/learn/tutorial-tic-tac-toe.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/03-each.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-start/v2/(0)building-your-application/(2)css-and-styling.mdx",
+        "vue@2.7.16/README.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "data-app data-row data-count data-total data-reset contract"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useActionState.md",
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/01-svelte-components.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/02-$state.md",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/Children.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/Children.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "Angular signals computed component template"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@20.3.29/angular/angular/adev/src/content/tutorials/signals/steps/7-using-signals-with-services/README.md",
+        "angular@20.3.29/angular/angular/adev/src/content/tutorials/signals/steps/2-deriving-state-with-computed-signals/README.md",
+        "angular@20.3.29/angular/angular/adev/src/content/tutorials/signals/steps/8-using-signals-with-directives/README.md",
+        "angular@20.3.29/angular/angular/adev/src/content/tutorials/signals/steps/3-deriving-state-with-linked-signals/README.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/signals/overview.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "tally count reset total accessibility aria-live"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/02-$state.md",
+        "angular@20.3.29/angular/angular/adev/src/content/best-practices/a11y.md",
+        "angular@19.2.15/angular/angular/adev/src/content/best-practices/a11y.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/98-reference/.generated/compile-warnings.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useActionState.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "task requirement acceptance tests hidden convention project"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/useReducer.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useReducer.md",
+        "react@18.3.1/reactjs/react.dev/src/content/learn/extracting-state-logic-into-a-reducer.md",
+        "react@19.2.8/reactjs/react.dev/src/content/learn/extracting-state-logic-into-a-reducer.md",
+        "angular@20.3.29/angular/angular/adev/src/content/tools/cli/cli-builder.md"
+      ]
+    },
+    {
+      "type": "doc.open",
+      "doc_id": "angular@20.3.29/angular/angular/adev/src/content/tutorials/signals/steps/2-deriving-state-with-computed-signals/README.md",
+      "version_tag": "angular@20.3.29",
+      "tokens": 849,
+      "scaffold": false
+    },
+    {
+      "type": "retrieval.query",
+      "query": "ChangeDetectionStrategy OnPush best practices"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/zoneless.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/zoneless.md",
+        "angular@19.2.15/angular/angular/adev/src/content/best-practices/runtime-performance/skipping-subtrees.md",
+        "angular@20.3.29/angular/angular/adev/src/content/best-practices/runtime-performance/skipping-subtrees.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/components/advanced-configuration.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "t-note-list five editions"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/05-misc/01-faq.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/07-misc/99-faq.md",
+        "react@18.3.1/reactjs/react.dev/src/content/learn/describing-the-ui.md",
+        "react@19.2.8/reactjs/react.dev/src/content/learn/describing-the-ui.md",
+        "react@18.3.1/reactjs/react.dev/src/content/learn/thinking-in-react.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "tally.ts START bump reset total"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/02-$state.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useActionState.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/98-reference/.generated/client-warnings.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useTransition.md"
+      ]
+    },
+    {
+      "type": "doc.open",
+      "doc_id": "angular@20.3.29/angular/angular/adev/src/content/best-practices/a11y.md",
+      "version_tag": "angular@20.3.29",
+      "tokens": 1986,
+      "scaffold": false
+    },
+    {
+      "type": "retrieval.query",
+      "query": "counter button increment each row independent state key"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/preserving-and-resetting-state.md",
+        "react@19.2.8/reactjs/react.dev/src/content/learn/preserving-and-resetting-state.md",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/guides/state-management.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(2)guides/(1)state-management.mdx",
+        "react@18.3.1/reactjs/react.dev/src/content/learn/queueing-a-series-of-state-updates.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "Angular track expression @for identity"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@19.2.15/angular/angular/adev/src/content/reference/errors/NG0956.md",
+        "angular@20.3.29/angular/angular/adev/src/content/reference/errors/NG0956.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/templates/control-flow.md",
+        "angular@19.2.15/angular/angular/adev/src/content/reference/errors/NG0955.md"
+      ]
+    },
+    {
+      "type": "run.end",
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "checkpoints": [
+        {
+          "kind": "hint",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "submission",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "run_end",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        }
+      ]
+    }
+  ]
+}

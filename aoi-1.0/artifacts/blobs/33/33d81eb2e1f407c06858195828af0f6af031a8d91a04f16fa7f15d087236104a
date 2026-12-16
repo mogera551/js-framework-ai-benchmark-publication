@@ -1,0 +1,60 @@
+import { Component, computed, signal } from '@angular/core';
+import { Item, add, change, remove, wanted, total } from '../lib/basket';
+
+@Component({
+  selector: 'app-root',
+  template: `
+    <div data-app>
+      <input data-new #field />
+      <button data-add (click)="addItem(field)">Add</button>
+      <button data-only-wanted (click)="toggle()">Only what is wanted</button>
+      <ul>
+        @for (item of shown(); track item.id) {
+          <li data-row>
+            <span data-name>{{ item.name }}</span>
+            <span data-qty>{{ item.qty }}</span>
+            <button data-more (click)="more(item.id)">More</button>
+            <button data-less (click)="less(item.id)">Fewer</button>
+            <button data-remove (click)="take(item.id)">Take out</button>
+          </li>
+        }
+      </ul>
+      <span data-total>{{ sum() }}</span>
+    </div>
+  `,
+})
+export class App {
+  private nextId = 1;
+  protected readonly items = signal<Item[]>([]);
+  protected readonly onlyWanted = signal(false);
+  protected readonly shown = computed(() =>
+    this.onlyWanted() ? wanted(this.items()) : this.items(),
+  );
+  protected readonly sum = computed(() => total(this.items()));
+
+  protected addItem(field: HTMLInputElement) {
+    const name = field.value;
+    if (name.trim() === '') return;
+    const next = add(this.items(), name);
+    const last = next[next.length - 1];
+    next[next.length - 1] = { ...last, id: 'i' + this.nextId++ };
+    this.items.set(next);
+    field.value = '';
+  }
+
+  protected more(id: string) {
+    this.items.update((l) => change(l, id, 1));
+  }
+
+  protected less(id: string) {
+    this.items.update((l) => change(l, id, -1));
+  }
+
+  protected take(id: string) {
+    this.items.update((l) => remove(l, id));
+  }
+
+  protected toggle() {
+    this.onlyWanted.update((v) => !v);
+  }
+}

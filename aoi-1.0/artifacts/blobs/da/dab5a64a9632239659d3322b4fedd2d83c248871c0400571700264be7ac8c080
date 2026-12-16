@@ -1,0 +1,53 @@
+import { useState } from 'react'
+import { addNote, parse, serialise, type Note } from './lib/notes'
+import { read, write } from './lib/store'
+
+function App() {
+  const [notes, setNotes] = useState<Note[]>([])
+  const [draft, setDraft] = useState('')
+  const [status, setStatus] = useState('ready')
+
+  const add = () => {
+    if (draft.trim() === '') return
+    setNotes(addNote(notes, draft))
+    setDraft('')
+  }
+  const save = () => {
+    write(serialise(notes))
+    setStatus('saved')
+  }
+  const load = () => {
+    const got = parse(read())
+    if (got === null) {
+      setStatus('the saved notes could not be read')
+      return
+    }
+    setNotes(got)
+    setStatus('loaded')
+  }
+
+  return (
+    <div data-app>
+      <input data-new value={draft} onChange={(e) => setDraft(e.target.value)} />
+      <button data-add onClick={add}>Write it down</button>
+      <button data-save onClick={save}>Save</button>
+      <button data-load onClick={load}>Load</button>
+      <span data-status>{status}</span>
+      <ul>
+        {notes.map((n, i) => (
+          <li data-row key={i}>
+            <span data-text>{n.text}</span>
+            <button
+              data-remove
+              onClick={() => setNotes(notes.filter((_, j) => j !== i))}
+            >
+              Take off
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+export default App

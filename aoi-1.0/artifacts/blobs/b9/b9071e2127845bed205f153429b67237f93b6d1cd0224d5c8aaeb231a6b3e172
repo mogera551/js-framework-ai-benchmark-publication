@@ -1,0 +1,16 @@
+import { Component, signal } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { NoteList } from './note-list';
+
+@Component({
+  selector: 'app-root',
+  imports: [RouterOutlet, NoteList],
+  template: `
+    <h1>Hello, {{ title() }}</h1>
+    <app-note-list />
+    <router-outlet />
+  `,
+})
+export class App {
+  protected readonly title = signal('app');
+}

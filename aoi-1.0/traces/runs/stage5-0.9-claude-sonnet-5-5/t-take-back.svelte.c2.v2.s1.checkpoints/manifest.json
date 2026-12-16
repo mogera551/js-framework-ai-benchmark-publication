@@ -1,0 +1,32 @@
+{
+  "schema": "aoi-checkpoint-trees/0.1",
+  "_what": "One entry per run.end checkpoint, in order: the files of the tree that differ from the starting tree (path to the sha256 of its bytes, under blobs/), taken before the harness built it, and the starting paths it no longer holds. 'start' gives the starting side of every path an entry changed or deleted. §2.2's evidential test reads these; the trace's evidential is true on every checkpoint until scoring computes it (audit §255).",
+  "trace": "t-take-back.svelte.c2.v2.s1.json",
+  "start_files": 18,
+  "start": {
+    "src/lib/Board.svelte": "4f48d42354a8b248f84f74cb5e04009c04a9c2c1b48f1419ab7825ff0bb27fc4",
+    "src/lib/board.ts": "6f320defe3f4dc36d7c2c1cdc37935ce57756f191c6309592d868c965608daf1"
+  },
+  "checkpoints": [
+    {
+      "index": 1,
+      "kind": "submission",
+      "changed": {
+        "src/lib/Board.svelte": "3bafed07d4cc46469716df55597af929cb1986d546dff3ca4c26935254df5c62",
+        "src/lib/board.ts": "3dd0aabfb3efa9f5bd528b9a7d668cad8758da35187a3fa43140f90528333df1",
+        "src/lib/history.ts": "dcf923713d42156a9e5a5713c595ab833d75b35f4358092cbff74e01b553fb62"
+      },
+      "deleted": []
+    },
+    {
+      "index": 2,
+      "kind": "run_end",
+      "changed": {
+        "src/lib/Board.svelte": "3bafed07d4cc46469716df55597af929cb1986d546dff3ca4c26935254df5c62",
+        "src/lib/board.ts": "3dd0aabfb3efa9f5bd528b9a7d668cad8758da35187a3fa43140f90528333df1",
+        "src/lib/history.ts": "dcf923713d42156a9e5a5713c595ab833d75b35f4358092cbff74e01b553fb62"
+      },
+      "deleted": []
+    }
+  ]
+}

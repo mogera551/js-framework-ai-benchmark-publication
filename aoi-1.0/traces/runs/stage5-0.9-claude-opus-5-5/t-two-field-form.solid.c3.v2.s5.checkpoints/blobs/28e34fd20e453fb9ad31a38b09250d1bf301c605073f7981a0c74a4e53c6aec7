@@ -1,0 +1,77 @@
+import { createSignal, For } from 'solid-js'
+
+type Row = { id: number; name: string; quantity: number }
+
+export function parseQuantity(raw: string): number | null {
+  const s = raw.trim()
+  if (!/^\d+$/.test(s)) return null
+  const n = Number(s)
+  return Number.isSafeInteger(n) && n > 0 ? n : null
+}
+
+export default function TwoFieldForm() {
+  const [name, setName] = createSignal('')
+  const [quantity, setQuantity] = createSignal('')
+  const [rows, setRows] = createSignal<Row[]>([])
+  let nextId = 1
+  let nameEl!: HTMLInputElement
+  let qtyEl!: HTMLInputElement
+
+  const valid = () => name().trim() !== '' && parseQuantity(quantity()) !== null
+
+  const add = () => {
+    // re-sync from the DOM in case an event was missed
+    setName(nameEl.value)
+    setQuantity(qtyEl.value)
+    if (!valid()) return
+    const q = parseQuantity(quantity())!
+    const label = `${name().trim()} x${q}`
+    setRows([...rows(), { id: nextId++, name: label, quantity: q }])
+    setName('')
+    setQuantity('')
+    nameEl.value = ''
+    qtyEl.value = ''
+  }
+
+  return (
+    <div data-app>
+      <input
+        ref={nameEl}
+        data-name
+        type="text"
+        aria-label="Name"
+        value={name()}
+        onInput={(e) => setName(e.currentTarget.value)}
+        onChange={(e) => setName(e.currentTarget.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') add()
+        }}
+      />
+      <input
+        ref={qtyEl}
+        data-quantity
+        type="text"
+        inputmode="numeric"
+        aria-label="Quantity"
+        value={quantity()}
+        onInput={(e) => setQuantity(e.currentTarget.value)}
+        onChange={(e) => setQuantity(e.currentTarget.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') add()
+        }}
+      />
+      <button data-add type="button" disabled={!valid()} onClick={add}>
+        Add
+      </button>
+      <ul>
+        <For each={rows()}>
+          {(row) => (
+            <li data-row>
+              <span data-label>{row.name}</span>
+            </li>
+          )}
+        </For>
+      </ul>
+    </div>
+  )
+}

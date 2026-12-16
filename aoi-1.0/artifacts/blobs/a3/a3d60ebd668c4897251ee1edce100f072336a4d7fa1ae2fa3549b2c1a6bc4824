@@ -1,0 +1,55 @@
+// The plan, for angular.
+import { Component, computed, signal } from '@angular/core';
+import { add, remove, ordered, isOverdue, type Item } from '../lib/plan';
+
+@Component({
+  selector: 'app-plan',
+  standalone: true,
+  template: `
+    <div data-app>
+      <input data-new [value]="fresh()" (input)="writeFresh($event)" />
+      <input data-due [value]="due()" (input)="writeDue($event)" (change)="writeDue($event)" />
+      <button data-add (click)="put()">Add</button>
+      <ul>
+        @for (item of shown(); track item.id) {
+          <li data-row [attr.data-overdue]="overdue(item) ? '' : null">
+            <span data-text>{{ item.text }}</span>
+            <span data-due-shown>{{ item.due ?? '' }}</span>
+            <button data-remove (click)="takeOff(item.id)">Take off</button>
+          </li>
+        }
+      </ul>
+    </div>
+  `,
+})
+export class Plan {
+  protected readonly items = signal<Item[]>([]);
+  protected readonly fresh = signal('');
+  protected readonly due = signal('');
+  protected readonly shown = computed(() => ordered(this.items()));
+
+  protected writeFresh(e: Event): void {
+    this.fresh.set((e.target as HTMLInputElement).value);
+  }
+
+  protected writeDue(e: Event): void {
+    this.due.set((e.target as HTMLInputElement).value);
+  }
+
+  protected overdue(item: Item): boolean {
+    return isOverdue(item);
+  }
+
+  protected put(): void {
+    if (!this.fresh().trim()) return;
+    const text = this.fresh();
+    const due = this.due();
+    this.items.update((was) => add(was, text, due));
+    this.fresh.set('');
+    this.due.set('');
+  }
+
+  protected takeOff(id: string): void {
+    this.items.update((was) => remove(was, id));
+  }
+}

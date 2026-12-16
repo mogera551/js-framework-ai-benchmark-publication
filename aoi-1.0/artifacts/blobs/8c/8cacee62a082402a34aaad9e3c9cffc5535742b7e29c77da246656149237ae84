@@ -1,0 +1,37 @@
+import { Component, signal } from '@angular/core';
+
+interface Item {
+  id: string;
+  label: string;
+  note: string;
+}
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {
+  protected readonly title = signal('app');
+  protected readonly items = signal<Item[]>([
+    { id: 'a', label: 'Apple', note: '' },
+    { id: 'b', label: 'Banana', note: '' },
+    { id: 'c', label: 'Cherry', note: '' },
+  ]);
+
+  protected reverse(): void {
+    this.items.update((list) => [...list].reverse());
+  }
+
+  protected remove(id: string): void {
+    this.items.update((list) => list.filter((i) => i.id !== id));
+  }
+
+  protected setNote(id: string, value: string): void {
+    // mutate in place so the item object identity (and its DOM row) is kept
+    const item = this.items().find((i) => i.id === id);
+    if (item) {
+      item.note = value;
+    }
+  }
+}

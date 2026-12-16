@@ -1,0 +1,53 @@
+import { Component, HostListener, signal } from '@angular/core';
+import { loadItems, Item } from '../lib/api';
+
+@Component({
+  selector: 'app-root',
+  template: `
+    <div data-app>
+      <button data-open (click)="openPanel()">Open</button>
+      <span data-asked>{{ asked() }}</span>
+      <span data-state>{{ state() }}</span>
+      @if (open()) {
+        <div data-panel>
+          <button data-close (click)="open.set(false)">Close</button>
+          <ul>
+            @for (row of rows(); track row.id) {
+              <li data-row>{{ row.label }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  `,
+})
+export class App {
+  protected readonly open = signal(false);
+  protected readonly asked = signal(0);
+  protected readonly state = signal<'idle' | 'loading' | 'ready'>('idle');
+  protected readonly rows = signal<Item[]>([]);
+  private latest = 0;
+
+  protected openPanel(): void {
+    this.open.set(true);
+    this.request();
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  protected onKey(e: KeyboardEvent): void {
+    if (e.key !== 'r' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!this.open()) return;
+    this.request();
+  }
+
+  private request(): void {
+    const id = ++this.latest;
+    this.asked.update((n) => n + 1);
+    this.state.set('loading');
+    loadItems().then((items) => {
+      if (id !== this.latest) return;
+      this.rows.set(items);
+      this.state.set('ready');
+    });
+  }
+}

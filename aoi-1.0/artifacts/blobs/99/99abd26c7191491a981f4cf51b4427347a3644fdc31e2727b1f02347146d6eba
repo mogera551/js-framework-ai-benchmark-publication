@@ -1,0 +1,55 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  function labels(el: HTMLElement): string[] {
+    return Array.from(el.querySelectorAll('[data-label]')).map((n) => n.textContent!.trim());
+  }
+
+  function type(el: HTMLElement, id: string, text: string) {
+    const input = el.querySelector(`[data-row-id="${id}"] [data-note]`) as HTMLInputElement;
+    input.value = text;
+    input.dispatchEvent(new Event('input'));
+  }
+
+  function note(el: HTMLElement, id: string): string {
+    return (el.querySelector(`[data-row-id="${id}"] [data-note]`) as HTMLInputElement).value;
+  }
+
+  it('renders three rows', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('[data-app]')).toBeTruthy();
+    expect(labels(el)).toEqual(['Apple', 'Banana', 'Cherry']);
+  });
+
+  it('carries notes with items on reverse and remove', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    type(el, 'a', 'one');
+    type(el, 'b', 'two');
+    type(el, 'c', 'three');
+    fixture.detectChanges();
+
+    (el.querySelector('[data-reorder]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(labels(el)).toEqual(['Cherry', 'Banana', 'Apple']);
+    expect(note(el, 'a')).toBe('one');
+    expect(note(el, 'b')).toBe('two');
+    expect(note(el, 'c')).toBe('three');
+
+    (el.querySelector('[data-remove-id="b"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(labels(el)).toEqual(['Cherry', 'Apple']);
+    expect(note(el, 'a')).toBe('one');
+    expect(note(el, 'c')).toBe('three');
+  });
+});

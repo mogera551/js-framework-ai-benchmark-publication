@@ -1,0 +1,32 @@
+import { Component, HostListener, input, output } from '@angular/core';
+import { Item } from '../lib/api';
+
+// The panel exists only while open. Its document-level key listener is bound
+// through HostListener, so Angular removes it when the panel is destroyed —
+// pressing `r` after closing does nothing.
+@Component({
+  selector: 'app-reload-panel',
+  template: `
+    <div data-panel>
+      <button type="button" data-close (click)="close.emit()">Close</button>
+      <ul>
+        @for (item of items(); track item.id) {
+          <li data-row>{{ item.label }}</li>
+        }
+      </ul>
+    </div>
+  `,
+})
+export class ReloadPanel {
+  readonly items = input<Item[]>([]);
+  readonly close = output<void>();
+  readonly reload = output<void>();
+
+  @HostListener('document:keydown', ['$event'])
+  onKeydown(event: KeyboardEvent): void {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === 'r' || event.key === 'R') {
+      this.reload.emit();
+    }
+  }
+}

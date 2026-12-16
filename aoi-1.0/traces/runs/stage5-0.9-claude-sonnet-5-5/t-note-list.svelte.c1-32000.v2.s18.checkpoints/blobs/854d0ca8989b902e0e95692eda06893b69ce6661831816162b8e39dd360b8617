@@ -1,0 +1,5 @@
+<script>
+	import NoteList from '$lib/NoteList.svelte';
+</script>
+
+<NoteList />

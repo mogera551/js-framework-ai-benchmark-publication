@@ -1,0 +1,41 @@
+import { Component, NgZone, OnDestroy, OnInit, inject, input, output } from '@angular/core';
+import { Item } from '../lib/api';
+
+// Exists only while the panel is open, so the page-level key listener lives
+// exactly as long as the panel does. It is attached to window in the capture
+// phase so a key press is seen wherever it happens on the page.
+@Component({
+  selector: 'app-reload-panel',
+  template: `
+    <div data-panel>
+      <button type="button" data-close (click)="close.emit()">Close</button>
+      <ul>
+        @for (item of items(); track item.id) {
+          <li data-row>{{ item.label }}</li>
+        }
+      </ul>
+    </div>
+  `,
+})
+export class ReloadPanel implements OnInit, OnDestroy {
+  readonly items = input<Item[]>([]);
+  readonly close = output<void>();
+  readonly reload = output<void>();
+
+  private readonly zone = inject(NgZone);
+
+  private readonly onKeydown = (event: KeyboardEvent): void => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === 'r' || event.key === 'R') {
+      this.zone.run(() => this.reload.emit());
+    }
+  };
+
+  ngOnInit(): void {
+    window.addEventListener('keydown', this.onKeydown, true);
+  }
+
+  ngOnDestroy(): void {
+    window.removeEventListener('keydown', this.onKeydown, true);
+  }
+}

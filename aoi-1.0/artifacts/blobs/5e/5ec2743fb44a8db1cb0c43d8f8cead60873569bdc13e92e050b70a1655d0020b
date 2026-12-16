@@ -1,0 +1,35 @@
+// Undo/redo history, clear of any framework. Holds snapshots of immutable values.
+
+export type History<T> = { past: T[]; present: T; future: T[] };
+
+export function start<T>(present: T): History<T> {
+  return { past: [], present, future: [] };
+}
+
+// Apply a change. A change that returns the same value is not a change.
+// A real change discards whatever had been stepped back past.
+export function commit<T>(h: History<T>, change: (v: T) => T): History<T> {
+  const next = change(h.present);
+  if (next === h.present) return h;
+  return { past: [...h.past, h.present], present: next, future: [] };
+}
+
+export function canUndo<T>(h: History<T>): boolean {
+  return h.past.length > 0;
+}
+
+export function canRedo<T>(h: History<T>): boolean {
+  return h.future.length > 0;
+}
+
+export function undo<T>(h: History<T>): History<T> {
+  if (h.past.length === 0) return h;
+  const present = h.past[h.past.length - 1];
+  return { past: h.past.slice(0, -1), present, future: [h.present, ...h.future] };
+}
+
+export function redo<T>(h: History<T>): History<T> {
+  if (h.future.length === 0) return h;
+  const [present, ...future] = h.future;
+  return { past: [...h.past, h.present], present, future };
+}

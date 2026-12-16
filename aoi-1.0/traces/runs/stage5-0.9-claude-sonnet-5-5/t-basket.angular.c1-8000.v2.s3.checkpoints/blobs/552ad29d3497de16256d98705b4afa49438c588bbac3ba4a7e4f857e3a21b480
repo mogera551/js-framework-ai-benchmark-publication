@@ -1,0 +1,37 @@
+import { Component, computed, signal } from '@angular/core';
+import { Item, add, change, remove, total, wanted } from '../lib/basket';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {
+  protected readonly items = signal<Item[]>([]);
+  protected readonly draft = signal('');
+  protected readonly onlyWanted = signal(false);
+  private nextId = 1;
+
+  protected readonly shown = computed(() =>
+    this.onlyWanted() ? wanted(this.items()) : this.items()
+  );
+  protected readonly totalCount = computed(() => total(this.items()));
+
+  protected addItem(): void {
+    const name = this.draft();
+    if (name.trim() === '') return;
+    const added = add(this.items(), name);
+    const last = added[added.length - 1];
+    added[added.length - 1] = { ...last, id: 'i' + this.nextId++ };
+    this.items.set(added);
+    this.draft.set('');
+  }
+
+  protected change(id: string, by: number): void {
+    this.items.update((l) => change(l, id, by));
+  }
+
+  protected removeItem(id: string): void {
+    this.items.update((l) => remove(l, id));
+  }
+}

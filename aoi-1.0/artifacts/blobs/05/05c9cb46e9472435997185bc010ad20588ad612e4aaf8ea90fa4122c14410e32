@@ -1,0 +1,71 @@
+import { createSignal, For, Show, onCleanup, onMount } from 'solid-js'
+import { loadItems, type Item } from './lib/api'
+
+type State = 'idle' | 'loading' | 'ready'
+
+function Panel(props: { items: Item[]; onClose: () => void; onReload: () => void }) {
+  onMount(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'r' || e.key === 'R') {
+        if (e.ctrlKey || e.metaKey || e.altKey) return
+        props.onReload()
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    onCleanup(() => document.removeEventListener('keydown', onKey))
+  })
+  return (
+    <div data-panel>
+      <button type="button" data-close onClick={() => props.onClose()}>
+        Close
+      </button>
+      <ul>
+        <For each={props.items}>{(item) => <li data-row>{item.label}</li>}</For>
+      </ul>
+    </div>
+  )
+}
+
+export default function ReloadPanel() {
+  const [open, setOpen] = createSignal(false)
+  const [asked, setAsked] = createSignal(0)
+  const [state, setState] = createSignal<State>('idle')
+  const [items, setItems] = createSignal<Item[]>([])
+  let latest = 0
+
+  const request = () => {
+    const id = ++latest
+    setAsked((n) => n + 1)
+    setState('loading')
+    loadItems().then(
+      (list) => {
+        if (id !== latest) return
+        setItems(list)
+        setState('ready')
+      },
+      () => {
+        if (id !== latest) return
+        setState('ready')
+      },
+    )
+  }
+
+  const openPanel = () => {
+    if (open()) return
+    setOpen(true)
+    request()
+  }
+
+  return (
+    <div data-app>
+      <button type="button" data-open onClick={openPanel}>
+        Open
+      </button>
+      <span data-asked>{asked()}</span>
+      <span data-state>{state()}</span>
+      <Show when={open()}>
+        <Panel items={items()} onClose={() => setOpen(false)} onReload={request} />
+      </Show>
+    </div>
+  )
+}

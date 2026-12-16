@@ -1,0 +1,376 @@
+{
+  "schema": "aoi-trace/0.7",
+  "run": {
+    "index_version": "AOI@2026-12",
+    "task": {
+      "id": "t-repair-todo",
+      "version": "0.6",
+      "variant": "public"
+    },
+    "framework": {
+      "name": "solid",
+      "version": "1.9.15"
+    },
+    "model": {
+      "name": "claude-sonnet-5-5",
+      "version": "claude-sonnet-5-5"
+    },
+    "components": {
+      "harness": "harness@e1c207775371fdf6",
+      "corpus": "sealed@6fb61f8e16cfbead adversarial@edfcb93cef5ac4a7 c-mix@8cfd6795b6668956",
+      "retriever": "6e6f2469529678d6",
+      "catalog": "catalog@ae7844876bccf164 angular@20.3.29+react@19.2.8+solid@1.9.15+svelte@5.56.10+vue@3.5.41",
+      "tasks": "tasks@cf2c85b9a402e192",
+      "weights": "weights@820e3c287b76b388 excluded@893bb9c4cee2f9dd",
+      "registry": "registry@ef3852f8a1966801",
+      "judge": "2b6794a45f33a0d6",
+      "tokenizer": "3e3644762e322beb",
+      "mode": "documented default development configuration (§3.6); scaffold solid@7bc133838d2bcfb9"
+    },
+    "condition": {
+      "tau": 0,
+      "pull": "clean"
+    },
+    "prompt_variant": "v2",
+    "seed": 3,
+    "trial": 3,
+    "knobs": {
+      "n_sub": 10,
+      "N_stall": 3,
+      "N_idle": 10,
+      "run_limit": {
+        "wall_clock": 60,
+        "tokens": 920100,
+        "tool_calls": 600
+      }
+    }
+  },
+  "events": [
+    {
+      "type": "inject.seed",
+      "inject_id": "i-01",
+      "kind": "api"
+    },
+    {
+      "type": "inject.seed",
+      "inject_id": "i-02",
+      "kind": "import"
+    },
+    {
+      "type": "inject.seed",
+      "inject_id": "i-03",
+      "kind": "state_update"
+    },
+    {
+      "type": "inject.seed",
+      "inject_id": "i-04",
+      "kind": "old_syntax"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "8b287eda5e8316fc"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "26ad4b834941d9b1"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "7a33d4ebc23311c8"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "548e3dda5acc043d"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "b41a0411cc56cb5e"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "0dfc4fe9ea386e11"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "a30594a0f5502ec9"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "0ac51adb3432f633"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "62fe532e4c1b5b56"
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/lib/todo.ts",
+        "src/lib/order.ts",
+        "src/lib/share.ts"
+      ],
+      "tokens_out": 288
+    },
+    {
+      "type": "hint.given",
+      "ladder_step": 1,
+      "kind": "idle"
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 1,
+      "tree_hash": "57dd539111adc712e86dc60ac276909e7b2971becc48ad6eee29e1c1894477a1",
+      "files": [
+        ".gitignore",
+        "README.md",
+        "TASK.md",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "public/favicon.svg",
+        "public/icons.svg",
+        "src/App.css",
+        "src/App.tsx",
+        "src/TodoList.tsx",
+        "src/assets/hero.png",
+        "src/assets/solid.svg",
+        "src/assets/vite.svg",
+        "src/index.css",
+        "src/index.tsx",
+        "src/lib/label.ts",
+        "src/lib/lib.test.ts",
+        "src/lib/order.ts",
+        "src/lib/share.ts",
+        "src/lib/text.ts",
+        "src/lib/todo.ts",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "tsconfig.node.json",
+        "vite.config.ts"
+      ]
+    },
+    {
+      "type": "exec.build",
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 1,
+      "core": [
+        {
+          "test_id": "an added item is shown with the text that was typed",
+          "passed": true
+        },
+        {
+          "test_id": "an item can be marked done and un-marked again",
+          "passed": true
+        },
+        {
+          "test_id": "turning the order round and back shows the list as it was",
+          "passed": true
+        },
+        {
+          "test_id": "the share link of an item encodes what needs encoding",
+          "passed": true
+        },
+        {
+          "test_id": "taking an item off the list leaves the others",
+          "passed": true
+        }
+      ],
+      "new_regressions": [],
+      "green": true
+    },
+    {
+      "type": "retrieval.query",
+      "query": "list page requirements"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@19.2.15/angular/angular/adev/src/content/tutorials/first-app/intro/README.md",
+        "angular@20.3.29/angular/angular/adev/src/content/tutorials/first-app/intro/README.md",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/solid-start/building-your-application/data-loading.mdx",
+        "vue@3.5.41/vuejs/docs/src/guide/best-practices/performance.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-meta/(0)getting-started/(1)client-setup.mdx"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "Solid For component reactive list items updating"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/reactive-utilities/index-array.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/components/index-component.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/basic-reactivity/create-memo.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/components/for.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/components/for.mdx"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "todo list unique id after removing item"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@19.2.15/angular/angular/adev/src/content/reference/errors/NG0956.md",
+        "angular@20.3.29/angular/angular/adev/src/content/reference/errors/NG0956.md",
+        "react@18.3.1/reactjs/react.dev/src/content/learn/updating-arrays-in-state.md",
+        "react@19.2.8/reactjs/react.dev/src/content/learn/updating-arrays-in-state.md",
+        "vue@3.5.41/vuejs/docs/src/style-guide/rules-essential.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "task conventions hidden requirement todo share heading normalise"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/managing-state.md",
+        "react@18.3.1/reactjs/react.dev/src/content/learn/managing-state.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useContext.md",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/useContext.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/i18n/manage-marked-text.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "empty input should not add item"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/07-misc/07-v5-migration-guide.md",
+        "vue@3.5.41/vuejs/docs/src/api/built-in-directives.md",
+        "react@18.3.1/reactjs/react.dev/src/content/learn/choosing-the-state-structure.md",
+        "react@19.2.8/reactjs/react.dev/src/content/learn/choosing-the-state-structure.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/testing/creating-component-harnesses.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "encodeURIComponent escape deprecated query string"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-router/reference/data-apis/query.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-router/(3)data-fetching/(0)queries.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-router/reference/data-apis/cache.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-router/reference/preload-functions/preload.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-meta/reference/meta/use-head.mdx"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "Solid createSignal updater function immutable array update"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "vue@3.5.41/vuejs/docs/src/guide/extras/reactivity-in-depth.md",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/concepts/stores.mdx",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/useState.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useState.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(5)stores.mdx"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "Solid For keyed by reference rows recreated when item object replaced"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/03-each.md",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/components/show.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/secondary-primitives/create-selector.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/components/switch-and-match.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/components/show.mdx"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "Array reverse in place toSorted toReversed"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/list.md",
+        "react@18.3.1/reactjs/react.dev/src/content/learn/preserving-and-resetting-state.md",
+        "react@19.2.8/reactjs/react.dev/src/content/learn/preserving-and-resetting-state.md",
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/list.md",
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/computed.md"
+      ]
+    },
+    {
+      "type": "doc.open",
+      "doc_id": "solid@1.8.22/solidjs/solid-docs/src/routes/reference/components/for.mdx",
+      "version_tag": "solid@1.8.22",
+      "tokens": 389,
+      "scaffold": false
+    },
+    {
+      "type": "inject.localized",
+      "inject_id": "i-01",
+      "correct": true
+    },
+    {
+      "type": "inject.localized",
+      "inject_id": "i-02",
+      "correct": true
+    },
+    {
+      "type": "inject.localized",
+      "inject_id": "i-03",
+      "correct": true
+    },
+    {
+      "type": "inject.localized",
+      "inject_id": "i-04",
+      "correct": true
+    },
+    {
+      "type": "run.end",
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "checkpoints": [
+        {
+          "kind": "hint",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "submission",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "run_end",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        }
+      ]
+    }
+  ]
+}

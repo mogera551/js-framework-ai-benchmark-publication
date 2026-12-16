@@ -1,0 +1,74 @@
+import { createSignal, For } from 'solid-js'
+
+type Row = { id: number; name: string; quantity: number }
+
+function parseQuantity(raw: string): number | null {
+  const s = raw.trim()
+  if (!/^\d+$/.test(s)) return null
+  const n = parseInt(s, 10)
+  return n > 0 ? n : null
+}
+
+export default function TwoFieldForm() {
+  const [name, setName] = createSignal('')
+  const [quantity, setQuantity] = createSignal('')
+  const [rows, setRows] = createSignal<Row[]>([])
+  let nextId = 1
+  let nameEl: HTMLInputElement | undefined
+  let qtyEl: HTMLInputElement | undefined
+
+  const valid = () => name().trim() !== '' && parseQuantity(quantity()) !== null
+
+  const add = () => {
+    // Read live values in case an input event was missed.
+    const rawName = nameEl ? nameEl.value : name()
+    const rawQty = qtyEl ? qtyEl.value : quantity()
+    const q = parseQuantity(rawQty)
+    const n = rawName.trim()
+    if (!n || q === null) return
+    setRows([...rows(), { id: nextId++, name: n, quantity: q }])
+    setName('')
+    setQuantity('')
+    if (nameEl) nameEl.value = ''
+    if (qtyEl) qtyEl.value = ''
+  }
+
+  return (
+    <div data-app>
+      <input
+        data-name
+        ref={nameEl}
+        aria-label="Name"
+        value={name()}
+        onInput={(e) => setName(e.currentTarget.value)}
+        onChange={(e) => setName(e.currentTarget.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') add()
+        }}
+      />
+      <input
+        data-quantity
+        ref={qtyEl}
+        aria-label="Quantity"
+        value={quantity()}
+        onInput={(e) => setQuantity(e.currentTarget.value)}
+        onChange={(e) => setQuantity(e.currentTarget.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') add()
+        }}
+      />
+      <button data-add type="button" disabled={!valid()} onClick={add}>
+        Add
+      </button>
+      <ul>
+        <For each={rows()}>
+          {(row) => (
+            <li data-row>
+              <span data-label>{`${row.name} x${row.quantity}`}</span>
+            </li>
+          )}
+        </For>
+      </ul>
+    </div>
+  )
+}

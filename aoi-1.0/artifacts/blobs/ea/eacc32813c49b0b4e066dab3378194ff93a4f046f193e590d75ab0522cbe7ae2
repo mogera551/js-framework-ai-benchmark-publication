@@ -1,0 +1,24 @@
+import { Component, signal } from '@angular/core';
+import { INITIAL_ITEMS, NoteItem } from './note-list';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {
+  protected readonly items = signal<NoteItem[]>([...INITIAL_ITEMS]);
+  protected readonly notes = signal<Record<string, string>>({});
+
+  protected reverse(): void {
+    this.items.update(list => [...list].reverse());
+  }
+
+  protected remove(id: string): void {
+    this.items.update(list => list.filter(i => i.id !== id));
+  }
+
+  protected setNote(id: string, value: string): void {
+    this.notes.update(n => ({ ...n, [id]: value }));
+  }
+}

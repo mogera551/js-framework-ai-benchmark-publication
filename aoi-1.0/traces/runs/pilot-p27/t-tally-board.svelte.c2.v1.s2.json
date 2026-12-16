@@ -1,0 +1,153 @@
+{
+  "schema": "aoi-trace/0.7",
+  "run": {
+    "index_version": "0.7",
+    "task": {
+      "id": "t-tally-board",
+      "version": "0.6",
+      "variant": "public"
+    },
+    "framework": {
+      "name": "svelte",
+      "version": "5.56.10"
+    },
+    "model": {
+      "name": "claude-opus-5-5",
+      "version": "claude-opus-5-5"
+    },
+    "components": {
+      "harness": "harness@3c13f377c3f75e21",
+      "corpus": "6fb61f8e16cfbead",
+      "retriever": "6e6f2469529678d6",
+      "catalog": "angular@20.3.29+react@19.2.8+solid@1.9.15+svelte@5.56.10+vue@3.5.41",
+      "tasks": "0.6",
+      "weights": "none — §6.4 registers them and no artifact here carries them",
+      "registry": "none — the calibration registry is not carried here",
+      "judge": "9a406a330d9d17f1",
+      "tokenizer": "3e3644762e322beb",
+      "mode": "documented default development configuration (§3.6); scaffold svelte@17bdc4cf34a729bd"
+    },
+    "condition": {
+      "tau": 0,
+      "pull": "clean"
+    },
+    "prompt_variant": "v1",
+    "seed": 2,
+    "trial": 2,
+    "knobs": {
+      "n_sub": 10,
+      "N_stall": 3,
+      "N_idle": 10,
+      "run_limit": {
+        "wall_clock": 60,
+        "tokens": 920100,
+        "tool_calls": 600
+      }
+    }
+  },
+  "events": [
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "c475d69e176afbf2"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "d21517fd7c397b09"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "1e1270da740e81dd"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "7ae45ad102eab3b6"
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/lib/TallyBoard.svelte",
+        "src/routes/+page.svelte"
+      ],
+      "tokens_out": 204
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 1,
+      "tree_hash": "07de68b0be701a4a0f806803778ae82a866fc8275574570434985b3048c28063",
+      "files": [
+        ".gitignore",
+        ".npmrc",
+        ".vscode/extensions.json",
+        "README.md",
+        "package-lock.json",
+        "package.json",
+        "src/app.d.ts",
+        "src/app.html",
+        "src/lib/TallyBoard.svelte",
+        "src/lib/assets/favicon.svg",
+        "src/lib/index.ts",
+        "src/lib/tally.ts",
+        "src/routes/+layout.svelte",
+        "src/routes/+page.svelte",
+        "static/robots.txt",
+        "tsconfig.json",
+        "vite.config.ts"
+      ]
+    },
+    {
+      "type": "exec.build",
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 1,
+      "core": [
+        {
+          "test_id": "the board starts with every tally at nothing, and a total of nothing",
+          "passed": true
+        },
+        {
+          "test_id": "counting one tally raises that one and leaves the other alone",
+          "passed": true
+        },
+        {
+          "test_id": "the total is what the tallies come to, however they were counted",
+          "passed": true
+        },
+        {
+          "test_id": "Start again puts every tally back to nothing",
+          "passed": true
+        }
+      ],
+      "new_regressions": [],
+      "green": true
+    },
+    {
+      "type": "run.end",
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "checkpoints": [
+        {
+          "kind": "submission",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "run_end",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        }
+      ]
+    }
+  ]
+}

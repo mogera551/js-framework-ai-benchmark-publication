@@ -1,0 +1,27 @@
+import { For, onCleanup, onMount } from 'solid-js'
+import type { Item } from './lib/api'
+
+export default function ReloadPanel(props: {
+  items: Item[]
+  onReload: () => void
+  onClose: () => void
+}) {
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === 'r' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      props.onReload()
+    }
+  }
+  onMount(() => document.addEventListener('keydown', onKey))
+  onCleanup(() => document.removeEventListener('keydown', onKey))
+
+  return (
+    <div data-panel>
+      <button type="button" data-close onClick={() => props.onClose()}>
+        Close
+      </button>
+      <ul>
+        <For each={props.items}>{(item) => <li data-row>{item.label}</li>}</For>
+      </ul>
+    </div>
+  )
+}

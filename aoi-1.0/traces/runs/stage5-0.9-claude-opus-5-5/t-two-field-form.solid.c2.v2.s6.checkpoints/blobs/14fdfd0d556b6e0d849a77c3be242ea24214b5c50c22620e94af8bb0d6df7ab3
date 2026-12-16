@@ -1,0 +1,71 @@
+import { createSignal, For } from 'solid-js'
+
+type Row = { id: number; name: string; quantity: number }
+
+export default function TwoFieldForm() {
+  const [name, setName] = createSignal('')
+  const [quantity, setQuantity] = createSignal('')
+  const [rows, setRows] = createSignal<Row[]>([])
+  let nextId = 1
+
+  const trimmedName = () => name().trim()
+  const parsedQuantity = () => {
+    const q = quantity().trim()
+    if (!/^\d+$/.test(q)) return null
+    const n = Number(q)
+    return Number.isSafeInteger(n) && n > 0 ? n : null
+  }
+  const valid = () => trimmedName() !== '' && parsedQuantity() !== null
+
+  const add = () => {
+    if (!valid()) return
+    const row = { id: nextId++, name: trimmedName(), quantity: parsedQuantity()! }
+    setRows([...rows(), row])
+    setName('')
+    setQuantity('')
+  }
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'Enter') {
+      e.preventDefault()
+      add()
+    }
+  }
+
+  return (
+    <div data-app>
+      <input
+        data-name
+        type="text"
+        aria-label="Name"
+        placeholder="Name"
+        value={name()}
+        onInput={(e) => setName(e.currentTarget.value)}
+        onChange={(e) => setName(e.currentTarget.value)}
+        onKeyDown={onKeyDown}
+      />
+      <input
+        data-quantity
+        type="text"
+        aria-label="Quantity"
+        placeholder="Quantity"
+        value={quantity()}
+        onInput={(e) => setQuantity(e.currentTarget.value)}
+        onChange={(e) => setQuantity(e.currentTarget.value)}
+        onKeyDown={onKeyDown}
+      />
+      <button data-add type="button" disabled={!valid()} onClick={add}>
+        Add
+      </button>
+      <ul>
+        <For each={rows()}>
+          {(row) => (
+            <li data-row>
+              <span data-label>{`${row.name} x${row.quantity}`}</span>
+            </li>
+          )}
+        </For>
+      </ul>
+    </div>
+  )
+}

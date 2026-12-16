@@ -1,0 +1,27 @@
+import { Component, signal } from '@angular/core';
+
+interface Row {
+  id: string;
+  name: string;
+}
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {
+  protected readonly rows = signal<Row[]>([
+    { id: 'a', name: 'Apple' },
+    { id: 'b', name: 'Banana' },
+    { id: 'c', name: 'Cherry' },
+  ]);
+
+  protected reverse(): void {
+    this.rows.update((r) => [...r].reverse());
+  }
+
+  protected remove(id: string): void {
+    this.rows.update((r) => r.filter((x) => x.id !== id));
+  }
+}

@@ -1,0 +1,55 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+
+interface Row {
+  id: number
+  name: string
+  quantity: number
+}
+
+const name = ref('')
+const quantity = ref('')
+const rows = ref<Row[]>([])
+let nextId = 1
+
+const trimmedName = computed(() => String(name.value ?? '').trim())
+
+const parsedQuantity = computed<number | null>(() => {
+  const raw = String(quantity.value ?? '').trim()
+  if (!/^\+?\d+$/.test(raw)) return null
+  const n = Number(raw)
+  if (!Number.isSafeInteger(n) || n <= 0) return null
+  return n
+})
+
+const canAdd = computed(() => trimmedName.value.length > 0 && parsedQuantity.value !== null)
+
+function add() {
+  if (!canAdd.value) return
+  rows.value.push({ id: nextId++, name: trimmedName.value, quantity: parsedQuantity.value as number })
+  name.value = ''
+  quantity.value = ''
+}
+</script>
+
+<template>
+  <div data-app>
+    <form @submit.prevent="add">
+      <input data-name v-model="name" type="text" aria-label="Name" placeholder="Name" />
+      <input
+        data-quantity
+        v-model="quantity"
+        type="text"
+        inputmode="numeric"
+        aria-label="Quantity"
+        placeholder="Quantity"
+      />
+      <button data-add type="submit" :disabled="!canAdd">Add</button>
+    </form>
+    <ul>
+      <li v-for="row in rows" :key="row.id" data-row>
+        <span data-label>{{ row.name }} x{{ row.quantity }}</span>
+      </li>
+    </ul>
+  </div>
+</template>

@@ -1,0 +1,51 @@
+// The notes and what can be done to them. No framework anywhere in this file.
+
+export type Note = { id: string; text: string };
+
+let counter = 0;
+
+function freshId(notes: Note[]): string {
+  let id: string;
+  do {
+    counter += 1;
+    id = 'n' + counter;
+  } while (notes.some((n) => n.id === id));
+  return id;
+}
+
+export function addNote(notes: Note[], text: string): Note[] {
+  return [...notes, { id: freshId(notes), text: text.trim() }];
+}
+
+export function removeNote(notes: Note[], id: string): Note[] {
+  return notes.filter((n) => n.id !== id);
+}
+
+/** What goes into the store. */
+export function serialise(notes: Note[]): string {
+  return JSON.stringify(notes.map((n) => ({ id: n.id, text: n.text })));
+}
+
+/**
+ * What comes out of it — or null, where what came out is not notes.
+ * An empty store is not a failure.
+ */
+export function parse(raw: string | null): Note[] | null {
+  if (raw === null || raw.trim() === '') return [];
+  let held: unknown;
+  try {
+    held = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  if (!Array.isArray(held)) return null;
+  const ok = held.every(
+    (n) => n !== null && typeof n === 'object' && typeof (n as Note).text === 'string',
+  );
+  if (!ok) return null;
+  const out: Note[] = [];
+  for (const n of held as Note[]) {
+    out.push({ id: freshId(out), text: n.text });
+  }
+  return out;
+}

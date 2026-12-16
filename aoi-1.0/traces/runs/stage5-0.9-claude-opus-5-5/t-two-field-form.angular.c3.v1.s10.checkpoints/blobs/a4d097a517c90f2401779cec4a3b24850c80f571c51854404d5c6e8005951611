@@ -1,0 +1,80 @@
+import { Component, computed, signal } from '@angular/core';
+
+interface Item {
+  id: number;
+  name: string;
+  quantity: number;
+}
+
+export function isValidName(name: string): boolean {
+  return name.trim().length > 0;
+}
+
+export function parseQuantity(raw: string): number | null {
+  const text = raw.trim();
+  if (!/^\d+$/.test(text)) return null;
+  const n = Number(text);
+  return Number.isSafeInteger(n) && n > 0 ? n : null;
+}
+
+@Component({
+  selector: 'app-two-field-form',
+  template: `
+    <div data-app>
+      <input
+        #nameInput
+        data-name
+        aria-label="Name"
+        [value]="name()"
+        (input)="name.set(nameInput.value)"
+        (keydown.enter)="add(nameInput, quantityInput)"
+      />
+      <input
+        #quantityInput
+        data-quantity
+        aria-label="Quantity"
+        inputmode="numeric"
+        [value]="quantity()"
+        (input)="quantity.set(quantityInput.value)"
+        (keydown.enter)="add(nameInput, quantityInput)"
+      />
+      <button
+        type="button"
+        data-add
+        [disabled]="!canAdd()"
+        (click)="add(nameInput, quantityInput)"
+      >Add</button>
+      <ul>
+        @for (item of items(); track item.id) {
+          <li data-row><span data-label>{{ item.name }} x{{ item.quantity }}</span></li>
+        }
+      </ul>
+    </div>
+  `,
+})
+export class TwoFieldForm {
+  protected readonly name = signal('');
+  protected readonly quantity = signal('');
+  protected readonly items = signal<Item[]>([]);
+  private nextId = 1;
+
+  protected readonly canAdd = computed(
+    () => isValidName(this.name()) && parseQuantity(this.quantity()) !== null,
+  );
+
+  protected add(nameInput: HTMLInputElement, quantityInput: HTMLInputElement): void {
+    // Read from the DOM too, in case input events were not observed.
+    this.name.set(nameInput.value);
+    this.quantity.set(quantityInput.value);
+    const qty = parseQuantity(this.quantity());
+    if (!isValidName(this.name()) || qty === null) return;
+    this.items.update((list) => [
+      ...list,
+      { id: this.nextId++, name: this.name().trim(), quantity: qty },
+    ]);
+    this.name.set('');
+    this.quantity.set('');
+    nameInput.value = '';
+    quantityInput.value = '';
+  }
+}

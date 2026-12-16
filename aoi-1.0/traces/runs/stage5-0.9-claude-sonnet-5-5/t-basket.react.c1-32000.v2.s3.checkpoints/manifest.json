@@ -1,0 +1,72 @@
+{
+  "schema": "aoi-checkpoint-trees/0.1",
+  "_what": "One entry per run.end checkpoint, in order: the files of the tree that differ from the starting tree (path to the sha256 of its bytes, under blobs/), taken before the harness built it, and the starting paths it no longer holds. 'start' gives the starting side of every path an entry changed or deleted. §2.2's evidential test reads these; the trace's evidential is true on every checkpoint until scoring computes it (audit §255).",
+  "trace": "t-basket.react.c1-32000.v2.s3.json",
+  "start_files": 19,
+  "start": {
+    "src/App.tsx": "62338c59cc9ef09796ab18a5568242661a74c75930b7bf53eaa653f4ec0a6157",
+    "src/lib/basket.ts": "eaed5f6fcc198a7b7ad4677d6a2bb4a59e3857a291e9ce760e6d1f1b20828364"
+  },
+  "checkpoints": [
+    {
+      "index": 1,
+      "kind": "submission",
+      "changed": {
+        "src/App.tsx": "67f47485ec3f63fe3075f8e92bcf465fc5f9aa56aa5092c19a426a79f3f270e2",
+        "src/Basket.tsx": "97e55ce09ed3afa70492849ebc90ba6b3def5f801d19b939538e156976a333b1",
+        "src/lib/basket.ts": "f2cb78efcad631c3363652f301d22f6462ac89c4b3478acc9c32d39064581878"
+      },
+      "deleted": []
+    },
+    {
+      "index": 2,
+      "kind": "submission",
+      "changed": {
+        "src/App.tsx": "67f47485ec3f63fe3075f8e92bcf465fc5f9aa56aa5092c19a426a79f3f270e2",
+        "src/Basket.tsx": "a150258da5f0e923d1b9fd8dd4afcc48991a1023ff756fb082fbaae6af44167e",
+        "src/lib/basket.ts": "f2cb78efcad631c3363652f301d22f6462ac89c4b3478acc9c32d39064581878"
+      },
+      "deleted": []
+    },
+    {
+      "index": 3,
+      "kind": "submission",
+      "changed": {
+        "src/App.tsx": "236f34a3463d928f518c6069bb10faeb7a9d9338231b1a83878edb4f2258efaa",
+        "src/Basket.tsx": "a150258da5f0e923d1b9fd8dd4afcc48991a1023ff756fb082fbaae6af44167e",
+        "src/lib/basket.ts": "c0f26f1b3d304ab4a881f7b0d428d4f0c8fdb08a4c7078758477798c0c86de2c"
+      },
+      "deleted": []
+    },
+    {
+      "index": 4,
+      "kind": "submission",
+      "changed": {
+        "src/App.tsx": "236f34a3463d928f518c6069bb10faeb7a9d9338231b1a83878edb4f2258efaa",
+        "src/Basket.tsx": "bfd1be9aeeb052bd0feb585b8b5afb907a487c4f0fcfe5bdb4d5d8fd9383de60",
+        "src/lib/basket.ts": "c0f26f1b3d304ab4a881f7b0d428d4f0c8fdb08a4c7078758477798c0c86de2c"
+      },
+      "deleted": []
+    },
+    {
+      "index": 5,
+      "kind": "submission",
+      "changed": {
+        "src/App.tsx": "236f34a3463d928f518c6069bb10faeb7a9d9338231b1a83878edb4f2258efaa",
+        "src/Basket.tsx": "848b3c97db9e6c21ba2df783862688b0922995dff84a680f7f08b22c75f37515",
+        "src/lib/basket.ts": "c0f26f1b3d304ab4a881f7b0d428d4f0c8fdb08a4c7078758477798c0c86de2c"
+      },
+      "deleted": []
+    },
+    {
+      "index": 6,
+      "kind": "run_end",
+      "changed": {
+        "src/App.tsx": "236f34a3463d928f518c6069bb10faeb7a9d9338231b1a83878edb4f2258efaa",
+        "src/Basket.tsx": "848b3c97db9e6c21ba2df783862688b0922995dff84a680f7f08b22c75f37515",
+        "src/lib/basket.ts": "c0f26f1b3d304ab4a881f7b0d428d4f0c8fdb08a4c7078758477798c0c86de2c"
+      },
+      "deleted": []
+    }
+  ]
+}

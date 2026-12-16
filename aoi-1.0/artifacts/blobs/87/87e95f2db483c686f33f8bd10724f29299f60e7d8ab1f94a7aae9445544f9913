@@ -1,0 +1,10 @@
+export interface Fruit {
+  id: string;
+  name: string;
+}
+
+export const INITIAL_FRUITS: Fruit[] = [
+  { id: 'a', name: 'Apple' },
+  { id: 'b', name: 'Banana' },
+  { id: 'c', name: 'Cherry' },
+];

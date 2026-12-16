@@ -1,0 +1,43 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+function setValue(el: HTMLInputElement, value: string) {
+  el.value = value;
+  el.dispatchEvent(new Event('input'));
+}
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  it('adds an item when both fields are valid', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const name = root.querySelector('[data-name]') as HTMLInputElement;
+    const qty = root.querySelector('[data-quantity]') as HTMLInputElement;
+    const add = root.querySelector('[data-add]') as HTMLButtonElement;
+    expect(add.disabled).toBe(true);
+
+    setValue(name, 'Apple');
+    setValue(qty, '0');
+    fixture.detectChanges();
+    expect(add.disabled).toBe(true);
+
+    setValue(qty, '3');
+    fixture.detectChanges();
+    expect(add.disabled).toBe(false);
+
+    add.click();
+    fixture.detectChanges();
+    const labels = root.querySelectorAll('[data-row] [data-label]');
+    expect(labels.length).toBe(1);
+    expect(labels[0].textContent?.trim()).toBe('Apple x3');
+    expect(name.value).toBe('');
+    expect(qty.value).toBe('');
+    expect(add.disabled).toBe(true);
+  });
+});

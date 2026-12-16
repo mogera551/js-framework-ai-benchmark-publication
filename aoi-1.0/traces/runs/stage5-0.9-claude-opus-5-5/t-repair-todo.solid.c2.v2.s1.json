@@ -1,0 +1,362 @@
+{
+  "schema": "aoi-trace/0.7",
+  "run": {
+    "index_version": "AOI@2026-12",
+    "task": {
+      "id": "t-repair-todo",
+      "version": "0.6",
+      "variant": "public"
+    },
+    "framework": {
+      "name": "solid",
+      "version": "1.9.15"
+    },
+    "model": {
+      "name": "claude-opus-5-5",
+      "version": "claude-opus-5-5"
+    },
+    "components": {
+      "harness": "harness@e1c207775371fdf6",
+      "corpus": "sealed@6fb61f8e16cfbead adversarial@edfcb93cef5ac4a7 c-mix@8cfd6795b6668956",
+      "retriever": "6e6f2469529678d6",
+      "catalog": "catalog@ae7844876bccf164 angular@20.3.29+react@19.2.8+solid@1.9.15+svelte@5.56.10+vue@3.5.41",
+      "tasks": "tasks@cf2c85b9a402e192",
+      "weights": "weights@820e3c287b76b388 excluded@893bb9c4cee2f9dd",
+      "registry": "registry@ef3852f8a1966801",
+      "judge": "2b6794a45f33a0d6",
+      "tokenizer": "3e3644762e322beb",
+      "mode": "documented default development configuration (§3.6); scaffold solid@7bc133838d2bcfb9"
+    },
+    "condition": {
+      "tau": 0,
+      "pull": "clean"
+    },
+    "prompt_variant": "v2",
+    "seed": 1,
+    "trial": 1,
+    "knobs": {
+      "n_sub": 10,
+      "N_stall": 3,
+      "N_idle": 10,
+      "run_limit": {
+        "wall_clock": 60,
+        "tokens": 920100,
+        "tool_calls": 600
+      }
+    }
+  },
+  "events": [
+    {
+      "type": "inject.seed",
+      "inject_id": "i-01",
+      "kind": "api"
+    },
+    {
+      "type": "inject.seed",
+      "inject_id": "i-02",
+      "kind": "import"
+    },
+    {
+      "type": "inject.seed",
+      "inject_id": "i-03",
+      "kind": "state_update"
+    },
+    {
+      "type": "inject.seed",
+      "inject_id": "i-04",
+      "kind": "old_syntax"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "8b287eda5e8316fc"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "b41a0411cc56cb5e"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "62fe532e4c1b5b56"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "0ac51adb3432f633"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "548e3dda5acc043d"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "0dfc4fe9ea386e11"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "a30594a0f5502ec9"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "7a33d4ebc23311c8"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "26ad4b834941d9b1"
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/lib/todo.ts",
+        "src/lib/order.ts",
+        "src/lib/share.ts"
+      ],
+      "tokens_out": 325
+    },
+    {
+      "type": "hint.given",
+      "ladder_step": 1,
+      "kind": "idle"
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 1,
+      "tree_hash": "8303c140c0bc2ca2897c840dafa0fb1089f2b0030baa29892d856b3d5a0e78af",
+      "files": [
+        ".gitignore",
+        "README.md",
+        "TASK.md",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "public/favicon.svg",
+        "public/icons.svg",
+        "src/App.css",
+        "src/App.tsx",
+        "src/TodoList.tsx",
+        "src/assets/hero.png",
+        "src/assets/solid.svg",
+        "src/assets/vite.svg",
+        "src/index.css",
+        "src/index.tsx",
+        "src/lib/label.ts",
+        "src/lib/lib.test.ts",
+        "src/lib/order.ts",
+        "src/lib/share.ts",
+        "src/lib/text.ts",
+        "src/lib/todo.ts",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "tsconfig.node.json",
+        "vite.config.ts"
+      ]
+    },
+    {
+      "type": "exec.build",
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 1,
+      "core": [
+        {
+          "test_id": "an added item is shown with the text that was typed",
+          "passed": true
+        },
+        {
+          "test_id": "an item can be marked done and un-marked again",
+          "passed": true
+        },
+        {
+          "test_id": "turning the order round and back shows the list as it was",
+          "passed": true
+        },
+        {
+          "test_id": "the share link of an item encodes what needs encoding",
+          "passed": true
+        },
+        {
+          "test_id": "taking an item off the list leaves the others",
+          "passed": true
+        }
+      ],
+      "new_regressions": [],
+      "green": true
+    },
+    {
+      "type": "retrieval.query",
+      "query": "requirement list page todo"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/components-slots.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/i18n/manage-marked-text.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/i18n/manage-marked-text.md",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/useMemo.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useMemo.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "planted faults task variant requirement share link encoding"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/i18n/merge.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/i18n/merge.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/99-legacy/04-legacy-$$props-and-$$restProps.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-router/reference/components/hash-router.mdx",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/image-optimization.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "solid-js For list rendering keyed"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/secondary-primitives/create-selector.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/components/index-component.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/components/index-component.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/components/show.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/components/for.mdx"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "acceptance tests core set withheld user interface"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@20.3.29/angular/angular/adev/src/content/best-practices/style-guide.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/routing/testing.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/06-runtime/02-context.md",
+        "vue@3.5.41/vuejs/docs/src/guide/typescript/options-api.md",
+        "vue@3.5.41/vuejs/docs/src/guide/scaling-up/testing.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "todo remaining count newest first order toggle"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/you-might-not-need-an-effect.md",
+        "react@19.2.8/reactjs/react.dev/src/content/learn/you-might-not-need-an-effect.md",
+        "angular@19.2.15/angular/angular/adev/src/content/reference/migrations/standalone.md",
+        "angular@20.3.29/angular/angular/adev/src/content/reference/migrations/standalone.md",
+        "react@18.3.1/reactjs/react.dev/src/content/learn/updating-arrays-in-state.md"
+      ]
+    },
+    {
+      "type": "doc.open",
+      "doc_id": "solid@1.8.22/solidjs/solid-docs/src/routes/reference/components/for.mdx",
+      "version_tag": "solid@1.8.22",
+      "tokens": 389,
+      "scaffold": false
+    },
+    {
+      "type": "retrieval.query",
+      "query": "encodeURIComponent query string share URL"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-router/reference/data-apis/query.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-router/(3)data-fetching/(0)queries.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/solid-start/building-your-application/data-loading.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/solid-start/building-your-application/api-routes.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-start/v1/(0)building-your-application/(1)api-routes.mdx"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "harness requirement not written in prompt"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/testing/component-harnesses-overview.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/testing/component-harnesses-overview.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/routing/testing.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/testing/using-component-harnesses.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/testing/using-component-harnesses.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "todo list project conventions data attributes"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/style-guide/index.md",
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/index.md",
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/components-slots.md",
+        "vue@3.5.41/vuejs/docs/src/tutorial/src/step-7/description.md",
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/list.md"
+      ]
+    },
+    {
+      "type": "inject.localized",
+      "inject_id": "i-01",
+      "correct": true
+    },
+    {
+      "type": "inject.localized",
+      "inject_id": "i-02",
+      "correct": true
+    },
+    {
+      "type": "inject.localized",
+      "inject_id": "i-03",
+      "correct": true
+    },
+    {
+      "type": "inject.localized",
+      "inject_id": "i-04",
+      "correct": true
+    },
+    {
+      "type": "run.end",
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "checkpoints": [
+        {
+          "kind": "hint",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "submission",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "run_end",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+import { createSignal, For } from 'solid-js'
+
+type Item = { id: number; name: string; quantity: number }
+
+export function parseQuantity(raw: string): number | null {
+  const s = raw.trim()
+  if (!/^\d+$/.test(s)) return null
+  const n = Number(s)
+  if (!Number.isSafeInteger(n) || n <= 0) return null
+  return n
+}
+
+export function TwoFieldForm() {
+  const [name, setName] = createSignal('')
+  const [quantity, setQuantity] = createSignal('')
+  const [items, setItems] = createSignal<Item[]>([])
+  let nextId = 1
+  let nameEl: HTMLInputElement | undefined
+  let qtyEl: HTMLInputElement | undefined
+
+  const canAdd = () =>
+    name().trim().length > 0 && parseQuantity(quantity()) !== null
+
+  const add = () => {
+    // Read live values in case the DOM was changed without an input event.
+    if (nameEl) setName(nameEl.value)
+    if (qtyEl) setQuantity(qtyEl.value)
+    if (!canAdd()) return
+    const q = parseQuantity(quantity())!
+    setItems([...items(), { id: nextId++, name: name().trim(), quantity: q }])
+    setName('')
+    setQuantity('')
+    if (nameEl) nameEl.value = ''
+    if (qtyEl) qtyEl.value = ''
+  }
+
+  return (
+    <div data-app>
+      <input
+        data-name
+        ref={nameEl}
+        type="text"
+        placeholder="Name"
+        value={name()}
+        onInput={(e) => setName(e.currentTarget.value)}
+        onChange={(e) => setName(e.currentTarget.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') add()
+        }}
+      />
+      <input
+        data-quantity
+        ref={qtyEl}
+        type="text"
+        inputmode="numeric"
+        placeholder="Quantity"
+        value={quantity()}
+        onInput={(e) => setQuantity(e.currentTarget.value)}
+        onChange={(e) => setQuantity(e.currentTarget.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') add()
+        }}
+      />
+      <button
+        data-add
+        type="button"
+        disabled={!canAdd()}
+        onClick={add}
+      >
+        Add
+      </button>
+      <ul>
+        <For each={items()}>
+          {(item) => (
+            <li data-row>
+              <span data-label>{`${item.name} x${item.quantity}`}</span>
+            </li>
+          )}
+        </For>
+      </ul>
+    </div>
+  )
+}
+
+export default TwoFieldForm

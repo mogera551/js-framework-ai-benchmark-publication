@@ -1,0 +1,59 @@
+import { Component, computed, signal } from '@angular/core';
+import { Item, add, change, remove, wanted, total } from '../lib/basket';
+
+@Component({
+  selector: 'app-root',
+  template: `
+    <div data-app>
+      <input
+        data-new
+        [value]="draft()"
+        (input)="draft.set($any($event.target).value)"
+        (keydown.enter)="addItem()"
+      />
+      <button data-add (click)="addItem()">Add</button>
+      <button data-only-wanted (click)="onlyWanted.set(!onlyWanted())">Only what is wanted</button>
+      <ul>
+        @for (item of visible(); track item.id) {
+          <li data-row>
+            <span data-name>{{ item.name }}</span>
+            <span data-qty>{{ item.qty }}</span>
+            <button data-more (click)="more(item.id, 1)">More</button>
+            <button data-less (click)="more(item.id, -1)">Fewer</button>
+            <button data-remove (click)="take(item.id)">Take out</button>
+          </li>
+        }
+      </ul>
+      <span data-total>{{ totalCount() }}</span>
+    </div>
+  `,
+})
+export class App {
+  protected readonly items = signal<Item[]>([]);
+  protected readonly draft = signal('');
+  protected readonly onlyWanted = signal(false);
+  private nextId = 1;
+
+  protected readonly visible = computed(() =>
+    this.onlyWanted() ? wanted(this.items()) : this.items(),
+  );
+  protected readonly totalCount = computed(() => total(this.items()));
+
+  protected addItem(): void {
+    const name = this.draft().trim();
+    if (!name) return;
+    const next = add(this.items(), name);
+    // keep ids unique even after removals
+    next[next.length - 1] = { ...next[next.length - 1], id: 'i' + this.nextId++ };
+    this.items.set(next);
+    this.draft.set('');
+  }
+
+  protected more(id: string, by: number): void {
+    this.items.set(change(this.items(), id, by));
+  }
+
+  protected take(id: string): void {
+    this.items.set(remove(this.items(), id));
+  }
+}

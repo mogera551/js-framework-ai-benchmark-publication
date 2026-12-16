@@ -1,0 +1,79 @@
+{
+ "trace": "traces/runs/stage5-0.9-claude-opus-5-5/t-basket.svelte.c2.v1.s3.json",
+ "submissions": [
+  {
+   "submission_index": 1,
+   "tree_hash": "004a3da3ebc544960de287d62340086f10a98cf97a12c933fd46aa70e6074889",
+   "files": [
+    [
+     ".gitignore",
+     "d1aec8becdfa546cbb4ed193ffd576dd7f353c742cb9f361be4b2697ecefe992"
+    ],
+    [
+     ".npmrc",
+     "7151cf397def0c2cb0ab65643701d27d335a72c90f775675b5f826bc7005818a"
+    ],
+    [
+     ".vscode/extensions.json",
+     "613d3fbe180f7d0ef4381a7c5cd15e7ff5a7f35313cfe4d96b82c2215c3c796a"
+    ],
+    [
+     "README.md",
+     "aa6ad7d68fd539573c0c906b0657a86b50cb418f9d0594f1b43f97ada4da68af"
+    ],
+    [
+     "package-lock.json",
+     "f3f7d7839619ec8040326e621176ca1d3ed29e15074e68a445103dd9e58598c6"
+    ],
+    [
+     "package.json",
+     "0dfaacef57e7ee9af87c8d826f0eea899f396f79605226179a06d384f2f5da49"
+    ],
+    [
+     "src/app.d.ts",
+     "3d450fc2fc7b0f10b6a9493a682769aac34f8b612f0f5d1bc4845a7b0bfe9f0a"
+    ],
+    [
+     "src/app.html",
+     "824aebe3df873b559437d5e9dbf97f09f35c3b006608950cb582bcfbeae85faa"
+    ],
+    [
+     "src/lib/Basket.svelte",
+     "00b3430e639f03658a92059dd765458f8b1c0a57bfd0a3ff159472d5e6be9ce6"
+    ],
+    [
+     "src/lib/assets/favicon.svg",
+     "d7d9227f0fe5bfb4189fb6ba4dd9e2d524f6a1dfd02bd901c65330987675c0b3"
+    ],
+    [
+     "src/lib/basket.ts",
+     "90733898fd10b6ee52e8ecf919f184f20a7e997b04841ce7df98203296a14c6e"
+    ],
+    [
+     "src/lib/index.ts",
+     "4beec0ade3bea5be651939b305bccf69d48506c74eda0a1a50a0dd6c79c4e91a"
+    ],
+    [
+     "src/routes/+layout.svelte",
+     "ebd8d1fe186e66679a9f5627747a0d9aa04853505d70c9f00cbbc7333dabe3d5"
+    ],
+    [
+     "src/routes/+page.svelte",
+     "8221d74795d943f3a6900886504deb3d398beda6bbe20101e5f72d407bb2bb23"
+    ],
+    [
+     "static/robots.txt",
+     "b033243267bcbdab84cb01e940811d6d77a894d78f0470faaf0eb43f8e4efcc9"
+    ],
+    [
+     "tsconfig.json",
+     "7a19bf2d57ef51ed3d7ddb0ed6ac3c4aa89025ab1cc2b0271132477905763134"
+    ],
+    [
+     "vite.config.ts",
+     "8f489600e36ef36af5b82d1e7733b5026f9d41a49a94302cbb76833033a9254a"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+// Remembers what has happened to a value. No framework anywhere in this file.
+//
+// A history is the present plus what lies behind it and what was stepped back
+// past. Applying a fresh change drops everything ahead: it no longer follows.
+
+export type History<T> = { past: T[]; present: T; future: T[] };
+
+export function start<T>(present: T): History<T> {
+  return { past: [], present, future: [] };
+}
+
+// Record a change. A change that gives back the very same value changed
+// nothing, and is neither remembered nor allowed to discard the future.
+export function apply<T>(h: History<T>, change: (was: T) => T): History<T> {
+  const next = change(h.present);
+  if (next === h.present) return h;
+  return { past: [...h.past, h.present], present: next, future: [] };
+}
+
+export function canUndo<T>(h: History<T>): boolean {
+  return h.past.length > 0;
+}
+
+export function canRedo<T>(h: History<T>): boolean {
+  return h.future.length > 0;
+}
+
+export function undo<T>(h: History<T>): History<T> {
+  if (h.past.length === 0) return h;
+  const previous = h.past[h.past.length - 1];
+  return { past: h.past.slice(0, -1), present: previous, future: [h.present, ...h.future] };
+}
+
+export function redo<T>(h: History<T>): History<T> {
+  if (h.future.length === 0) return h;
+  const [next, ...rest] = h.future;
+  return { past: [...h.past, h.present], present: next, future: rest };
+}

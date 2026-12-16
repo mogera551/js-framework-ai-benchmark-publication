@@ -1,0 +1,40 @@
+import { useEffect, useRef } from 'react'
+import type { Item } from './lib/api'
+
+type Props = {
+  items: Item[]
+  onClose: () => void
+  onReload: () => void
+}
+
+export default function ReloadPanel({ items, onClose, onReload }: Props) {
+  const reloadRef = useRef(onReload)
+  useEffect(() => {
+    reloadRef.current = onReload
+  }, [onReload])
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'r') return
+      if (e.ctrlKey || e.metaKey || e.altKey) return
+      reloadRef.current()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [])
+
+  return (
+    <div data-panel>
+      <button type="button" data-close onClick={onClose}>
+        Close
+      </button>
+      <ul>
+        {items.map((item) => (
+          <li key={item.id} data-row>
+            {item.label}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

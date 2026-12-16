@@ -1,0 +1,57 @@
+// The board for react.
+import { useState } from 'react';
+import { add, empty, remove, rename, turn, type Board } from './lib/board';
+import { canRedo, canUndo, commit, redo, start, undo, type History } from './lib/history';
+
+export function Board_() {
+  const [history, setHistory] = useState<History<Board>>(() => start(empty()));
+  const [fresh, setFresh] = useState('');
+  const [status, setStatus] = useState('');
+  const board = history.present;
+
+  const change = (f: (b: Board) => Board) => {
+    setStatus('');
+    setHistory((was) => commit(was, f(was.present)));
+  };
+
+  const takeBack = () => {
+    if (!canUndo(history)) {
+      setStatus('nothing to take back');
+      return;
+    }
+    setStatus('');
+    setHistory((was) => undo(was));
+  };
+
+  const doAgain = () => {
+    if (!canRedo(history)) {
+      setStatus('nothing to do again');
+      return;
+    }
+    setStatus('');
+    setHistory((was) => redo(was));
+  };
+
+  return (
+    <div data-app>
+      <input data-new value={fresh} onChange={(e) => setFresh(e.target.value)} />
+      <button data-add onClick={() => change((b) => add(b, fresh))}>Add</button>
+      <button data-undo onClick={takeBack}>Take back</button>
+      <button data-redo onClick={doAgain}>Do again</button>
+      <span data-status>{status}</span>
+      <ul>
+        {board.cards.map((card) => (
+          <li key={card.id} data-card>
+            <span data-text>{card.text}</span>
+            {card.over && <span data-over>turned</span>}
+            <button data-rename onClick={() => change((b) => rename(b, card.id, fresh))}>Rename</button>
+            <button data-turn onClick={() => change((b) => turn(b, card.id))}>Turn</button>
+            <button data-remove onClick={() => change((b) => remove(b, card.id))}>Take off</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export { Board_ as Board };

@@ -1,0 +1,161 @@
+{
+  "schema": "aoi-trace/0.7",
+  "run": {
+    "index_version": "0.7",
+    "task": {
+      "id": "t-take-back",
+      "version": "0.6",
+      "variant": "public"
+    },
+    "framework": {
+      "name": "angular",
+      "version": "20.3.29"
+    },
+    "model": {
+      "name": "claude-opus-5-5",
+      "version": "claude-opus-5-5"
+    },
+    "components": {
+      "harness": "harness@504f476c366e99dc",
+      "corpus": "6fb61f8e16cfbead",
+      "retriever": "6e6f2469529678d6",
+      "catalog": "angular@20.3.29+react@19.2.8+solid@1.9.15+svelte@5.56.10+vue@3.5.41",
+      "tasks": "0.6",
+      "weights": "none — §6.4 registers them and no artifact here carries them",
+      "registry": "none — the calibration registry is not carried here",
+      "judge": "9a406a330d9d17f1",
+      "tokenizer": "3e3644762e322beb",
+      "mode": "documented default development configuration (§3.6); scaffold angular@c6a107d9396a7b3b"
+    },
+    "condition": {
+      "tau": 0,
+      "pull": "clean"
+    },
+    "prompt_variant": "v2",
+    "seed": 2,
+    "trial": 2,
+    "knobs": {
+      "n_sub": 10,
+      "N_stall": 3,
+      "N_idle": 10,
+      "run_limit": {
+        "wall_clock": 60,
+        "tokens": 920100,
+        "tool_calls": 600
+      }
+    }
+  },
+  "events": [
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "2179d1ebcd89f695"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "c41a971fa880f33d"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "18f0b78b713daf3f"
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/lib/history.ts",
+        "src/app/board.ts"
+      ],
+      "tokens_out": 943
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 1,
+      "tree_hash": "c3b674cdd2fc1abcdf1b8d7b0c1a93127b84f403bfaee072fc85341af635552a",
+      "files": [
+        ".editorconfig",
+        ".gitignore",
+        ".vscode/extensions.json",
+        ".vscode/launch.json",
+        ".vscode/tasks.json",
+        "README.md",
+        "TASK.md",
+        "angular.json",
+        "package-lock.json",
+        "package.json",
+        "public/favicon.ico",
+        "src/app/app.config.ts",
+        "src/app/app.css",
+        "src/app/app.html",
+        "src/app/app.routes.ts",
+        "src/app/app.spec.ts",
+        "src/app/app.ts",
+        "src/app/board.ts",
+        "src/index.html",
+        "src/lib/board.ts",
+        "src/lib/history.ts",
+        "src/main.ts",
+        "src/styles.css",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "tsconfig.spec.json"
+      ]
+    },
+    {
+      "type": "exec.build",
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 1,
+      "core": [
+        {
+          "test_id": "what is added is on the board, and taking one off leaves the rest",
+          "passed": true
+        },
+        {
+          "test_id": "renaming one card changes that card, and turning one over turns that one",
+          "passed": true
+        },
+        {
+          "test_id": "undo puts back what the last change took away, whatever kind of change it was",
+          "passed": true
+        },
+        {
+          "test_id": "redo does the change again, and a change after an undo forgets what was redone",
+          "passed": true
+        },
+        {
+          "test_id": "undo with nothing to undo leaves the board alone and says so",
+          "passed": true
+        }
+      ],
+      "new_regressions": [],
+      "green": true
+    },
+    {
+      "type": "run.end",
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "checkpoints": [
+        {
+          "kind": "submission",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "run_end",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        }
+      ]
+    }
+  ]
+}

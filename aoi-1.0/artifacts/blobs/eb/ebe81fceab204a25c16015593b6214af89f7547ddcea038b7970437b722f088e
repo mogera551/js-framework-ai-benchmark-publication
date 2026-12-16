@@ -1,0 +1,42 @@
+// The feed for solid, loaded with createResource, which carries the loading
+// and failure states itself.
+import { createResource, For, type JSX } from 'solid-js';
+import { parse, reasonOf, type Post } from './lib/feed';
+import { get } from './lib/transport';
+
+export function Feed_(): JSX.Element {
+  const [feed, { refetch }] = createResource<Post[]>(async () => {
+    const posts = parse(await get());
+    if (posts === null) throw new Error('the feed could not be read');
+    return posts;
+  });
+
+  const state = () => {
+    const s = feed.state;
+    if (s === 'errored') return 'failed';
+    if (s === 'ready') return 'ready';
+    return 'loading';
+  };
+  const problem = () => (feed.state === 'errored' ? reasonOf(feed.error) : '');
+  const posts = () => {
+    const s = feed.state;
+    return s === 'ready' || s === 'refreshing' ? feed.latest ?? [] : [];
+  };
+
+  return (
+    <div data-app>
+      <span data-state>{state()}</span>
+      <span data-problem>{problem()}</span>
+      <button data-again onClick={() => void refetch()}>Load again</button>
+      <ul>
+        <For each={posts()}>{(post) => (
+          <li data-post>
+            <span data-title>{post.title}</span>
+          </li>
+        )}</For>
+      </ul>
+    </div>
+  );
+}
+
+export { Feed_ as Feed };

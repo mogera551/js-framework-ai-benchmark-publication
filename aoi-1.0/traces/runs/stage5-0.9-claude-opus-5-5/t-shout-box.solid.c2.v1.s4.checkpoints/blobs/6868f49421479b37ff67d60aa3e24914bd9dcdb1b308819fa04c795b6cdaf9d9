@@ -1,0 +1,32 @@
+import { createSignal } from 'solid-js'
+
+function countChars(text: string): number {
+  return Array.from(text).length
+}
+
+export default function ShoutBox() {
+  const [message, setMessage] = createSignal('')
+
+  return (
+    <div data-app>
+      <input
+        data-message
+        type="text"
+        aria-label="Message"
+        value={message()}
+        onInput={(e) => setMessage(e.currentTarget.value)}
+      />
+      <span data-count aria-live="polite">{countChars(message())}</span>
+      <button
+        type="button"
+        data-shout
+        onClick={() => setMessage((m) => m.toUpperCase())}
+      >
+        Shout
+      </button>
+      <button type="button" data-clear onClick={() => setMessage('')}>
+        Clear
+      </button>
+    </div>
+  )
+}

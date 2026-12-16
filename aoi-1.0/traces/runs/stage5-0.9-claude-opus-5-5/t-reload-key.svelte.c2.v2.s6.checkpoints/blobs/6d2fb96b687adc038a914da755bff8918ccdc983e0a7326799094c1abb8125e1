@@ -1,0 +1,60 @@
+<script lang="ts">
+  import { loadItems, type Item } from './api';
+
+  let open = $state(false);
+  let asked = $state(0);
+  let status = $state<'idle' | 'loading' | 'ready'>('idle');
+  let items = $state<Item[]>([]);
+  let seq = 0;
+
+  async function request() {
+    const mine = ++seq;
+    asked += 1;
+    status = 'loading';
+    try {
+      const result = await loadItems();
+      if (mine !== seq) return;
+      items = result;
+      status = 'ready';
+    } catch {
+      if (mine !== seq) return;
+      status = 'ready';
+    }
+  }
+
+  function show() {
+    if (open) return;
+    open = true;
+    request();
+  }
+
+  function hide() {
+    open = false;
+  }
+
+  $effect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === 'r' || e.key === 'R') request();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+</script>
+
+<div data-app>
+  <button type="button" data-open onclick={show}>Open</button>
+  <span data-asked>{asked}</span>
+  <span data-state>{status}</span>
+  {#if open}
+    <div data-panel>
+      <button type="button" data-close onclick={hide}>Close</button>
+      <ul>
+        {#each items as item (item.id)}
+          <li data-row>{item.label}</li>
+        {/each}
+      </ul>
+    </div>
+  {/if}
+</div>

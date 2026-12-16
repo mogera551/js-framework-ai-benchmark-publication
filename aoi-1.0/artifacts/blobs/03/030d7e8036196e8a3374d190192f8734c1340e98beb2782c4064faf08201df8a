@@ -1,0 +1,95 @@
+import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Item, loadItems } from '../lib/api';
+
+type PanelState = 'idle' | 'loading' | 'ready';
+
+@Component({
+  selector: 'app-reload-panel',
+  template: `
+    <div data-app>
+      <button type="button" data-open (click)="open()">Open</button>
+      <span data-asked>{{ asked() }}</span>
+      <span data-state>{{ state() }}</span>
+      @if (isOpen()) {
+        <div data-panel>
+          <button type="button" data-close (click)="close()">Close</button>
+          <ul>
+            @for (item of items(); track item.id) {
+              <li data-row>{{ item.label }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  `,
+})
+export class ReloadPanel {
+  private readonly doc = inject(DOCUMENT);
+
+  protected readonly isOpen = signal(false);
+  protected readonly asked = signal(0);
+  protected readonly state = signal<PanelState>('idle');
+  protected readonly items = signal<Item[]>([]);
+
+  private requestId = 0;
+  private listening = false;
+
+  private readonly onKeydown = (event: KeyboardEvent): void => {
+    if (!this.isOpen()) return;
+    if (event.key !== 'r' && event.key !== 'R') return;
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    this.request();
+  };
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => {
+      this.stopListening();
+      this.requestId++;
+    });
+  }
+
+  open(): void {
+    if (this.isOpen()) return;
+    this.isOpen.set(true);
+    this.startListening();
+    this.request();
+  }
+
+  close(): void {
+    if (!this.isOpen()) return;
+    this.isOpen.set(false);
+    this.stopListening();
+  }
+
+  private request(): void {
+    const id = ++this.requestId;
+    this.asked.update((n) => n + 1);
+    this.state.set('loading');
+    this.items.set([]);
+    loadItems().then(
+      (items) => {
+        if (id !== this.requestId) return;
+        this.items.set(items);
+        this.state.set('ready');
+      },
+      () => {
+        if (id !== this.requestId) return;
+        this.items.set([]);
+        this.state.set('ready');
+      },
+    );
+  }
+
+  private startListening(): void {
+    if (this.listening) return;
+    this.listening = true;
+    this.doc.addEventListener('keydown', this.onKeydown);
+  }
+
+  private stopListening(): void {
+    if (!this.listening) return;
+    this.listening = false;
+    this.doc.removeEventListener('keydown', this.onKeydown);
+  }
+}

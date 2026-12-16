@@ -1,0 +1,65 @@
+import { useState } from 'react'
+
+type Item = { id: number; name: string; quantity: number }
+
+function parseQuantity(raw: string): number | null {
+  const t = raw.trim()
+  if (!/^\d+$/.test(t)) return null
+  const n = Number(t)
+  if (!Number.isSafeInteger(n) || n <= 0) return null
+  return n
+}
+
+export default function TwoFieldForm() {
+  const [name, setName] = useState('')
+  const [quantity, setQuantity] = useState('')
+  const [items, setItems] = useState<Item[]>([])
+  const [nextId, setNextId] = useState(1)
+
+  const trimmedName = name.trim()
+  const qty = parseQuantity(quantity)
+  const valid = trimmedName.length > 0 && qty !== null
+
+  const add = () => {
+    if (!valid || qty === null) return
+    setItems((prev) => [...prev, { id: nextId, name: trimmedName, quantity: qty }])
+    setNextId((n) => n + 1)
+    setName('')
+    setQuantity('')
+  }
+
+  return (
+    <div data-app>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault()
+          add()
+        }}
+      >
+        <input
+          data-name
+          aria-label="Name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+        <input
+          data-quantity
+          aria-label="Quantity"
+          inputMode="numeric"
+          value={quantity}
+          onChange={(e) => setQuantity(e.target.value)}
+        />
+        <button data-add type="submit" disabled={!valid}>
+          Add
+        </button>
+      </form>
+      <ul>
+        {items.map((item) => (
+          <li data-row key={item.id}>
+            <span data-label>{`${item.name} x${item.quantity}`}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

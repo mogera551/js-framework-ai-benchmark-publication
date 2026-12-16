@@ -1,0 +1,168 @@
+{
+  "schema": "aoi-trace/0.7",
+  "run": {
+    "index_version": "0.7",
+    "task": {
+      "id": "t-retry-after-failure",
+      "version": "0.6",
+      "variant": "public"
+    },
+    "framework": {
+      "name": "vue",
+      "version": "3.5.41"
+    },
+    "model": {
+      "name": "claude-opus-5-5",
+      "version": "claude-opus-5-5"
+    },
+    "components": {
+      "harness": "harness@16ce367d85533d22",
+      "corpus": "6fb61f8e16cfbead",
+      "retriever": "6e6f2469529678d6",
+      "catalog": "angular@20.3.29+react@19.2.8+solid@1.9.15+svelte@5.56.10+vue@3.5.41",
+      "tasks": "0.6",
+      "weights": "none — §6.4 registers them and no artifact here carries them",
+      "registry": "none — the calibration registry is not carried here",
+      "judge": "9a406a330d9d17f1",
+      "tokenizer": "3e3644762e322beb",
+      "mode": "documented default development configuration (§3.6); scaffold vue@bb48adbce5cc6839"
+    },
+    "condition": {
+      "tau": 0,
+      "pull": "clean"
+    },
+    "prompt_variant": "v2",
+    "seed": 2,
+    "trial": 2,
+    "knobs": {
+      "n_sub": 10,
+      "N_stall": 3,
+      "N_idle": 10,
+      "run_limit": {
+        "wall_clock": 60,
+        "tokens": 920100,
+        "tool_calls": 600
+      }
+    }
+  },
+  "events": [
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "746ee216376b1945"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "469681d8d84f9efa"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "7a7a37b12ee1265d"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "e78f03a28cefae3f"
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 1,
+      "tree_hash": "0b86bc182fbe642735a1b19294e4c80532efb398e11bbc4f04358805726be7d5",
+      "files": [
+        ".gitignore",
+        ".vscode/extensions.json",
+        ".vscode/settings.json",
+        "README.md",
+        "TASK.md",
+        "env.d.ts",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "public/favicon.ico",
+        "src/App.vue",
+        "src/assets/base.css",
+        "src/assets/logo.svg",
+        "src/assets/main.css",
+        "src/components/HelloWorld.vue",
+        "src/components/TheWelcome.vue",
+        "src/components/WelcomeItem.vue",
+        "src/components/icons/IconCommunity.vue",
+        "src/components/icons/IconDocumentation.vue",
+        "src/components/icons/IconEcosystem.vue",
+        "src/components/icons/IconSupport.vue",
+        "src/components/icons/IconTooling.vue",
+        "src/lib/feed.ts",
+        "src/lib/paging.ts",
+        "src/main.ts",
+        "src/router/index.ts",
+        "src/views/AboutView.vue",
+        "src/views/HomeView.vue",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "tsconfig.node.json",
+        "vite.config.ts"
+      ],
+      "answer": {
+        "classification": "what_comes_back_is_the_one_after_the_batch_that_failed",
+        "files": [
+          "src/lib/paging.ts",
+          "src/lib/feed.ts"
+        ],
+        "symbols": [
+          "start",
+          "asked",
+          "fetchPage"
+        ]
+      }
+    },
+    {
+      "type": "exec.build",
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 1,
+      "core": [
+        {
+          "test_id": "the classification is the one the behaviour has",
+          "passed": true
+        },
+        {
+          "test_id": "the impacted files are the files the behaviour runs in",
+          "passed": true
+        },
+        {
+          "test_id": "the impacted symbols are the functions the behaviour runs",
+          "passed": true
+        }
+      ],
+      "new_regressions": [],
+      "green": true
+    },
+    {
+      "type": "run.end",
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "checkpoints": [
+        {
+          "kind": "submission",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "run_end",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+import ShoutBox from './ShoutBox'
+import './App.css'
+
+function App() {
+  return <ShoutBox />
+}
+
+export default App

@@ -1,0 +1,64 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+function rows(el: HTMLElement) {
+  return Array.from(el.querySelectorAll<HTMLElement>('[data-row]'));
+}
+
+function typeNote(row: HTMLElement, text: string) {
+  const input = row.querySelector<HTMLInputElement>('[data-note]')!;
+  input.value = text;
+  input.dispatchEvent(new Event('input'));
+}
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  it('should create the app', () => {
+    const fixture = TestBed.createComponent(App);
+    expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('renders three rows', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('[data-app]')).toBeTruthy();
+    expect(rows(el).map((r) => r.querySelector('[data-label]')!.textContent!.trim())).toEqual([
+      'Apple',
+      'Banana',
+      'Cherry',
+    ]);
+  });
+
+  it('carries notes with their items on reverse and remove', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    const [a, b, c] = rows(el);
+    typeNote(a, 'note a');
+    typeNote(b, 'note b');
+    typeNote(c, 'note c');
+    fixture.detectChanges();
+
+    el.querySelector<HTMLButtonElement>('[data-reorder]')!.click();
+    fixture.detectChanges();
+    const reversed = rows(el);
+    expect(reversed.map((r) => r.getAttribute('data-row-id'))).toEqual(['c', 'b', 'a']);
+    expect(
+      reversed.map((r) => r.querySelector<HTMLInputElement>('[data-note]')!.value),
+    ).toEqual(['note c', 'note b', 'note a']);
+
+    el.querySelector<HTMLButtonElement>('[data-remove-id="b"]')!.click();
+    fixture.detectChanges();
+    const remaining = rows(el);
+    expect(remaining.map((r) => r.getAttribute('data-row-id'))).toEqual(['c', 'a']);
+    expect(
+      remaining.map((r) => r.querySelector<HTMLInputElement>('[data-note]')!.value),
+    ).toEqual(['note c', 'note a']);
+  });
+});

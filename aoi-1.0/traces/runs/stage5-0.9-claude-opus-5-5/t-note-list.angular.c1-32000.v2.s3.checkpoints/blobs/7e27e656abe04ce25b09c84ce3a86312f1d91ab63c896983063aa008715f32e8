@@ -1,0 +1,50 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  it('should create the app', () => {
+    const fixture = TestBed.createComponent(App);
+    expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('keeps notes with their items on reverse and remove', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    const rows = () => Array.from(el.querySelectorAll<HTMLElement>('[data-row]'));
+    const noteOf = (id: string) =>
+      el.querySelector<HTMLInputElement>(`[data-row-id="${id}"] [data-note]`)!;
+
+    expect(rows().map((r) => r.querySelector('[data-label]')!.textContent!.trim())).toEqual([
+      'Apple',
+      'Banana',
+      'Cherry',
+    ]);
+
+    const a = noteOf('a');
+    a.value = 'red';
+    a.dispatchEvent(new Event('input'));
+    const c = noteOf('c');
+    c.value = 'dark';
+    c.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    el.querySelector<HTMLButtonElement>('[data-reorder]')!.click();
+    fixture.detectChanges();
+    expect(rows().map((r) => r.getAttribute('data-row-id'))).toEqual(['c', 'b', 'a']);
+    expect(noteOf('a').value).toBe('red');
+    expect(noteOf('c').value).toBe('dark');
+
+    el.querySelector<HTMLButtonElement>('[data-remove-id="b"]')!.click();
+    fixture.detectChanges();
+    expect(rows().length).toBe(2);
+    expect(noteOf('a').value).toBe('red');
+    expect(noteOf('c').value).toBe('dark');
+  });
+});

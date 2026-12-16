@@ -1,0 +1,34 @@
+import { createSignal, For } from 'solid-js'
+import { START, bump, reset, total, type Tally } from './lib/tally'
+
+export default function TallyBoard() {
+  const [tallies, setTallies] = createSignal<Tally[]>(START)
+
+  return (
+    <div data-app>
+      <ul>
+        <For each={tallies()}>
+          {(t) => (
+            <li data-row>
+              <span data-label>{t.label}</span>{' '}
+              <span data-count>{t.count}</span>{' '}
+              <button
+                type="button"
+                data-bump
+                onClick={() => setTallies((l) => bump(l, t.id))}
+              >
+                Count
+              </button>
+            </li>
+          )}
+        </For>
+      </ul>
+      <p>
+        Total: <span data-total>{total(tallies())}</span>
+      </p>
+      <button type="button" data-reset onClick={() => setTallies((l) => reset(l))}>
+        Start again
+      </button>
+    </div>
+  )
+}

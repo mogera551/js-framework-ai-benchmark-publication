@@ -1,0 +1,79 @@
+// The notes and what can be done to them. No framework anywhere in this file.
+
+export type Note = { id: string; text: string };
+
+function freshId(notes: Note[]): string {
+  const taken = new Set(notes.map((n) => n.id));
+  let i = notes.length + 1;
+  while (taken.has(String(i))) i++;
+  return String(i);
+}
+
+export function addNote(notes: Note[], text: string): Note[] {
+  const words = text.trim();
+  if (words === '') return notes;
+  return [...notes, { id: freshId(notes), text: words }];
+}
+
+export function removeNote(notes: Note[], id: string): Note[] {
+  return notes.filter((n) => n.id !== id);
+}
+
+export function removeAt(notes: Note[], index: number): Note[] {
+  return notes.filter((_, i) => i !== index);
+}
+
+/** What goes into the store. */
+export function serialise(notes: Note[]): string {
+  return JSON.stringify(notes.map((n) => ({ id: n.id, text: n.text })));
+}
+
+/**
+ * What comes out of it — or null, where what came out is not notes.
+ *
+ * A store outlives the version that wrote it, so what is in it is not always
+ * what this page would have written. An empty store is not a failure: it is a
+ * page that has saved nothing yet.
+ */
+export function parse(raw: string | null | undefined): Note[] | null {
+  if (raw === null || raw === undefined) return [];
+  if (typeof raw !== 'string') return null;
+  if (raw.trim() === '') return [];
+  let held: unknown;
+  try {
+    held = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  if (!Array.isArray(held)) return null;
+  const out: Note[] = [];
+  for (const item of held) {
+    let text: string;
+    let id: unknown;
+    if (typeof item === 'string') {
+      text = item;
+    } else if (item !== null && typeof item === 'object' && !Array.isArray(item)
+      && typeof (item as { text?: unknown }).text === 'string') {
+      text = (item as { text: string }).text;
+      id = (item as { id?: unknown }).id;
+    } else {
+      return null;
+    }
+    const taken = out.some((n) => n.id === id);
+    out.push({
+      id: typeof id === 'string' && !taken ? id : freshId(out),
+      text,
+    });
+  }
+  // ids handed out by freshId may collide with ids read later; settle them.
+  const seen = new Set<string>();
+  for (let i = 0; i < out.length; i++) {
+    if (seen.has(out[i].id)) {
+      let k = out.length + 1;
+      while (seen.has(String(k)) || out.some((n) => n.id === String(k))) k++;
+      out[i] = { ...out[i], id: String(k) };
+    }
+    seen.add(out[i].id);
+  }
+  return out;
+}

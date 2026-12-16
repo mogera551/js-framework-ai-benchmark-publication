@@ -1,0 +1,24 @@
+<script setup lang="ts">
+import { onMounted, onBeforeUnmount } from 'vue'
+import type { Item } from './lib/api'
+
+defineProps<{ items: Item[] }>()
+const emit = defineEmits<{ (e: 'close'): void; (e: 'reload'): void }>()
+
+function onKey(e: KeyboardEvent) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return
+  if (e.key === 'r' || e.key === 'R') emit('reload')
+}
+
+onMounted(() => window.addEventListener('keydown', onKey))
+onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
+</script>
+
+<template>
+  <div data-panel>
+    <button data-close type="button" @click="emit('close')">Close</button>
+    <ul>
+      <li v-for="item in items" :key="item.id" data-row>{{ item.label }}</li>
+    </ul>
+  </div>
+</template>

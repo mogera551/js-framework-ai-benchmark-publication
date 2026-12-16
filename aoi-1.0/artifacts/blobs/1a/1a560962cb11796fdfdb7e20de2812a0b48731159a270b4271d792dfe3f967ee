@@ -1,0 +1,66 @@
+// The plan and what can be done to it. No framework anywhere in this file.
+
+/** `due` is an ISO date (YYYY-MM-DD) or null when the thing carries no date. */
+export type Item = { id: string; text: string; due: string | null };
+
+/**
+ * The day the page treats as today.
+ *
+ * A page that read the clock would be a different page every morning, and an
+ * assertion about what is already past would expire overnight. Fixing it is a
+ * property of the task and not a limitation of the harness.
+ */
+export const TODAY = '2026-03-15';
+
+function nextId(list: Item[]): string {
+  let max = 0;
+  for (const i of list) {
+    const n = Number(i.id);
+    if (Number.isFinite(n) && n > max) max = n;
+  }
+  return String(max + 1);
+}
+
+function normaliseDue(due: string | null | undefined): string | null {
+  if (due == null) return null;
+  const d = due.trim();
+  return d === '' ? null : d;
+}
+
+/** Appends in the order things were put on. Blank text adds nothing. */
+export function add(list: Item[], text: string, due?: string | null): Item[] {
+  const t = text.trim();
+  if (!t) return list;
+  return [...list, { id: nextId(list), text: t, due: normaliseDue(due) }];
+}
+
+export function remove(list: Item[], id: string): Item[] {
+  return list.filter((i) => i.id !== id);
+}
+
+/** True when the item has a date and that date is before today. */
+export function isOverdue(item: Item, today: string = TODAY): boolean {
+  return item.due !== null && item.due < today;
+}
+
+/**
+ * The order the plan is worked through: soonest first, ties in the order put
+ * on, undated after all dated in the order put on.
+ */
+export function ordered(list: Item[]): Item[] {
+  return list
+    .map((item, idx) => ({ item, idx }))
+    .sort((a, b) => {
+      const ad = a.item.due;
+      const bd = b.item.due;
+      if (ad !== null && bd !== null) {
+        if (ad < bd) return -1;
+        if (ad > bd) return 1;
+        return a.idx - b.idx;
+      }
+      if (ad !== null) return -1;
+      if (bd !== null) return 1;
+      return a.idx - b.idx;
+    })
+    .map((x) => x.item);
+}

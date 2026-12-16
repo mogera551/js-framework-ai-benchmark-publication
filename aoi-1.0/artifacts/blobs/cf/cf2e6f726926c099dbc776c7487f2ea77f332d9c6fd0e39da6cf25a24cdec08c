@@ -1,0 +1,54 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  function setup() {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    const name = el.querySelector('[data-name]') as HTMLInputElement;
+    const qty = el.querySelector('[data-quantity]') as HTMLInputElement;
+    const add = el.querySelector('[data-add]') as HTMLButtonElement;
+    const type = (input: HTMLInputElement, v: string) => {
+      input.value = v;
+      input.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+    };
+    return { fixture, el, name, qty, add, type };
+  }
+
+  it('disables Add until both fields are valid', () => {
+    const { add, name, qty, type } = setup();
+    expect(add.disabled).toBeTrue();
+    type(name, 'Apple');
+    expect(add.disabled).toBeTrue();
+    type(qty, '0');
+    expect(add.disabled).toBeTrue();
+    type(qty, '2.5');
+    expect(add.disabled).toBeTrue();
+    type(qty, '3');
+    expect(add.disabled).toBeFalse();
+    type(name, '   ');
+    expect(add.disabled).toBeTrue();
+  });
+
+  it('adds a row and clears the fields', () => {
+    const { fixture, el, add, name, qty, type } = setup();
+    type(name, 'Apple');
+    type(qty, '3');
+    add.click();
+    fixture.detectChanges();
+    const labels = el.querySelectorAll('[data-row] [data-label]');
+    expect(labels.length).toBe(1);
+    expect(labels[0].textContent?.trim()).toBe('Apple x3');
+    expect(name.value).toBe('');
+    expect(qty.value).toBe('');
+    expect(add.disabled).toBeTrue();
+  });
+});

@@ -1,0 +1,27 @@
+<script>
+	let name = $state('');
+	let quantity = $state('');
+	let rows = $state([]);
+
+	const valid = $derived(
+		name.trim() !== '' && /^\d+$/.test(quantity.trim()) && parseInt(quantity.trim(), 10) > 0
+	);
+
+	function add() {
+		if (!valid) return;
+		rows.push(`${name.trim()} x${parseInt(quantity.trim(), 10)}`);
+		name = '';
+		quantity = '';
+	}
+</script>
+
+<div data-app>
+	<input data-name bind:value={name} />
+	<input data-quantity bind:value={quantity} />
+	<button data-add type="button" disabled={!valid} onclick={add}>Add</button>
+	<ul>
+		{#each rows as row}
+			<li data-row><span data-label>{row}</span></li>
+		{/each}
+	</ul>
+</div>

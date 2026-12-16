@@ -1,0 +1,42 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  function setup() {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    const input = el.querySelector('[data-app] [data-message]') as HTMLInputElement;
+    const count = el.querySelector('[data-count]') as HTMLElement;
+    const shout = el.querySelector('[data-shout]') as HTMLButtonElement;
+    const clear = el.querySelector('[data-clear]') as HTMLButtonElement;
+    return { fixture, input, count, shout, clear };
+  }
+
+  it('should create the app', () => {
+    const fixture = TestBed.createComponent(App);
+    expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('counts, shouts and clears', () => {
+    const { fixture, input, count, shout, clear } = setup();
+    expect(count.textContent?.trim()).toBe('0');
+    input.value = 'hello';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(count.textContent?.trim()).toBe('5');
+    shout.click();
+    fixture.detectChanges();
+    expect(input.value).toBe('HELLO');
+    clear.click();
+    fixture.detectChanges();
+    expect(input.value).toBe('');
+    expect(count.textContent?.trim()).toBe('0');
+  });
+});

@@ -1,0 +1,40 @@
+import { useRef, useState } from 'react'
+import { add, change, remove, wanted, total, type Item } from './lib/basket'
+
+export default function Basket() {
+  const [list, setList] = useState<Item[]>([])
+  const [name, setName] = useState('')
+  const [only, setOnly] = useState(false)
+  const next = useRef(1)
+
+  const onAdd = () => {
+    if (!name.trim()) return
+    const added = add(list, name)
+    const id = 'i' + next.current++
+    added[added.length - 1] = { ...added[added.length - 1], id }
+    setList(added)
+    setName('')
+  }
+
+  const shown = only ? wanted(list) : list
+
+  return (
+    <div data-app>
+      <input data-new value={name} onChange={(e) => setName(e.target.value)} />
+      <button data-add onClick={onAdd}>Add</button>
+      <button data-only-wanted onClick={() => setOnly(!only)}>Only what is wanted</button>
+      <ul>
+        {shown.map((i) => (
+          <li data-row key={i.id}>
+            <span data-name>{i.name}</span>
+            <span data-qty>{i.qty}</span>
+            <button data-more onClick={() => setList(change(list, i.id, 1))}>More</button>
+            <button data-less onClick={() => setList(change(list, i.id, -1))}>Fewer</button>
+            <button data-remove onClick={() => setList(remove(list, i.id))}>Take out</button>
+          </li>
+        ))}
+      </ul>
+      <span data-total>{total(list)}</span>
+    </div>
+  )
+}

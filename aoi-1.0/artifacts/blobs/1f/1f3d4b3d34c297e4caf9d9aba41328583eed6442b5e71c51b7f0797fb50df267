@@ -1,0 +1,66 @@
+import { createSignal, For } from 'solid-js'
+
+type Item = { id: number; name: string; quantity: number }
+
+export default function TwoFieldForm() {
+  const [name, setName] = createSignal('')
+  const [quantity, setQuantity] = createSignal('')
+  const [items, setItems] = createSignal<Item[]>([])
+  let nextId = 1
+
+  const trimmedName = () => name().trim()
+  const parsedQuantity = () => {
+    const q = quantity().trim()
+    if (!/^\d+$/.test(q)) return null
+    const n = Number(q)
+    return Number.isSafeInteger(n) && n > 0 ? n : null
+  }
+  const valid = () => trimmedName() !== '' && parsedQuantity() !== null
+
+  const add = () => {
+    if (!valid()) return
+    const q = parsedQuantity() as number
+    setItems((prev) => [...prev, { id: nextId++, name: trimmedName(), quantity: q }])
+    setName('')
+    setQuantity('')
+  }
+
+  return (
+    <div data-app>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault()
+          add()
+        }}
+      >
+        <input
+          data-name
+          aria-label="Name"
+          value={name()}
+          onInput={(e) => setName(e.currentTarget.value)}
+          onChange={(e) => setName(e.currentTarget.value)}
+        />
+        <input
+          data-quantity
+          aria-label="Quantity"
+          inputmode="numeric"
+          value={quantity()}
+          onInput={(e) => setQuantity(e.currentTarget.value)}
+          onChange={(e) => setQuantity(e.currentTarget.value)}
+        />
+        <button data-add type="submit" disabled={!valid()}>
+          Add
+        </button>
+      </form>
+      <ul>
+        <For each={items()}>
+          {(item) => (
+            <li data-row>
+              <span data-label>{`${item.name} x${item.quantity}`}</span>
+            </li>
+          )}
+        </For>
+      </ul>
+    </div>
+  )
+}

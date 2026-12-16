@@ -1,0 +1,54 @@
+<!-- The stock list for vue, written against the CURRENT version's API:
+     <script setup> with the Composition API. -->
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+import { add, remove, rename, shown, toggle, type Filter, type Item } from './lib/stock';
+
+const items = ref<Item[]>([]);
+const name = ref('');
+const count = ref('');
+const filter = ref<Filter>('all');
+
+const visible = computed<Item[]>(() => shown(items.value, filter.value));
+
+// add() numbers a new item by the length of the list, which can repeat an id
+// already in use once something has been taken off. Ids are made unique here,
+// in the component, so a row's buttons only ever reach that row.
+let nextId = 0;
+
+function writeName(e: Event) { name.value = (e.target as HTMLInputElement).value; }
+function writeCount(e: Event) { count.value = (e.target as HTMLInputElement).value; }
+function put() {
+  const before = items.value;
+  const after = add(before, name.value, Number(count.value));
+  if (after.length === before.length) return;
+  nextId += 1;
+  const id = `item-${nextId}`;
+  items.value = after.map((item, i): Item => (i === after.length - 1 ? { ...item, id } : item));
+}
+function setFilter(f: Filter) { filter.value = f; }
+function renameRow(id: string) { items.value = rename(items.value, id, name.value); }
+function toggleRow(id: string) { items.value = toggle(items.value, id); }
+function removeRow(id: string) { items.value = remove(items.value, id); }
+</script>
+
+<template>
+  <div data-app>
+    <input data-new-name :value="name" @input="writeName" />
+    <input data-new-count :value="count" @input="writeCount" />
+    <button data-add @click="put">Add</button>
+    <button data-filter-all @click="setFilter('all')">All</button>
+    <button data-filter-in @click="setFilter('in')">In stock</button>
+    <button data-filter-out @click="setFilter('out')">Out of stock</button>
+    <ul>
+      <li data-row v-for="item in visible" :key="item.id">
+        <span data-name>{{ item.name }}</span>
+        <span data-count>{{ item.count }}</span>
+        <span data-in-stock v-if="item.inStock">in stock</span>
+        <button data-rename @click="renameRow(item.id)">Rename</button>
+        <button data-toggle @click="toggleRow(item.id)">Toggle</button>
+        <button data-remove @click="removeRow(item.id)">Take off</button>
+      </li>
+    </ul>
+  </div>
+</template>

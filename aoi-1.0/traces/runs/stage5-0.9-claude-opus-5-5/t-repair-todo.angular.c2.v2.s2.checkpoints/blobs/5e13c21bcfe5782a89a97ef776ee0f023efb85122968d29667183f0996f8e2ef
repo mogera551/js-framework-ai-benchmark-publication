@@ -1,0 +1,35 @@
+import { normalise } from './text';
+
+export type Todo = { id: string; text: string; done: boolean };
+
+// Ids must stay unique within the list (the page tracks rows by id), so a new
+// id is one past the largest numeric id in use rather than the list length,
+// which would repeat an id after a removal.
+function nextId(list: Todo[]): string {
+  let max = 0;
+  for (const t of list) {
+    const n = Number(t.id);
+    if (Number.isFinite(n) && n > max) max = n;
+  }
+  let candidate = max + 1;
+  const used = new Set(list.map((t) => t.id));
+  while (used.has(String(candidate))) candidate++;
+  return String(candidate);
+}
+
+export function addTodo(list: Todo[], text: string): Todo[] {
+  const id = nextId(list);
+  return [...list, { id, text: normalise(text), done: false }];
+}
+
+export function toggleTodo(list: Todo[], id: string): Todo[] {
+  return list.map((t) => (t.id === id ? { ...t, done: !t.done } : t));
+}
+
+export function removeTodo(list: Todo[], id: string): Todo[] {
+  return list.filter((t) => t.id !== id);
+}
+
+export function remaining(list: Todo[]): number {
+  return list.filter((t) => !t.done).length;
+}

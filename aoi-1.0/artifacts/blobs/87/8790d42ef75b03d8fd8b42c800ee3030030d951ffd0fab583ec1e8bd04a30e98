@@ -1,0 +1,61 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  function type(el: HTMLInputElement, value: string) {
+    el.value = value;
+    el.dispatchEvent(new Event('input'));
+  }
+
+  it('should create the app', () => {
+    const fixture = TestBed.createComponent(App);
+    expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('adds a row and clears fields', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const name = root.querySelector('[data-name]') as HTMLInputElement;
+    const qty = root.querySelector('[data-quantity]') as HTMLInputElement;
+    const btn = root.querySelector('[data-add]') as HTMLButtonElement;
+    expect(btn.disabled).toBe(true);
+    type(name, 'Apple');
+    type(qty, '3');
+    fixture.detectChanges();
+    expect(btn.disabled).toBe(false);
+    btn.click();
+    fixture.detectChanges();
+    const rows = root.querySelectorAll('[data-row]');
+    expect(rows.length).toBe(1);
+    expect(rows[0].querySelector('[data-label]')?.textContent?.trim()).toBe('Apple x3');
+    expect(name.value).toBe('');
+    expect(qty.value).toBe('');
+    expect(btn.disabled).toBe(true);
+  });
+
+  it('rejects bad quantities', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const name = root.querySelector('[data-name]') as HTMLInputElement;
+    const qty = root.querySelector('[data-quantity]') as HTMLInputElement;
+    const btn = root.querySelector('[data-add]') as HTMLButtonElement;
+    type(name, 'Apple');
+    for (const v of ['0', '-1', '1.5', 'abc', '']) {
+      type(qty, v);
+      fixture.detectChanges();
+      expect(btn.disabled).toBe(true);
+    }
+    type(name, '   ');
+    type(qty, '2');
+    fixture.detectChanges();
+    expect(btn.disabled).toBe(true);
+  });
+});

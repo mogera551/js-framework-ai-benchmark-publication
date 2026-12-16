@@ -1,0 +1,82 @@
+import { createSignal, For } from 'solid-js'
+
+type Item = { id: number; name: string; quantity: number }
+
+export function TwoFieldForm() {
+  const [name, setName] = createSignal('')
+  const [quantity, setQuantity] = createSignal('')
+  const [items, setItems] = createSignal<Item[]>([])
+  let nextId = 1
+  let nameEl!: HTMLInputElement
+  let qtyEl!: HTMLInputElement
+
+  const trimmedName = () => name().trim()
+  const parsedQuantity = () => {
+    const q = quantity().trim()
+    if (!/^\+?\d+$/.test(q)) return null
+    const n = parseInt(q, 10)
+    return n > 0 && Number.isSafeInteger(n) ? n : null
+  }
+  const valid = () => trimmedName() !== '' && parsedQuantity() !== null
+
+  const sync = () => {
+    setName(nameEl.value)
+    setQuantity(qtyEl.value)
+  }
+
+  const add = (e?: Event) => {
+    e?.preventDefault()
+    sync()
+    if (!valid()) return
+    const item = { id: nextId++, name: trimmedName(), quantity: parsedQuantity()! }
+    setItems((prev) => [...prev, item])
+    setName('')
+    setQuantity('')
+    nameEl.value = ''
+    qtyEl.value = ''
+  }
+
+  return (
+    <div data-app>
+      <form on:submit={add}>
+        <input
+          ref={nameEl}
+          data-name
+          type="text"
+          aria-label="Name"
+          placeholder="Name"
+          value={name()}
+          on:input={sync}
+          on:change={sync}
+          on:keyup={sync}
+        />
+        <input
+          ref={qtyEl}
+          data-quantity
+          type="text"
+          inputmode="numeric"
+          aria-label="Quantity"
+          placeholder="Quantity"
+          value={quantity()}
+          on:input={sync}
+          on:change={sync}
+          on:keyup={sync}
+        />
+        <button data-add type="submit" disabled={!valid()}>
+          Add
+        </button>
+      </form>
+      <ul>
+        <For each={items()}>
+          {(item) => (
+            <li data-row>
+              <span data-label>{`${item.name} x${item.quantity}`}</span>
+            </li>
+          )}
+        </For>
+      </ul>
+    </div>
+  )
+}
+
+export default TwoFieldForm

@@ -1,0 +1,5 @@
+<script>
+	import TwoFieldForm from '$lib/TwoFieldForm.svelte';
+</script>
+
+<TwoFieldForm />

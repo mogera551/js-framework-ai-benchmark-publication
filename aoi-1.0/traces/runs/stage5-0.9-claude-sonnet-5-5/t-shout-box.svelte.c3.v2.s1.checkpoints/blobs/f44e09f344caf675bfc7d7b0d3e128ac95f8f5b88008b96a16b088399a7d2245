@@ -1,0 +1,23 @@
+<script>
+  let box;
+  let count = $state(0);
+
+  function sync() {
+    count = [...(box?.value ?? '')].length;
+  }
+  function shout() {
+    box.value = box.value.toUpperCase();
+    sync();
+  }
+  function clear() {
+    box.value = '';
+    sync();
+  }
+</script>
+
+<div data-app>
+  <input data-message bind:this={box} oninput={sync} onchange={sync} />
+  <span data-count>{count}</span>
+  <button data-shout onclick={shout}>Shout</button>
+  <button data-clear onclick={clear}>Clear</button>
+</div>

@@ -1,0 +1,45 @@
+import { Component, computed, signal } from '@angular/core';
+import * as basket from '../lib/basket';
+import type { Item } from '../lib/basket';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {
+  protected readonly items = signal<Item[]>([]);
+  protected readonly onlyWanted = signal(false);
+  private nextId = 1;
+
+  protected readonly shown = computed(() =>
+    this.onlyWanted() ? basket.wanted(this.items()) : this.items()
+  );
+  protected readonly sum = computed(() => basket.total(this.items()));
+
+  protected addItem(input: HTMLInputElement): void {
+    const name = input.value.trim();
+    if (!name) return;
+    const added = basket.add(this.items(), name);
+    const last = added[added.length - 1];
+    added[added.length - 1] = { ...last, id: 'i' + this.nextId++ };
+    this.items.set(added);
+    input.value = '';
+  }
+
+  protected toggle(): void {
+    this.onlyWanted.update((v) => !v);
+  }
+
+  protected more(id: string): void {
+    this.items.update((l) => basket.change(l, id, 1));
+  }
+
+  protected less(id: string): void {
+    this.items.update((l) => basket.change(l, id, -1));
+  }
+
+  protected take(id: string): void {
+    this.items.update((l) => basket.remove(l, id));
+  }
+}

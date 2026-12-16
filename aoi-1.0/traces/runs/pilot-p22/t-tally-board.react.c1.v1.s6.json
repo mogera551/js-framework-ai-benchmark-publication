@@ -1,0 +1,151 @@
+{
+  "schema": "aoi-trace/0.7",
+  "run": {
+    "index_version": "0.7",
+    "task": {
+      "id": "t-tally-board",
+      "version": "0.6",
+      "variant": "public"
+    },
+    "framework": {
+      "name": "react",
+      "version": "19.2.8"
+    },
+    "model": {
+      "name": "claude-opus-5-5",
+      "version": "claude-opus-5-5"
+    },
+    "components": {
+      "harness": "harness@ab98a2c2f93cc763",
+      "corpus": "6fb61f8e16cfbead",
+      "retriever": "6e6f2469529678d6",
+      "catalog": "angular@20.3.29+react@19.2.8+solid@1.9.15+svelte@5.56.10+vue@3.5.41",
+      "tasks": "0.6",
+      "weights": "none — §6.4 registers them and no artifact here carries them",
+      "registry": "none — the calibration registry is not carried here",
+      "judge": "9a406a330d9d17f1",
+      "tokenizer": "3e3644762e322beb",
+      "mode": "documented default development configuration (§3.6); scaffold react@5963e6e37f416951"
+    },
+    "condition": {
+      "tau": 32000,
+      "pull": "none"
+    },
+    "prompt_variant": "v1",
+    "seed": 6,
+    "trial": 6,
+    "knobs": {
+      "n_sub": 10,
+      "N_stall": 3,
+      "N_idle": 30,
+      "run_limit": {
+        "wall_clock": 60,
+        "tokens": 2000000,
+        "tool_calls": 600
+      }
+    }
+  },
+  "events": [
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "26ad4b834941d9b1"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "9f240b58c9eec018"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "c475d69e176afbf2"
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/TallyBoard.tsx",
+        "src/App.tsx"
+      ],
+      "tokens_out": 253
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 1,
+      "tree_hash": "865b42a54db7184cb8070bf216d22eaea70ce1297119a1ddc5f4c565c0f30cf1",
+      "files": [
+        ".gitignore",
+        ".oxlintrc.json",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "public/favicon.svg",
+        "public/icons.svg",
+        "src/App.css",
+        "src/App.tsx",
+        "src/TallyBoard.tsx",
+        "src/assets/hero.png",
+        "src/assets/react.svg",
+        "src/assets/vite.svg",
+        "src/index.css",
+        "src/lib/tally.ts",
+        "src/main.tsx",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "tsconfig.node.json",
+        "vite.config.ts"
+      ]
+    },
+    {
+      "type": "exec.build",
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 1,
+      "core": [
+        {
+          "test_id": "the board starts with every tally at nothing, and a total of nothing",
+          "passed": true
+        },
+        {
+          "test_id": "counting one tally raises that one and leaves the other alone",
+          "passed": true
+        },
+        {
+          "test_id": "the total is what the tallies come to, however they were counted",
+          "passed": true
+        },
+        {
+          "test_id": "Start again puts every tally back to nothing",
+          "passed": true
+        }
+      ],
+      "new_regressions": [],
+      "green": true
+    },
+    {
+      "type": "run.end",
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "checkpoints": [
+        {
+          "kind": "submission",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "run_end",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        }
+      ]
+    }
+  ]
+}

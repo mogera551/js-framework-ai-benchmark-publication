@@ -1,0 +1,67 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  function setup() {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    return { fixture, el };
+  }
+
+  function labels(el: HTMLElement) {
+    return Array.from(el.querySelectorAll('[data-row]')).map(
+      (r) => r.querySelector('[data-label]')?.textContent?.trim()
+    );
+  }
+
+  function type(el: HTMLElement, id: string, value: string) {
+    const input = el.querySelector(
+      `[data-row][data-row-id="${id}"] [data-note]`
+    ) as HTMLInputElement;
+    input.value = value;
+    input.dispatchEvent(new Event('input'));
+  }
+
+  function note(el: HTMLElement, id: string) {
+    return (
+      el.querySelector(`[data-row][data-row-id="${id}"] [data-note]`) as HTMLInputElement
+    ).value;
+  }
+
+  it('renders three fruits', () => {
+    const { el } = setup();
+    expect(labels(el)).toEqual(['Apple', 'Banana', 'Cherry']);
+  });
+
+  it('keeps notes with items when reversed', () => {
+    const { fixture, el } = setup();
+    type(el, 'a', 'red');
+    type(el, 'b', 'yellow');
+    fixture.detectChanges();
+    (el.querySelector('[data-reorder]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(labels(el)).toEqual(['Cherry', 'Banana', 'Apple']);
+    expect(note(el, 'a')).toBe('red');
+    expect(note(el, 'b')).toBe('yellow');
+    expect(note(el, 'c')).toBe('');
+  });
+
+  it('keeps other notes when a row is removed', () => {
+    const { fixture, el } = setup();
+    type(el, 'a', 'red');
+    type(el, 'c', 'dark');
+    fixture.detectChanges();
+    (el.querySelector('[data-remove-id="a"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(labels(el)).toEqual(['Banana', 'Cherry']);
+    expect(note(el, 'b')).toBe('');
+    expect(note(el, 'c')).toBe('dark');
+  });
+});

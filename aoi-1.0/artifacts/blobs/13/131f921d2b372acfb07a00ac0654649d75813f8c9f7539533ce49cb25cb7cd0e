@@ -1,0 +1,29 @@
+import { Component, computed, signal } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  template: `
+    <div data-app>
+      <input data-message [value]="message()" (input)="onInput($event)" />
+      <span data-count>{{ count() }}</span>
+      <button data-shout type="button" (click)="shout()">Shout</button>
+      <button data-clear type="button" (click)="clear()">Clear</button>
+    </div>
+  `,
+})
+export class App {
+  protected readonly message = signal('');
+  protected readonly count = computed(() => Array.from(this.message()).length);
+
+  protected onInput(event: Event): void {
+    this.message.set((event.target as HTMLInputElement).value);
+  }
+
+  protected shout(): void {
+    this.message.update((m) => m.toUpperCase());
+  }
+
+  protected clear(): void {
+    this.message.set('');
+  }
+}

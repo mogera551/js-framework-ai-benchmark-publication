@@ -1,0 +1,32 @@
+import { Component, signal } from '@angular/core';
+
+interface Item {
+  id: string;
+  name: string;
+  note: string;
+}
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {
+  protected readonly items = signal<Item[]>([
+    { id: 'a', name: 'Apple', note: '' },
+    { id: 'b', name: 'Banana', note: '' },
+    { id: 'c', name: 'Cherry', note: '' },
+  ]);
+
+  protected reverse(): void {
+    this.items.update(list => [...list].reverse());
+  }
+
+  protected remove(id: string): void {
+    this.items.update(list => list.filter(i => i.id !== id));
+  }
+
+  protected setNote(id: string, note: string): void {
+    this.items.update(list => list.map(i => (i.id === id ? { ...i, note } : i)));
+  }
+}

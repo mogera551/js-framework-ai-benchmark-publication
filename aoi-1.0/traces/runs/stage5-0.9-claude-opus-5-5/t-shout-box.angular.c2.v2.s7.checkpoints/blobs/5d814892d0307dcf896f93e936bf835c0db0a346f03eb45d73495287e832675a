@@ -1,0 +1,53 @@
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+
+/** Counts user-perceived characters (grapheme clusters), falling back to code points. */
+export function countCharacters(text: string): number {
+  if (!text) return 0;
+  const Seg = (Intl as unknown as { Segmenter?: new (l?: string, o?: { granularity: string }) => { segment(s: string): Iterable<unknown> } }).Segmenter;
+  if (typeof Seg === 'function') {
+    let n = 0;
+    for (const _ of new Seg(undefined, { granularity: 'grapheme' }).segment(text)) n++;
+    return n;
+  }
+  return Array.from(text).length;
+}
+
+@Component({
+  selector: 'app-shout-box',
+  changeDetection: ChangeDetectionStrategy.Default,
+  template: `
+    <div data-app>
+      <input
+        #box
+        data-message
+        type="text"
+        aria-label="Message"
+        [value]="message()"
+        (input)="onInput(box.value)"
+        (change)="onInput(box.value)"
+      />
+      <span data-count aria-live="polite">{{ count() }}</span>
+      <button type="button" data-shout (click)="shout(box)">Shout</button>
+      <button type="button" data-clear (click)="clear(box)">Clear</button>
+    </div>
+  `,
+})
+export class ShoutBox {
+  readonly message = signal('');
+  readonly count = computed(() => countCharacters(this.message()));
+
+  onInput(value: string): void {
+    this.message.set(value);
+  }
+
+  shout(box: HTMLInputElement): void {
+    const next = box.value.toUpperCase();
+    box.value = next;
+    this.message.set(next);
+  }
+
+  clear(box: HTMLInputElement): void {
+    box.value = '';
+    this.message.set('');
+  }
+}

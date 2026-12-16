@@ -1,0 +1,33 @@
+<!-- The plan, for svelte. -->
+<script lang="ts">
+  import { add, remove, isOverdue, ordered, type Item } from './plan';
+
+  let items = $state<Item[]>([]);
+  let fresh = $state('');
+  let due = $state('');
+
+  const shown = $derived(ordered(items));
+
+  const put = () => {
+    if (fresh.trim()) {
+      items = add(items, fresh, due || null);
+    }
+    fresh = '';
+    due = '';
+  };
+</script>
+
+<div data-app>
+  <input data-new bind:value={fresh} />
+  <input data-due type="date" bind:value={due} />
+  <button data-add onclick={put}>Add</button>
+  <ul>
+    {#each shown as item (item.id)}
+      <li data-row data-overdue={isOverdue(item) ? '' : undefined}>
+        <span data-text>{item.text}</span>
+        <span data-due-shown>{item.due ?? ''}</span>
+        <button data-remove onclick={() => (items = remove(items, item.id))}>Take off</button>
+      </li>
+    {/each}
+  </ul>
+</div>

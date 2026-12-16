@@ -1,0 +1,69 @@
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { addNote, Note, parse, removeNote, serialise } from '../lib/notes';
+import { read, write } from '../lib/store';
+
+export const UNREADABLE = 'the saved notes could not be read';
+
+@Component({
+  selector: 'app-saved-notes',
+  changeDetection: ChangeDetectionStrategy.Default,
+  template: `
+    <div data-app>
+      <input data-new [value]="draft()" (input)="onInput($event)" (keydown.enter)="add()" />
+      <button type="button" data-add (click)="add()">Write it down</button>
+      <button type="button" data-save (click)="save()">Save</button>
+      <button type="button" data-load (click)="load()">Load</button>
+      <span data-status>{{ status() }}</span>
+      <ul>
+        @for (note of notes(); track note.id) {
+          <li data-row>
+            <span data-text>{{ note.text }}</span>
+            <button type="button" data-remove (click)="remove(note.id)">Take off</button>
+          </li>
+        }
+      </ul>
+    </div>
+  `,
+})
+export class SavedNotes {
+  protected readonly notes = signal<Note[]>([]);
+  protected readonly draft = signal('');
+  protected readonly status = signal('ready');
+
+  protected onInput(event: Event): void {
+    this.draft.set((event.target as HTMLInputElement).value);
+  }
+
+  protected add(): void {
+    const text = this.draft();
+    if (text.trim() === '') return;
+    this.notes.set(addNote(this.notes(), text));
+    this.draft.set('');
+  }
+
+  protected remove(id: string): void {
+    this.notes.set(removeNote(this.notes(), id));
+  }
+
+  protected save(): void {
+    write(serialise(this.notes()));
+    this.status.set('saved');
+  }
+
+  protected load(): void {
+    let loaded: Note[] | null;
+    try {
+      loaded = parse(read());
+    } catch {
+      loaded = null;
+    }
+    if (loaded === null) {
+      this.status.set(UNREADABLE);
+      return;
+    }
+    this.notes.set(loaded);
+    this.status.set('loaded');
+  }
+}
+
+export { SavedNotes as SavedNotesComponent };

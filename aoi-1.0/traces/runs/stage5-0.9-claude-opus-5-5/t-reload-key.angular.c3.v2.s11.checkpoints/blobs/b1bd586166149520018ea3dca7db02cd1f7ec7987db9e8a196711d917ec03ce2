@@ -1,0 +1,39 @@
+import { Component, OnDestroy, OnInit, input, output } from '@angular/core';
+import { Item } from '../lib/api';
+
+@Component({
+  selector: 'app-reload-panel',
+  template: `
+    <div data-panel>
+      <button type="button" data-close (click)="closed.emit()">Close</button>
+      <ul>
+        @for (item of items(); track item.id) {
+          <li data-row>{{ item.label }}</li>
+        }
+      </ul>
+    </div>
+  `,
+})
+export class ReloadPanel implements OnInit, OnDestroy {
+  readonly items = input<Item[]>([]);
+  readonly closed = output<void>();
+  readonly reload = output<void>();
+
+  // Capture on window so the key is seen wherever it is dispatched, even if
+  // something stops propagation or the event does not bubble. The panel only
+  // exists while open, so the listener only exists then.
+  private readonly onKeydown = (event: KeyboardEvent): void => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === 'r' || event.key === 'R') {
+      this.reload.emit();
+    }
+  };
+
+  ngOnInit(): void {
+    window.addEventListener('keydown', this.onKeydown, true);
+  }
+
+  ngOnDestroy(): void {
+    window.removeEventListener('keydown', this.onKeydown, true);
+  }
+}

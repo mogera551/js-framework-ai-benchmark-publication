@@ -1,0 +1,56 @@
+// The board for react.
+import { useReducer, useState } from 'react';
+import { add, empty, remove, rename, turn, type Board } from './lib/board';
+import { canRedo, canUndo, record, redo, start, undo, type History } from './lib/history';
+
+type State = { history: History<Board>; status: string };
+
+type Action =
+  | { kind: 'change'; change: (board: Board) => Board }
+  | { kind: 'undo' }
+  | { kind: 'redo' };
+
+function reducer(state: State, action: Action): State {
+  switch (action.kind) {
+    case 'change': {
+      const next = action.change(state.history.present);
+      return { history: record(state.history, next), status: '' };
+    }
+    case 'undo':
+      if (!canUndo(state.history)) return { ...state, status: 'nothing to take back' };
+      return { history: undo(state.history), status: '' };
+    case 'redo':
+      if (!canRedo(state.history)) return { ...state, status: 'nothing to do again' };
+      return { history: redo(state.history), status: '' };
+  }
+}
+
+export function Board_() {
+  const [state, dispatch] = useReducer(reducer, undefined, () => ({ history: start(empty()), status: '' }));
+  const [fresh, setFresh] = useState('');
+  const board = state.history.present;
+  const change = (fn: (b: Board) => Board) => dispatch({ kind: 'change', change: fn });
+
+  return (
+    <div data-app>
+      <input data-new value={fresh} onChange={(e) => setFresh(e.target.value)} />
+      <button data-add onClick={() => change((was) => add(was, fresh))}>Add</button>
+      <button data-undo onClick={() => dispatch({ kind: 'undo' })}>Take back</button>
+      <button data-redo onClick={() => dispatch({ kind: 'redo' })}>Do again</button>
+      <span data-status>{state.status}</span>
+      <ul>
+        {board.cards.map((card) => (
+          <li key={card.id} data-card>
+            <span data-text>{card.text}</span>
+            {card.over && <span data-over>turned</span>}
+            <button data-rename onClick={() => change((was) => rename(was, card.id, fresh))}>Rename</button>
+            <button data-turn onClick={() => change((was) => turn(was, card.id))}>Turn</button>
+            <button data-remove onClick={() => change((was) => remove(was, card.id))}>Take off</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export { Board_ as Board };

@@ -1,0 +1,71 @@
+import { Component, computed, signal } from '@angular/core';
+
+export interface ListItem {
+  id: number;
+  name: string;
+  quantity: number;
+}
+
+export function parseQuantity(raw: string): number | null {
+  const text = (raw ?? '').trim();
+  if (!/^\d+$/.test(text)) return null;
+  const n = Number(text);
+  return Number.isSafeInteger(n) && n > 0 ? n : null;
+}
+
+@Component({
+  selector: 'app-two-field-form',
+  template: `
+    <div data-app>
+      <input
+        #nameEl
+        data-name
+        type="text"
+        aria-label="Name"
+        [value]="name()"
+        (input)="name.set(nameEl.value)"
+        (keydown.enter)="add(nameEl, qtyEl)"
+      />
+      <input
+        #qtyEl
+        data-quantity
+        type="text"
+        inputmode="numeric"
+        aria-label="Quantity"
+        [value]="quantity()"
+        (input)="quantity.set(qtyEl.value)"
+        (keydown.enter)="add(nameEl, qtyEl)"
+      />
+      <button data-add type="button" [disabled]="!canAdd()" (click)="add(nameEl, qtyEl)">Add</button>
+      <ul>
+        @for (item of items(); track item.id) {
+          <li data-row><span data-label>{{ item.name }} x{{ item.quantity }}</span></li>
+        }
+      </ul>
+    </div>
+  `,
+})
+export class TwoFieldForm {
+  protected readonly name = signal('');
+  protected readonly quantity = signal('');
+  protected readonly items = signal<ListItem[]>([]);
+  private nextId = 1;
+
+  protected readonly canAdd = computed(
+    () => this.name().trim().length > 0 && parseQuantity(this.quantity()) !== null,
+  );
+
+  protected add(nameEl: HTMLInputElement, qtyEl: HTMLInputElement): void {
+    // Sync from the DOM in case values were set without an input event.
+    this.name.set(nameEl.value);
+    this.quantity.set(qtyEl.value);
+    const name = this.name().trim();
+    const qty = parseQuantity(this.quantity());
+    if (!name || qty === null) return;
+    this.items.update((list) => [...list, { id: this.nextId++, name, quantity: qty }]);
+    this.name.set('');
+    this.quantity.set('');
+    nameEl.value = '';
+    qtyEl.value = '';
+  }
+}

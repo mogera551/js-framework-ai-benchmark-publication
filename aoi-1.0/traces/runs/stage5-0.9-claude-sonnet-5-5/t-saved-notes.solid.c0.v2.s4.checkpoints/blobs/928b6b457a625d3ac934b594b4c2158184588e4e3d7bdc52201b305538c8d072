@@ -1,0 +1,37 @@
+export type Note = { id: string; text: string };
+
+let counter = 0;
+
+export function addNote(notes: Note[], text: string): Note[] {
+  counter += 1;
+  const id = `n${Date.now()}-${counter}`;
+  return [...notes, { id, text: text.trim() }];
+}
+
+export function removeNote(notes: Note[], id: string): Note[] {
+  return notes.filter((n) => n.id !== id);
+}
+
+/** What goes into the store. */
+export function serialise(notes: Note[]): string {
+  return JSON.stringify(notes);
+}
+
+/** What comes out of it — or null, where what came out is not notes. */
+export function parse(raw: string | null): Note[] | null {
+  if (raw === null) return [];
+  let held: unknown;
+  try {
+    held = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  if (!Array.isArray(held)) return null;
+  const ok = held.every((n) => n !== null && typeof n === 'object'
+    && typeof (n as Note).text === 'string');
+  if (!ok) return null;
+  return (held as Note[]).map((n, i) => ({
+    id: typeof n.id === 'string' ? n.id : `l${i}`,
+    text: n.text,
+  }));
+}

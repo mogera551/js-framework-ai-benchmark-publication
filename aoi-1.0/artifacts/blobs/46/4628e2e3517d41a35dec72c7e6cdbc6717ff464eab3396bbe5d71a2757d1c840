@@ -1,0 +1,63 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  function setup() {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    return { fixture, el };
+  }
+
+  function labels(el: HTMLElement): string[] {
+    return Array.from(el.querySelectorAll('[data-row] [data-label]')).map((n) => n.textContent!.trim());
+  }
+
+  function noteFor(el: HTMLElement, id: string): string {
+    return (el.querySelector(`[data-row][data-row-id="${id}"] [data-note]`) as HTMLInputElement).value;
+  }
+
+  function type(el: HTMLElement, id: string, text: string) {
+    const input = el.querySelector(`[data-row][data-row-id="${id}"] [data-note]`) as HTMLInputElement;
+    input.value = text;
+    input.dispatchEvent(new Event('input'));
+  }
+
+  it('renders three rows', () => {
+    const { el } = setup();
+    expect(el.querySelector('[data-app]')).toBeTruthy();
+    expect(labels(el)).toEqual(['Apple', 'Banana', 'Cherry']);
+  });
+
+  it('moves notes with items on reverse', () => {
+    const { fixture, el } = setup();
+    type(el, 'a', 'red');
+    type(el, 'c', 'dark');
+    fixture.detectChanges();
+    (el.querySelector('[data-reorder]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(labels(el)).toEqual(['Cherry', 'Banana', 'Apple']);
+    expect(noteFor(el, 'a')).toBe('red');
+    expect(noteFor(el, 'b')).toBe('');
+    expect(noteFor(el, 'c')).toBe('dark');
+  });
+
+  it('keeps other notes on remove', () => {
+    const { fixture, el } = setup();
+    type(el, 'a', 'one');
+    type(el, 'b', 'two');
+    type(el, 'c', 'three');
+    fixture.detectChanges();
+    (el.querySelector('[data-remove][data-remove-id="b"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(labels(el)).toEqual(['Apple', 'Cherry']);
+    expect(noteFor(el, 'a')).toBe('one');
+    expect(noteFor(el, 'c')).toBe('three');
+  });
+});

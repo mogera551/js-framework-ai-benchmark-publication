@@ -1,0 +1,13 @@
+<div data-app>
+  <ul>
+    @for (t of tallies(); track t.id) {
+      <li data-row>
+        <span data-label>{{ t.label }}</span>
+        <span data-count>{{ t.count }}</span>
+        <button data-bump (click)="bump(t.id)">Count</button>
+      </li>
+    }
+  </ul>
+  <span data-total>{{ sum() }}</span>
+  <button data-reset (click)="reset()">Start again</button>
+</div>

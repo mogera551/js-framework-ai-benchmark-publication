@@ -1,0 +1,49 @@
+<!-- The board for vue. -->
+<script setup lang="ts">
+import { ref, shallowRef, computed } from 'vue';
+import {
+  add, begin, canRedo, canUndo, change, redo, remove, rename, turn, undo,
+  type Board, type History,
+} from './lib/board';
+
+const history = shallowRef<History>(begin());
+const board = computed(() => history.value.present);
+const fresh = ref('');
+const status = ref('');
+
+const writeFresh = (e: Event) => { fresh.value = (e.target as HTMLInputElement).value; };
+
+const apply = (fn: (b: Board) => Board) => {
+  history.value = change(history.value, fn);
+  status.value = '';
+};
+const takeBack = () => {
+  if (!canUndo(history.value)) { status.value = 'nothing to take back'; return; }
+  history.value = undo(history.value);
+  status.value = '';
+};
+const doAgain = () => {
+  if (!canRedo(history.value)) { status.value = 'nothing to do again'; return; }
+  history.value = redo(history.value);
+  status.value = '';
+};
+</script>
+
+<template>
+  <div data-app>
+    <input data-new :value="fresh" @input="writeFresh" />
+    <button data-add @click="apply((b) => add(b, fresh))">Add</button>
+    <button data-undo @click="takeBack">Take back</button>
+    <button data-redo @click="doAgain">Do again</button>
+    <span data-status>{{ status }}</span>
+    <ul>
+      <li data-card v-for="card in board.cards" :key="card.id">
+        <span data-text>{{ card.text }}</span>
+        <span data-over v-if="card.over">turned</span>
+        <button data-rename @click="apply((b) => rename(b, card.id, fresh))">Rename</button>
+        <button data-turn @click="apply((b) => turn(b, card.id))">Turn</button>
+        <button data-remove @click="apply((b) => remove(b, card.id))">Take off</button>
+      </li>
+    </ul>
+  </div>
+</template>

@@ -1,0 +1,44 @@
+import { Component, computed, signal } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  template: `
+    <div data-app>
+      <input data-name [value]="name()" (input)="name.set($any($event.target).value)" />
+      <input data-quantity [value]="quantity()" (input)="quantity.set($any($event.target).value)" />
+      <button data-add [disabled]="!valid()" (click)="add(nameEl, qtyEl)">Add</button>
+      <ul>
+        @for (item of items(); track $index) {
+          <li data-row><span data-label>{{ item }}</span></li>
+        }
+      </ul>
+    </div>
+  `,
+})
+export class App {
+  name = signal('');
+  quantity = signal('');
+  items = signal<string[]>([]);
+  nameEl: any;
+  qtyEl: any;
+
+  valid = computed(() => {
+    const q = this.quantity().trim();
+    return this.name().trim().length > 0 && /^\d+$/.test(q) && parseInt(q, 10) > 0;
+  });
+
+  add(_a?: unknown, _b?: unknown) {
+    if (!this.valid()) return;
+    const q = parseInt(this.quantity().trim(), 10);
+    this.items.update((l) => [...l, `${this.name().trim()} x${q}`]);
+    this.name.set('');
+    this.quantity.set('');
+    const root = document.querySelectorAll('[data-app]');
+    root.forEach((r) => {
+      const n = r.querySelector('[data-name]') as HTMLInputElement | null;
+      const q2 = r.querySelector('[data-quantity]') as HTMLInputElement | null;
+      if (n) n.value = '';
+      if (q2) q2.value = '';
+    });
+  }
+}

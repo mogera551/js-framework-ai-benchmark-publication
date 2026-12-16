@@ -1,0 +1,46 @@
+import { Component, signal } from '@angular/core';
+
+interface Item {
+  id: string;
+  name: string;
+  note: string;
+}
+
+@Component({
+  selector: 'app-note-list',
+  template: `
+    <div data-app>
+      <button data-reorder type="button" (click)="reverse()">Reverse</button>
+      <ul>
+        @for (item of items(); track item.id) {
+          <li data-row [attr.data-row-id]="item.id">
+            <span data-label>{{ item.name }}</span>
+            <input data-note [value]="item.note" (input)="setNote(item.id, $any($event.target).value)" />
+            <button data-remove type="button" [attr.data-remove-id]="item.id" (click)="remove(item.id)">
+              Remove
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+  `,
+})
+export class NoteList {
+  protected readonly items = signal<Item[]>([
+    { id: 'a', name: 'Apple', note: '' },
+    { id: 'b', name: 'Banana', note: '' },
+    { id: 'c', name: 'Cherry', note: '' },
+  ]);
+
+  protected reverse(): void {
+    this.items.update((l) => [...l].reverse());
+  }
+
+  protected remove(id: string): void {
+    this.items.update((l) => l.filter((i) => i.id !== id));
+  }
+
+  protected setNote(id: string, note: string): void {
+    this.items.update((l) => l.map((i) => (i.id === id ? { ...i, note } : i)));
+  }
+}

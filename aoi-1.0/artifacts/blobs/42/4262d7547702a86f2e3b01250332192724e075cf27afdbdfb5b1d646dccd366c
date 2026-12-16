@@ -1,0 +1,64 @@
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+
+export interface NoteItem {
+  id: string;
+  label: string;
+}
+
+@Component({
+  selector: 'app-note-list',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div data-app>
+      <button type="button" data-reorder (click)="reverse()">Reverse</button>
+      <ul>
+        @for (item of items(); track item.id) {
+          <li data-row [attr.data-row-id]="item.id">
+            <span data-label>{{ item.label }}</span>
+            <input
+              data-note
+              type="text"
+              [attr.aria-label]="'Note for ' + item.label"
+              [value]="notes()[item.id] ?? ''"
+              (input)="setNote(item.id, $event)"
+            />
+            <button
+              type="button"
+              data-remove
+              [attr.data-remove-id]="item.id"
+              (click)="remove(item.id)"
+            >
+              Remove
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+  `,
+})
+export class NoteList {
+  protected readonly items = signal<NoteItem[]>([
+    { id: 'a', label: 'Apple' },
+    { id: 'b', label: 'Banana' },
+    { id: 'c', label: 'Cherry' },
+  ]);
+
+  protected readonly notes = signal<Record<string, string>>({});
+
+  reverse(): void {
+    this.items.update((list) => [...list].reverse());
+  }
+
+  remove(id: string): void {
+    this.items.update((list) => list.filter((i) => i.id !== id));
+    this.notes.update((n) => {
+      const { [id]: _removed, ...rest } = n;
+      return rest;
+    });
+  }
+
+  setNote(id: string, event: Event): void {
+    const value = (event.target as HTMLInputElement).value;
+    this.notes.update((n) => ({ ...n, [id]: value }));
+  }
+}

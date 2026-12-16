@@ -1,0 +1,67 @@
+import { Component, OnDestroy, signal } from '@angular/core';
+import { Item, loadItems } from '../lib/api';
+import { ReloadPanel } from './reload-panel';
+
+export type PanelState = 'idle' | 'loading' | 'ready';
+
+@Component({
+  selector: 'app-root',
+  imports: [ReloadPanel],
+  template: `
+    <div data-app>
+      <button type="button" data-open (click)="open()">Open</button>
+      <span data-asked>{{ asked() }}</span>
+      <span data-state>{{ state() }}</span>
+      @if (isOpen()) {
+        <app-reload-panel
+          [items]="items()"
+          (close)="closePanel()"
+          (reload)="fetch()"
+        />
+      }
+    </div>
+  `,
+})
+export class App implements OnDestroy {
+  protected readonly isOpen = signal(false);
+  protected readonly asked = signal(0);
+  protected readonly state = signal<PanelState>('idle');
+  protected readonly items = signal<Item[]>([]);
+
+  private requestId = 0;
+  private destroyed = false;
+
+  open(): void {
+    if (this.isOpen()) return;
+    this.isOpen.set(true);
+    this.fetch();
+  }
+
+  closePanel(): void {
+    this.isOpen.set(false);
+  }
+
+  fetch(): void {
+    const id = ++this.requestId;
+    this.asked.update((n) => n + 1);
+    this.state.set('loading');
+    loadItems().then(
+      (items) => {
+        // Only the most recent request may settle the state; older answers
+        // arriving late are discarded.
+        if (this.destroyed || id !== this.requestId) return;
+        this.items.set(items);
+        this.state.set('ready');
+      },
+      () => {
+        if (this.destroyed || id !== this.requestId) return;
+        this.items.set([]);
+        this.state.set('ready');
+      },
+    );
+  }
+
+  ngOnDestroy(): void {
+    this.destroyed = true;
+  }
+}

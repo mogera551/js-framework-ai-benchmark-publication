@@ -1,0 +1,43 @@
+import { createSignal, For } from 'solid-js';
+import type { JSX } from 'solid-js';
+import { addTodo, remaining, removeTodo, toggleTodo, type Todo } from './lib/todo';
+import { byNewestFirst } from './lib/order';
+import { shareLink } from './lib/share';
+
+const SEED: Todo[] = [
+  { id: '1', text: 'Buy milk', done: false },
+  { id: '2', text: 'a + b', done: false },
+];
+
+export function TodoList(): JSX.Element {
+  const [items, setItems] = createSignal<Todo[]>(SEED);
+  const [text, setText] = createSignal('');
+  const [newestFirst, setNewestFirst] = createSignal(false);
+
+  const shown = () => (newestFirst() ? byNewestFirst(items()) : items());
+  // Rows are keyed by id (a primitive), so a row keeps its DOM node when its
+  // item is replaced by toggling, and is only moved when the order changes.
+  const ids = () => shown().map((t) => t.id);
+
+  return (
+    <div data-app>
+      <input data-text value={text()} onInput={(e) => setText(e.currentTarget.value)} />
+      <button data-add onClick={() => { setItems((was) => addTodo(was, text())); setText(''); }}>Add</button>
+      <button data-order onClick={() => setNewestFirst((was) => !was)}>Newest first</button>
+      <span data-remaining>{remaining(items())}</span>
+      <ul>
+        <For each={ids()}>{(id) => {
+          const t = () => items().find((x) => x.id === id);
+          return (
+            <li data-row data-row-id={id} data-done={String(t()?.done ?? false)}>
+              <span data-label>{t()?.text}</span>
+              <button data-toggle data-toggle-id={id} onClick={() => setItems((was) => toggleTodo(was, id))}>toggle</button>
+              <a data-share data-share-id={id} href={shareLink(t()?.text ?? '')}>share</a>
+              <button data-remove data-remove-id={id} onClick={() => setItems((was) => removeTodo(was, id))}>remove</button>
+            </li>
+          );
+        }}</For>
+      </ul>
+    </div>
+  );
+}

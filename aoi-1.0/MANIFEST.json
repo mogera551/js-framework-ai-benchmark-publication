@@ -1,0 +1,147 @@
+{
+  "bundle": "AOI 1.0 publication set (§2.4)",
+  "version": "1.0",
+  "source_commit": "66eddafaebba73aa1dfe79d95068734a436609aa",
+  "assembled_by": "tools/build-bundle.mjs at the source commit, over the run directories named below",
+  "verify": "node verify.mjs",
+  "bundle_digest": "the SHA-256 of SHA256SUMS, which lists every other file of the bundle (MANIFEST.json, README.md and verify.mjs included)",
+  "traces": {
+    "side_rule": "a run is on the side its prompt variant is on in its task's variant_split (§9-1); the run header's task.variant reads \"public\" on every run and is not used (carry-forward 17)",
+    "scored_dirs": [
+      "stage5-0.9-claude-sonnet-5-5",
+      "stage5-0.9-claude-opus-5-5"
+    ],
+    "per_dir": {
+      "stage5-0.9-claude-sonnet-5-5": {
+        "public": 1400,
+        "held_out": 1400
+      },
+      "stage5-0.9-claude-opus-5-5": {
+        "public": 1400,
+        "held_out": 1400
+      }
+    },
+    "published": 5600,
+    "withheld_count": 0,
+    "withheld": [],
+    "trace_set": {
+      "named_by": "catalog/registry-stage5-0.9.json",
+      "traces": 5600,
+      "sha256": "9e4f592d33c41242561005337a2519e7df3643082d2781656270145c0c2c3181",
+      "rule": "SHA-256 over the sorted lines \"<directory name>/<trace file> <SHA-256 of the trace>\", joined by LF, over the published traces of the scored directories and the withheld ones listed here"
+    },
+    "checkpoint_trees": "<trace>.checkpoints/ beside each published trace, as the harness kept them (audit §255): the files of each checkpoint's tree that differ from the starting tree, and their starting side",
+    "set_aside": [
+      {
+        "dir": "stage5-0.9-claude-sonnet-5-5-set-aside-261/key-expired",
+        "published": 11,
+        "withheld": 0,
+        "why": "aborted on an expired credential before any call reached the model, set aside and re-run by the user's choice (audit §261; carry-forward 12); they enter no value"
+      }
+    ],
+    "pilots": [
+      {
+        "dir": "pilot-p21",
+        "published": 8,
+        "withheld": 0,
+        "trees": "not kept",
+        "submissions_without_trees": 8,
+        "why": "Stage 4 (a): the trap tasks at react, for the observation counts of R"
+      },
+      {
+        "dir": "pilot-p22",
+        "published": 100,
+        "withheld": 0,
+        "trees": "not kept",
+        "submissions_without_trees": 100,
+        "why": "Stage 4 (a): the Generation L1 tasks at react, for L1 saturation"
+      },
+      {
+        "dir": "pilot-p24",
+        "published": 20,
+        "withheld": 0,
+        "trees": "not kept",
+        "submissions_without_trees": 20,
+        "why": "Stage 4 (a): ten tasks at react, for n_sub, N_stall, N_idle and run_limit"
+      },
+      {
+        "dir": "pilot-p25",
+        "published": 300,
+        "withheld": 0,
+        "trees": "not kept",
+        "submissions_without_trees": 301,
+        "why": "Stage 4 (a): the C-mix check and its two comparison arms, at react"
+      },
+      {
+        "dir": "pilot-p26",
+        "published": 400,
+        "withheld": 0,
+        "trees": "not kept",
+        "submissions_without_trees": 436,
+        "why": "Stage 4 (b): the slice over five frameworks, for the K knots and the exclusion set"
+      },
+      {
+        "dir": "pilot-p27",
+        "published": 200,
+        "withheld": 0,
+        "trees": "kept",
+        "submissions_without_trees": 0,
+        "why": "Stage 4 (b): the Generation L1 tasks again with their submissions kept, for the pair D is tested on"
+      }
+    ]
+  },
+  "released": {
+    "variants": [
+      "v2"
+    ],
+    "why": "the wording 0.9 held out of every task, with its answer keys and traces, on the public side from 1.0 on (§9-3, §14-6)"
+  },
+  "artifacts": {
+    "layout": "artifacts/<scored dir>/<trace file> lists each submission's files as [path, SHA-256] in the snapshot's order; artifacts/blobs/<first two hex digits>/<SHA-256> holds each content once",
+    "tree_hash": "SHA-256 of the lines \"<path>\" NUL \"<file read as UTF-8>\", one per file in the snapshot's order, joined by LF (§2.2; tools/harness.mjs)",
+    "submissions": 5972,
+    "blobs": 4644
+  },
+  "repository": {
+    "from": "the commit 66eddafaebba73aa1dfe79d95068734a436609aa, as its blobs and not as a working tree",
+    "included": {
+      "reference implementations (§4.5-b)": 1046,
+      "task manifests and notes (§4.5)": 106,
+      "the corpus assembler, which re-derives corpus/manifest.json from the pinned sources or names the document that moved": 1,
+      "the equivalence pair sets (§4.5-d)": 4771,
+      "the frozen framework scaffolds the starting repositories are laid over": 108,
+      "the hint-ladder parameters": 1,
+      "the index repository's licence": 1,
+      "the injection records (§4.4)": 364,
+      "the norm catalog, the FW × norm status matrix, the violation examples, the frozen objects and their identities (registry, weights, excluded@, tasks@, harness@ with the run allocation)": 2337,
+      "the per-task gate specs: the scaffold, install and build commands each starting repository is handed over with": 81,
+      "the public variant of every task (§4.5-a, §9-1)": 51,
+      "the public variant's Comprehension answer schema and key (§4.5-e)": 4,
+      "the released variant's Comprehension answer schema and key (§4.5-e, §14-6)": 4,
+      "the repository-shipped acceptance set and its runner manifest (§4.5-c)": 267,
+      "the sealed corpus's pins and seal, the adversarial corpus, the C-mix set, the gold document sets, the catalog acceptance record, the stage records and the publication": 141,
+      "the sources a task's starting, reference and injected trees are built from (t-repair-todo's framework-free modules)": 5,
+      "the sources a task's starting, reference and injected trees are built from (t-repair-todo's per-framework component)": 5,
+      "the specification and the publication": 6,
+      "the starting repositories (§4.5-c)": 405,
+      "the trace schema": 4,
+      "the trap tasks' negative controls (§4.5): implementations that ignore the norm, each with the assertions it fails": 769,
+      "the variant 0.9 held out of every task, released (§9-3, §14-6)": 51
+    },
+    "withheld": {
+      "the harness-held core acceptance set (§4.5-c, §9-4)": 875
+    },
+    "not_included": {
+      "corpus documents: the sealed corpus is published by reference and seal, and no document is redistributed (carry-forward 18)": 12,
+      "repository housekeeping": 6,
+      "synthetic conformance samples of the trace schema, not runs": 802,
+      "the instrument side is published as identifiers (§2.4); the scorer and the other tools are not members of §9-4": 796,
+      "working documents — the consistency audit, the record of changes, drafts, earlier versions and their registers — are not in §2.4's set": 41
+    }
+  },
+  "departures": [
+    "the trees of 865 submissions of the calibration runs were not kept, and their traces name them by tree_hash (§15, item 28)",
+    "a withdrawn first half of 2,758 runs at one model is not published (§15, item 19)",
+    "the sealed corpus is carried by its pins (corpus/sources.json), its seal (corpus/manifest.json) and its assembler (tools/build-corpus.mjs), not as documents (carry-forward 18)"
+  ]
+}

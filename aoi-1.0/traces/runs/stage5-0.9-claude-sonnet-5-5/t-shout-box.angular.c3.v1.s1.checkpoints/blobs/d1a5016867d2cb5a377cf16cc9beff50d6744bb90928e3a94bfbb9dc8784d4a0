@@ -1,0 +1,9 @@
+import { Component } from '@angular/core';
+import { ShoutBox } from './shout-box';
+
+@Component({
+  selector: 'app-root',
+  imports: [ShoutBox],
+  template: `<h1>Hello, app</h1><app-shout-box />`,
+})
+export class App {}

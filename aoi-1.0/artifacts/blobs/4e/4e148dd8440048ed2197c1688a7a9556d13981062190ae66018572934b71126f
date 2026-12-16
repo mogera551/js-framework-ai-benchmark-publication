@@ -1,0 +1,44 @@
+import { createSignal, For } from 'solid-js'
+import { add, change, remove, wanted, total, type Item } from './lib/basket'
+
+export default function Basket() {
+  const [items, setItems] = createSignal<Item[]>([])
+  const [draft, setDraft] = createSignal('')
+  const [only, setOnly] = createSignal(false)
+
+  const shown = () => (only() ? wanted(items()) : items())
+
+  const doAdd = () => {
+    if (draft().trim() === '') return
+    setItems(add(items(), draft()))
+    setDraft('')
+  }
+
+  return (
+    <div data-app>
+      <input
+        data-new
+        value={draft()}
+        onInput={(e) => setDraft(e.currentTarget.value)}
+      />
+      <button data-add onClick={doAdd}>Add</button>
+      <button data-only-wanted aria-pressed={only()} onClick={() => setOnly(!only())}>
+        Only what is wanted
+      </button>
+      <ul>
+        <For each={shown()}>
+          {(item) => (
+            <li data-row>
+              <span data-name>{item.name}</span>
+              <span data-qty>{item.qty}</span>
+              <button data-more onClick={() => setItems(change(items(), item.id, 1))}>More</button>
+              <button data-less onClick={() => setItems(change(items(), item.id, -1))}>Fewer</button>
+              <button data-remove onClick={() => setItems(remove(items(), item.id))}>Take out</button>
+            </li>
+          )}
+        </For>
+      </ul>
+      <span data-total>{total(items())}</span>
+    </div>
+  )
+}

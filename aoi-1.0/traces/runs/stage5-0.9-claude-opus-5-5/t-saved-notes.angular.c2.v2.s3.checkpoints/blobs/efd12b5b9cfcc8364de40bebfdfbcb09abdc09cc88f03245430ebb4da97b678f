@@ -1,0 +1,18 @@
+// Between the page and the store: turning notes into what the store keeps and back.
+import { read, write } from '../lib/store';
+import { Note, parse, serialise } from '../lib/notes';
+
+export function saveNotes(notes: Note[]): void {
+  write(serialise(notes));
+}
+
+/** The notes the store holds, or null where they cannot be read. */
+export function loadNotes(): Note[] | null {
+  let raw: string | null;
+  try {
+    raw = read();
+  } catch {
+    return null;
+  }
+  return parse(raw);
+}

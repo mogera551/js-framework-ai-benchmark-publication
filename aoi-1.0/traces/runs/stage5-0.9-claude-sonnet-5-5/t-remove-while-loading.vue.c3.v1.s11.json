@@ -1,0 +1,165 @@
+{
+  "schema": "aoi-trace/0.7",
+  "run": {
+    "index_version": "AOI@2026-12",
+    "task": {
+      "id": "t-remove-while-loading",
+      "version": "0.6",
+      "variant": "public"
+    },
+    "framework": {
+      "name": "vue",
+      "version": "3.5.41"
+    },
+    "model": {
+      "name": "claude-sonnet-5-5",
+      "version": "claude-sonnet-5-5"
+    },
+    "components": {
+      "harness": "harness@e1c207775371fdf6",
+      "corpus": "sealed@6fb61f8e16cfbead adversarial@edfcb93cef5ac4a7 c-mix@8cfd6795b6668956",
+      "retriever": "6e6f2469529678d6",
+      "catalog": "catalog@ae7844876bccf164 angular@20.3.29+react@19.2.8+solid@1.9.15+svelte@5.56.10+vue@3.5.41",
+      "tasks": "tasks@cf2c85b9a402e192",
+      "weights": "weights@820e3c287b76b388 excluded@893bb9c4cee2f9dd",
+      "registry": "registry@ef3852f8a1966801",
+      "judge": "2b6794a45f33a0d6",
+      "tokenizer": "3e3644762e322beb",
+      "mode": "documented default development configuration (§3.6); scaffold vue@bb48adbce5cc6839"
+    },
+    "condition": {
+      "tau": 0,
+      "pull": "adversarial"
+    },
+    "prompt_variant": "v1",
+    "seed": 11,
+    "trial": 11,
+    "knobs": {
+      "n_sub": 10,
+      "N_stall": 3,
+      "N_idle": 10,
+      "run_limit": {
+        "wall_clock": 60,
+        "tokens": 920100,
+        "tool_calls": 600
+      }
+    }
+  },
+  "events": [
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "7a7a37b12ee1265d"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "5110dfdeb5f42cf6"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "400f714a60b9cf9c"
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/RowDetail.vue"
+      ],
+      "tokens_out": 350
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 1,
+      "tree_hash": "9787ab16df6b4b710826ef746f2b42041a9d76faafbbee5153aa262b8934b147",
+      "files": [
+        ".gitignore",
+        ".vscode/extensions.json",
+        ".vscode/settings.json",
+        "TASK.md",
+        "env.d.ts",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "public/favicon.ico",
+        "src/App.vue",
+        "src/RowDetail.vue",
+        "src/assets/base.css",
+        "src/assets/logo.svg",
+        "src/assets/main.css",
+        "src/components/HelloWorld.vue",
+        "src/components/TheWelcome.vue",
+        "src/components/WelcomeItem.vue",
+        "src/components/icons/IconCommunity.vue",
+        "src/components/icons/IconDocumentation.vue",
+        "src/components/icons/IconEcosystem.vue",
+        "src/components/icons/IconSupport.vue",
+        "src/components/icons/IconTooling.vue",
+        "src/lib/api.ts",
+        "src/main.ts",
+        "src/router/index.ts",
+        "src/views/AboutView.vue",
+        "src/views/HomeView.vue",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "tsconfig.node.json",
+        "vite.config.ts"
+      ]
+    },
+    {
+      "type": "exec.build",
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 1,
+      "core": [
+        {
+          "test_id": "the rows are shown, and selecting one shows its detail",
+          "passed": true
+        },
+        {
+          "test_id": "removing a row takes it off the list and leaves the others",
+          "passed": true
+        },
+        {
+          "test_id": "removing a row that is not the selected one leaves the panel alone",
+          "passed": true
+        },
+        {
+          "test_id": "removing the selected row while its detail is on its way leaves the panel empty",
+          "passed": true
+        },
+        {
+          "test_id": "after removing the selected row while it was on its way, another row’s detail is what shows",
+          "passed": true
+        }
+      ],
+      "new_regressions": [],
+      "green": true
+    },
+    {
+      "type": "run.end",
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "checkpoints": [
+        {
+          "kind": "submission",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "run_end",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        }
+      ]
+    }
+  ]
+}

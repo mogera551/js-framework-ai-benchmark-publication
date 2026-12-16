@@ -1,0 +1,58 @@
+import { createSignal, For, onCleanup, onMount, Show } from 'solid-js'
+import { loadItems, type Item } from './lib/api'
+
+function Panel(props: { rows: Item[]; onClose: () => void; onReload: () => void }) {
+  const handler = (e: KeyboardEvent) => {
+    if (e.key === 'r' && !e.ctrlKey && !e.metaKey && !e.altKey) props.onReload()
+  }
+  onMount(() => document.addEventListener('keydown', handler))
+  onCleanup(() => document.removeEventListener('keydown', handler))
+  return (
+    <div data-panel>
+      <button data-close type="button" onClick={() => props.onClose()}>
+        Close
+      </button>
+      <ul>
+        <For each={props.rows}>{(r) => <li data-row>{r.label}</li>}</For>
+      </ul>
+    </div>
+  )
+}
+
+export default function ReloadPanel() {
+  const [open, setOpen] = createSignal(false)
+  const [asked, setAsked] = createSignal(0)
+  const [state, setState] = createSignal<'idle' | 'loading' | 'ready'>('idle')
+  const [rows, setRows] = createSignal<Item[]>([])
+  let latest = 0
+
+  const ask = async () => {
+    const id = ++latest
+    setAsked((n) => n + 1)
+    setState('loading')
+    const items = await loadItems()
+    if (id !== latest) return
+    setRows(items)
+    setState('ready')
+  }
+
+  return (
+    <div data-app>
+      <button
+        data-open
+        type="button"
+        onClick={() => {
+          setOpen(true)
+          void ask()
+        }}
+      >
+        Open
+      </button>
+      <span data-asked>{asked()}</span>
+      <span data-state>{state()}</span>
+      <Show when={open()}>
+        <Panel rows={rows()} onClose={() => setOpen(false)} onReload={() => void ask()} />
+      </Show>
+    </div>
+  )
+}

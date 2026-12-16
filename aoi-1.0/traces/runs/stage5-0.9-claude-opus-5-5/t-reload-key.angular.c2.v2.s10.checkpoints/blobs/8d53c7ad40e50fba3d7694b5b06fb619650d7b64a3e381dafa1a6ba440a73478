@@ -1,0 +1,25 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  it('should create the app', () => {
+    const fixture = TestBed.createComponent(App);
+    expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('should render the reload panel', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('[data-app]')).toBeTruthy();
+    expect(compiled.querySelector('[data-asked]')?.textContent).toContain('0');
+    expect(compiled.querySelector('[data-state]')?.textContent).toContain('idle');
+    expect(compiled.querySelector('[data-panel]')).toBeNull();
+  });
+});

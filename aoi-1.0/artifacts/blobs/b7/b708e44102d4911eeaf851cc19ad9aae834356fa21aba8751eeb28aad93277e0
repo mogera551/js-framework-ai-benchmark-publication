@@ -1,0 +1,46 @@
+import { Component, signal } from '@angular/core';
+
+interface Fruit {
+  id: string;
+  label: string;
+  note: string;
+}
+
+@Component({
+  selector: 'app-root',
+  template: `
+    <div data-app>
+      <h1>Hello, app</h1>
+      <button data-reorder type="button" (click)="reverse()">Reverse</button>
+      <ul>
+        @for (row of rows(); track row.id) {
+          <li data-row [attr.data-row-id]="row.id">
+            <span data-label>{{ row.label }}</span>
+            <input data-note [value]="row.note" (input)="setNote(row.id, $event)" />
+            <button data-remove type="button" [attr.data-remove-id]="row.id" (click)="remove(row.id)">Remove</button>
+          </li>
+        }
+      </ul>
+    </div>
+  `,
+})
+export class App {
+  protected readonly rows = signal<Fruit[]>([
+    { id: 'a', label: 'Apple', note: '' },
+    { id: 'b', label: 'Banana', note: '' },
+    { id: 'c', label: 'Cherry', note: '' },
+  ]);
+
+  protected reverse(): void {
+    this.rows.update((r) => [...r].reverse());
+  }
+
+  protected remove(id: string): void {
+    this.rows.update((r) => r.filter((x) => x.id !== id));
+  }
+
+  protected setNote(id: string, ev: Event): void {
+    const value = (ev.target as HTMLInputElement).value;
+    this.rows.update((r) => r.map((x) => (x.id === id ? { ...x, note: value } : x)));
+  }
+}

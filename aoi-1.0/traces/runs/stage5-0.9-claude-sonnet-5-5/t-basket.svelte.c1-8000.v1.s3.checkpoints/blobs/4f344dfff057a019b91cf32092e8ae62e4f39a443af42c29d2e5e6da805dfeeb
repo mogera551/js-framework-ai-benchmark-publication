@@ -1,0 +1,34 @@
+<script lang="ts">
+  import { add, change, remove, wanted, total, type Item } from './basket';
+
+  let items = $state<Item[]>([]);
+  let draft = $state('');
+  let onlyWanted = $state(false);
+
+  const shown = $derived(onlyWanted ? wanted(items) : items);
+  const sum = $derived(total(items));
+
+  function addItem() {
+    if (draft.trim() === '') return;
+    items = add(items, draft);
+    draft = '';
+  }
+</script>
+
+<div data-app>
+  <input data-new bind:value={draft} />
+  <button data-add onclick={addItem}>Add</button>
+  <button data-only-wanted onclick={() => (onlyWanted = !onlyWanted)}>Only what is wanted</button>
+  <ul>
+    {#each shown as item (item.id)}
+      <li data-row>
+        <span data-name>{item.name}</span>
+        <span data-qty>{item.qty}</span>
+        <button data-more onclick={() => (items = change(items, item.id, 1))}>More</button>
+        <button data-less onclick={() => (items = change(items, item.id, -1))}>Fewer</button>
+        <button data-remove onclick={() => (items = remove(items, item.id))}>Take out</button>
+      </li>
+    {/each}
+  </ul>
+  <span data-total>{sum}</span>
+</div>

@@ -1,0 +1,10 @@
+import { Component } from '@angular/core';
+import { ReloadPanel } from './reload-panel';
+
+@Component({
+  selector: 'app-root',
+  imports: [ReloadPanel],
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {}

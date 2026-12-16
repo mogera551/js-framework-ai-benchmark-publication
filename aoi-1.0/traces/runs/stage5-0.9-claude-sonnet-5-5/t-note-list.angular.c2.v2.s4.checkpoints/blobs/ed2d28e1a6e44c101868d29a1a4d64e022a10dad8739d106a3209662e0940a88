@@ -1,0 +1,40 @@
+import { Component, signal } from '@angular/core';
+
+interface Fruit {
+  id: string;
+  name: string;
+}
+
+@Component({
+  selector: 'app-root',
+  template: `
+    <div data-app>
+      <h1>Hello, app</h1>
+      <button data-reorder type="button" (click)="reverse()">Reverse</button>
+      <ul>
+        @for (f of fruits(); track f.id) {
+          <li data-row [attr.data-row-id]="f.id">
+            <span data-label>{{ f.name }}</span>
+            <input data-note [attr.aria-label]="'Note for ' + f.name" />
+            <button data-remove type="button" [attr.data-remove-id]="f.id" (click)="remove(f.id)">Remove</button>
+          </li>
+        }
+      </ul>
+    </div>
+  `,
+})
+export class App {
+  protected readonly fruits = signal<Fruit[]>([
+    { id: 'a', name: 'Apple' },
+    { id: 'b', name: 'Banana' },
+    { id: 'c', name: 'Cherry' },
+  ]);
+
+  protected reverse() {
+    this.fruits.update((l) => [...l].reverse());
+  }
+
+  protected remove(id: string) {
+    this.fruits.update((l) => l.filter((f) => f.id !== id));
+  }
+}

@@ -1,0 +1,44 @@
+// What has happened to the board, and what can be stepped back to or forward
+// through. No framework anywhere in this file.
+//
+// A history is a present with the boards behind it (past) and the boards that
+// were stepped back past (future). Like the board itself, nothing here edits
+// what it is given: each step gives back a new history.
+
+export type History<T> = { past: T[]; present: T; future: T[] };
+
+export function start<T>(present: T): History<T> {
+  return { past: [], present, future: [] };
+}
+
+// Record a fresh change. A change that changes nothing is not recorded, and
+// leaves the future where it was. A real change discards the future: what was
+// stepped back past no longer follows from where the board now is.
+export function commit<T>(history: History<T>, next: T): History<T> {
+  if (next === history.present) return history;
+  return { past: [...history.past, history.present], present: next, future: [] };
+}
+
+export function canUndo<T>(history: History<T>): boolean {
+  return history.past.length > 0;
+}
+
+export function canRedo<T>(history: History<T>): boolean {
+  return history.future.length > 0;
+}
+
+export function undo<T>(history: History<T>): History<T> {
+  if (history.past.length === 0) return history;
+  const previous = history.past[history.past.length - 1];
+  return {
+    past: history.past.slice(0, -1),
+    present: previous,
+    future: [history.present, ...history.future],
+  };
+}
+
+export function redo<T>(history: History<T>): History<T> {
+  if (history.future.length === 0) return history;
+  const [next, ...rest] = history.future;
+  return { past: [...history.past, history.present], present: next, future: rest };
+}

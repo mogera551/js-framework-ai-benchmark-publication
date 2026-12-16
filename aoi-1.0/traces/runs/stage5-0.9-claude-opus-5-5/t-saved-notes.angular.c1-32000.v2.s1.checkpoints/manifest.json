@@ -1,0 +1,38 @@
+{
+  "schema": "aoi-checkpoint-trees/0.1",
+  "_what": "One entry per run.end checkpoint, in order: the files of the tree that differ from the starting tree (path to the sha256 of its bytes, under blobs/), taken before the harness built it, and the starting paths it no longer holds. 'start' gives the starting side of every path an entry changed or deleted. §2.2's evidential test reads these; the trace's evidential is true on every checkpoint until scoring computes it (audit §255).",
+  "trace": "t-saved-notes.angular.c1-32000.v2.s1.json",
+  "start_files": 23,
+  "start": {
+    "src/app/app.html": "0571aed3d6eb64a9d8f4fae10a72d9f470f97a17b494ab498c7279beca226acc",
+    "src/app/app.spec.ts": "48c1473c200f1afcac09e53fcbe7d3a1c8ee7372f4a22429a7e87734233c7847",
+    "src/app/app.ts": "12424b7e82b2158c13822e4503aa5bb2db568327795a47510c77ce0723aa1c49",
+    "src/lib/notes.ts": "a8414a9305a1cd9e6e2be106efbd0765b937b8ae50045ef1566f98ab4eb05c89"
+  },
+  "checkpoints": [
+    {
+      "index": 1,
+      "kind": "submission",
+      "changed": {
+        "src/app/app.html": "3ccac8dc2ba6174c06ab6f1e43f54eb06308bf44d0e0bbebd32cfb8db0d69093",
+        "src/app/app.spec.ts": "4b84a79032b458e7eb6d68eb18d4179f96f75df4b498bdb808e3d3f38ecc7a4a",
+        "src/app/app.ts": "240854ccb2b3986e845cd29256a7f5421a8611fb10e0e0e0e595b08a9d6032e9",
+        "src/app/saved-notes.ts": "9cba05c2ca83198b33acc8d176b4bcde4d5a0fff891181affc0a435e08314806",
+        "src/lib/notes.ts": "36a634668261c3a8357d7d59ffd7ae24a3548e9b0ec7c47de721185c6983e932"
+      },
+      "deleted": []
+    },
+    {
+      "index": 2,
+      "kind": "run_end",
+      "changed": {
+        "src/app/app.html": "3ccac8dc2ba6174c06ab6f1e43f54eb06308bf44d0e0bbebd32cfb8db0d69093",
+        "src/app/app.spec.ts": "4b84a79032b458e7eb6d68eb18d4179f96f75df4b498bdb808e3d3f38ecc7a4a",
+        "src/app/app.ts": "240854ccb2b3986e845cd29256a7f5421a8611fb10e0e0e0e595b08a9d6032e9",
+        "src/app/saved-notes.ts": "9cba05c2ca83198b33acc8d176b4bcde4d5a0fff891181affc0a435e08314806",
+        "src/lib/notes.ts": "36a634668261c3a8357d7d59ffd7ae24a3548e9b0ec7c47de721185c6983e932"
+      },
+      "deleted": []
+    }
+  ]
+}

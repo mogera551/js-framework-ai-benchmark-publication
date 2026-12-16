@@ -1,0 +1,41 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  it('should create the app', () => {
+    const fixture = TestBed.createComponent(App);
+    expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('should render the shout box', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('[data-app]')).toBeTruthy();
+    expect(el.querySelector('[data-count]')?.textContent?.trim()).toBe('0');
+  });
+
+  it('should shout and clear', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    const input = el.querySelector('[data-message]') as HTMLInputElement;
+    input.value = 'hello';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(el.querySelector('[data-count]')?.textContent?.trim()).toBe('5');
+    (el.querySelector('[data-shout]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(input.value).toBe('HELLO');
+    (el.querySelector('[data-clear]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(input.value).toBe('');
+    expect(el.querySelector('[data-count]')?.textContent?.trim()).toBe('0');
+  });
+});

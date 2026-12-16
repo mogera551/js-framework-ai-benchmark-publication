@@ -1,0 +1,63 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  it('should create the app', () => {
+    const fixture = TestBed.createComponent(App);
+    const app = fixture.componentInstance;
+    expect(app).toBeTruthy();
+  });
+
+  it('should render title', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, app');
+  });
+
+  function noteFor(root: HTMLElement, id: string): string {
+    const input = root.querySelector(
+      `[data-row][data-row-id="${id}"] [data-note]`,
+    ) as HTMLInputElement | null;
+    return input?.value ?? '';
+  }
+
+  function type(root: HTMLElement, id: string, text: string): void {
+    const input = root.querySelector(
+      `[data-row][data-row-id="${id}"] [data-note]`,
+    ) as HTMLInputElement;
+    input.value = text;
+    input.dispatchEvent(new Event('input'));
+  }
+
+  it('carries notes with their items on reverse and remove', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    type(root, 'a', 'apple note');
+    type(root, 'b', 'banana note');
+    type(root, 'c', 'cherry note');
+    fixture.detectChanges();
+
+    (root.querySelector('[data-reorder]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    const ids = Array.from(root.querySelectorAll('[data-row]')).map((r) =>
+      r.getAttribute('data-row-id'),
+    );
+    expect(ids).toEqual(['c', 'b', 'a']);
+    expect(noteFor(root, 'a')).toBe('apple note');
+    expect(noteFor(root, 'c')).toBe('cherry note');
+
+    (root.querySelector('[data-remove][data-remove-id="b"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(root.querySelectorAll('[data-row]').length).toBe(2);
+    expect(noteFor(root, 'a')).toBe('apple note');
+    expect(noteFor(root, 'c')).toBe('cherry note');
+  });
+});

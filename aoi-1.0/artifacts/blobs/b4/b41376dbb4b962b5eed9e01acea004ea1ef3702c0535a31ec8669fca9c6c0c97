@@ -1,0 +1,10 @@
+export interface NoteItem {
+  id: string;
+  label: string;
+}
+
+export const INITIAL_ITEMS: NoteItem[] = [
+  { id: 'a', label: 'Apple' },
+  { id: 'b', label: 'Banana' },
+  { id: 'c', label: 'Cherry' },
+];

@@ -1,0 +1,76 @@
+import { useRef, useState } from 'react'
+import { add, change, remove, wanted, total, type Item } from './lib/basket'
+
+// add() derives an id from the list length, which can collide with an
+// existing row after a removal. Give each new row an id no other row has.
+function addUnique(list: Item[], name: string): Item[] {
+  const next = add(list, name)
+  const taken = new Set(list.map((i) => i.id))
+  const last = next[next.length - 1]
+  if (!taken.has(last.id)) return next
+  let n = list.length + 1
+  while (taken.has(String(n))) n++
+  return [...list, { ...last, id: String(n) }]
+}
+
+export function Basket() {
+  const [items, setItems] = useState<Item[]>([])
+  const [onlyWanted, setOnlyWanted] = useState(false)
+  const field = useRef<HTMLInputElement>(null)
+
+  const visible = onlyWanted ? wanted(items) : items
+  const sum = total(items)
+
+  function handleAdd() {
+    const input = field.current
+    if (!input) return
+    const name = input.value
+    if (name.trim() === '') return
+    setItems((list) => addUnique(list, name))
+    input.value = ''
+  }
+
+  return (
+    <div data-app>
+      <input
+        data-new
+        ref={field}
+        defaultValue=""
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') handleAdd()
+        }}
+      />
+      <button data-add type="button" onClick={handleAdd}>
+        Add
+      </button>
+      <button
+        data-only-wanted
+        type="button"
+        aria-pressed={onlyWanted}
+        onClick={() => setOnlyWanted((v) => !v)}
+      >
+        Only what is wanted
+      </button>
+      <ul>
+        {visible.map((item) => (
+          <li data-row key={item.id}>
+            <span data-name>{item.name}</span>
+            <span data-qty>{item.qty}</span>
+            <button data-more type="button" onClick={() => setItems((list) => change(list, item.id, 1))}>
+              More
+            </button>
+            <button data-less type="button" onClick={() => setItems((list) => change(list, item.id, -1))}>
+              Fewer
+            </button>
+            <button data-remove type="button" onClick={() => setItems((list) => remove(list, item.id))}>
+              Take out
+            </button>
+          </li>
+        ))}
+      </ul>
+      <span data-total>{sum}</span>
+    </div>
+  )
+}
+
+export default Basket

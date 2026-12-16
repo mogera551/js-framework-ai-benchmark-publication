@@ -1,0 +1,48 @@
+// The plan, for solid.
+import { createSignal, For } from 'solid-js';
+import type { JSX } from 'solid-js';
+import { add, remove, ordered, isOverdue, type Item } from './lib/plan';
+
+export function Plan(): JSX.Element {
+  const [items, setItems] = createSignal<Item[]>([]);
+  const [fresh, setFresh] = createSignal('');
+  const [due, setDue] = createSignal('');
+
+  let newEl: HTMLInputElement | undefined;
+  let dueEl: HTMLInputElement | undefined;
+
+  const put = () => {
+    const text = newEl ? newEl.value : fresh();
+    const d = dueEl ? dueEl.value : due();
+    if (!text.trim()) return;
+    setItems((was) => add(was, text, d));
+    setFresh('');
+    setDue('');
+    if (newEl) newEl.value = '';
+    if (dueEl) dueEl.value = '';
+  };
+
+  return (
+    <div data-app>
+      <input ref={newEl} data-new value={fresh()} onInput={(e) => setFresh(e.currentTarget.value)} />
+      <input
+        ref={dueEl}
+        data-due
+        type="date"
+        value={due()}
+        onInput={(e) => setDue(e.currentTarget.value)}
+        onChange={(e) => setDue(e.currentTarget.value)}
+      />
+      <button data-add onClick={put}>Add</button>
+      <ul>
+        <For each={ordered(items())}>{(item) => (
+          <li data-row data-overdue={isOverdue(item) ? '' : undefined}>
+            <span data-text>{item.text}</span>
+            <span data-due-shown>{item.due ?? ''}</span>
+            <button data-remove onClick={() => setItems((was) => remove(was, item.id))}>Take off</button>
+          </li>
+        )}</For>
+      </ul>
+    </div>
+  );
+}

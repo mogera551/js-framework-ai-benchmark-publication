@@ -1,0 +1,7 @@
+import TwoFieldForm from './TwoFieldForm'
+
+export function App() {
+  return <TwoFieldForm />
+}
+
+export default App

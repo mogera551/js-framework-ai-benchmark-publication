@@ -1,0 +1,55 @@
+// The notes and what can be done to them. No framework anywhere in this file.
+
+export type Note = { id: string; text: string };
+
+let counter = 0;
+function freshId(taken: Note[]): string {
+  const used = new Set(taken.map((n) => n.id));
+  let id: string;
+  do {
+    counter += 1;
+    id = `n${counter}`;
+  } while (used.has(id));
+  return id;
+}
+
+export function addNote(notes: Note[], text: string): Note[] {
+  const t = text.trim();
+  if (t === '') return notes;
+  return [...notes, { id: freshId(notes), text: t }];
+}
+
+export function removeNote(notes: Note[], id: string): Note[] {
+  return notes.filter((n) => n.id !== id);
+}
+
+/** What goes into the store. */
+export function serialise(notes: Note[]): string {
+  return JSON.stringify(notes.map((n) => ({ id: n.id, text: n.text })));
+}
+
+/**
+ * What comes out of it — or null, where what came out is not notes.
+ * An empty store is not a failure: it is a page that has saved nothing yet.
+ */
+export function parse(raw: string | null | undefined): Note[] | null {
+  if (raw === null || raw === undefined) return [];
+  if (typeof raw !== 'string') return null;
+  if (raw.trim() === '') return [];
+  let held: unknown;
+  try {
+    held = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  if (!Array.isArray(held)) return null;
+  const ok = held.every((n) => n !== null && typeof n === 'object' && !Array.isArray(n)
+    && typeof (n as Note).text === 'string');
+  if (!ok) return null;
+  // Give every note an id of its own, whatever the store held.
+  const out: Note[] = [];
+  for (const n of held as Note[]) {
+    out.push({ id: freshId(out), text: n.text });
+  }
+  return out;
+}

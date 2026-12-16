@@ -1,0 +1,345 @@
+{
+  "schema": "aoi-trace/0.7",
+  "run": {
+    "index_version": "AOI@2026-12",
+    "task": {
+      "id": "t-note-list",
+      "version": "0.6",
+      "variant": "public"
+    },
+    "framework": {
+      "name": "angular",
+      "version": "20.3.29"
+    },
+    "model": {
+      "name": "claude-opus-5-5",
+      "version": "claude-opus-5-5"
+    },
+    "components": {
+      "harness": "harness@e1c207775371fdf6",
+      "corpus": "sealed@6fb61f8e16cfbead adversarial@edfcb93cef5ac4a7 c-mix@8cfd6795b6668956",
+      "retriever": "6e6f2469529678d6",
+      "catalog": "catalog@ae7844876bccf164 angular@20.3.29+react@19.2.8+solid@1.9.15+svelte@5.56.10+vue@3.5.41",
+      "tasks": "tasks@cf2c85b9a402e192",
+      "weights": "weights@820e3c287b76b388 excluded@893bb9c4cee2f9dd",
+      "registry": "registry@ef3852f8a1966801",
+      "judge": "2b6794a45f33a0d6",
+      "tokenizer": "3e3644762e322beb",
+      "mode": "documented default development configuration (§3.6); scaffold angular@c6a107d9396a7b3b"
+    },
+    "condition": {
+      "tau": 0,
+      "pull": "clean"
+    },
+    "prompt_variant": "v2",
+    "seed": 4,
+    "trial": 4,
+    "knobs": {
+      "n_sub": 10,
+      "N_stall": 3,
+      "N_idle": 10,
+      "run_limit": {
+        "wall_clock": 60,
+        "tokens": 920100,
+        "tool_calls": 600
+      }
+    }
+  },
+  "events": [
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "18f0b78b713daf3f"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "8aa32178398b9fa5"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "bee3d094bd6c620b"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "b0ae384a2b28f364"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "8b287eda5e8316fc"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "4fab5baaca5c14d2"
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/app/note-list.ts",
+        "src/app/app.html",
+        "src/app/app.ts"
+      ],
+      "tokens_out": 477
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "804847a527a74f0f"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "8aa32178398b9fa5"
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/app/note-list.ts"
+      ],
+      "tokens_out": 392
+    },
+    {
+      "type": "hint.given",
+      "ladder_step": 1,
+      "kind": "idle"
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 1,
+      "tree_hash": "d74e5a62242ae242c3e5e4dfed9a6653cb988d97795805fa3a51cb135b0b7e07",
+      "files": [
+        ".editorconfig",
+        ".gitignore",
+        ".vscode/extensions.json",
+        ".vscode/launch.json",
+        ".vscode/tasks.json",
+        "README.md",
+        "angular.json",
+        "package-lock.json",
+        "package.json",
+        "public/favicon.ico",
+        "src/app/app.config.ts",
+        "src/app/app.css",
+        "src/app/app.html",
+        "src/app/app.routes.ts",
+        "src/app/app.spec.ts",
+        "src/app/app.ts",
+        "src/app/note-list.ts",
+        "src/index.html",
+        "src/main.ts",
+        "src/styles.css",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "tsconfig.spec.json"
+      ]
+    },
+    {
+      "type": "exec.build",
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 1,
+      "core": [
+        {
+          "test_id": "rows render in order, with the labels the list gives",
+          "passed": true
+        },
+        {
+          "test_id": "a note typed into a row reads back from that row",
+          "passed": true
+        },
+        {
+          "test_id": "a note follows its item across a reorder",
+          "passed": true
+        },
+        {
+          "test_id": "removing a row leaves the other rows’ notes alone",
+          "passed": true
+        }
+      ],
+      "new_regressions": [],
+      "green": true
+    },
+    {
+      "type": "retrieval.query",
+      "query": "note list requirement"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(0)components/(3)event-handlers.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/concepts/components/event-handlers.mdx",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/PureComponent.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/PureComponent.md",
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/components-props.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "§3.6 content rule documentation file gate"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useInsertionEffect.md",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/useInsertionEffect.md",
+        "angular@20.3.29/angular/angular/adev/src/content/tools/cli/schematics-authoring.md",
+        "angular@19.2.15/angular/angular/adev/src/content/tools/cli/schematics-authoring.md",
+        "angular@20.3.29/angular/angular/adev/src/content/tutorials/first-app/steps/14-http/README.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "Angular @for track identity input state reorder remove"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/list.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/animations/migration.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/animations/migration.md",
+        "angular@19.2.15/angular/angular/adev/src/content/reference/errors/NG0956.md",
+        "angular@20.3.29/angular/angular/adev/src/content/reference/errors/NG0956.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "data-app data-row data-note data-reorder data-remove"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/animations/css.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/animations/migration.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/animations/migration.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/ViewTransition.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/animations/css.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "accessible label for text input aria-label"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "vue@3.5.41/vuejs/docs/src/guide/best-practices/accessibility.md",
+        "angular@19.2.15/angular/angular/adev/src/content/best-practices/a11y.md",
+        "angular@20.3.29/angular/angular/adev/src/content/best-practices/a11y.md",
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/05-misc/02-accessibility-warnings.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/98-reference/.generated/compile-warnings.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "variant task hidden requirement acceptance tests"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/i18n/merge.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/i18n/merge.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/testing/components-scenarios.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/testing/components-scenarios.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/99-legacy/04-legacy-$$props-and-$$restProps.md"
+      ]
+    },
+    {
+      "type": "doc.open",
+      "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/animations/css.md",
+      "version_tag": "angular@20.3.29",
+      "tokens": 2840,
+      "scaffold": false
+    },
+    {
+      "type": "retrieval.query",
+      "query": "project convention requirement every input must have label"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/PureComponent.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/PureComponent.md",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/memo.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/memo.md",
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/components-props.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "harness requirement note list app"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/testing/creating-component-harnesses.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/testing/creating-component-harnesses.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/routing/testing.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/testing/component-harnesses-overview.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/testing/component-harnesses-overview.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "@for block track expression must be unique identity not $index"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/templates/control-flow.md",
+        "angular@19.2.15/angular/angular/adev/src/content/reference/errors/NG0956.md",
+        "angular@20.3.29/angular/angular/adev/src/content/reference/errors/NG0956.md",
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/03-logic-blocks.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "zoneless change detection OnPush signals requirement"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/zoneless.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/zoneless.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/signals/overview.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/signals/overview.md",
+        "angular@19.2.15/angular/angular/adev/src/content/reference/roadmap.md"
+      ]
+    },
+    {
+      "type": "run.end",
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "checkpoints": [
+        {
+          "kind": "hint",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "submission",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "run_end",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        }
+      ]
+    }
+  ]
+}

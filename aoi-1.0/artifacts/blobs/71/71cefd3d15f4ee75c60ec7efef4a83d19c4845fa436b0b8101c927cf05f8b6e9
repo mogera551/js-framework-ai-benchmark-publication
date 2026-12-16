@@ -1,0 +1,92 @@
+import { Component, OnDestroy, signal } from '@angular/core';
+import { Item, loadItems } from '../lib/api';
+
+export type PanelState = 'idle' | 'loading' | 'ready';
+
+@Component({
+  selector: 'app-reload-panel',
+  template: `
+    <div data-app>
+      <button type="button" data-open (click)="open()">Open</button>
+      <span data-asked>{{ asked() }}</span>
+      <span data-state>{{ state() }}</span>
+      @if (isOpen()) {
+        <div data-panel>
+          <button type="button" data-close (click)="close()">Close</button>
+          <ul>
+            @for (item of items(); track item.id) {
+              <li data-row>{{ item.label }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  `,
+})
+export class ReloadPanel implements OnDestroy {
+  protected readonly isOpen = signal(false);
+  protected readonly asked = signal(0);
+  protected readonly state = signal<PanelState>('idle');
+  protected readonly items = signal<Item[]>([]);
+
+  // Only the most recent request may write its answer; earlier ones that
+  // arrive late are ignored.
+  private requestSeq = 0;
+  private destroyed = false;
+  private listening = false;
+
+  private readonly onKeydown = (event: KeyboardEvent): void => {
+    if (!this.isOpen()) return;
+    if (event.key !== 'r' && event.key !== 'R') return;
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    this.fetch();
+  };
+
+  open(): void {
+    if (this.isOpen()) return;
+    this.isOpen.set(true);
+    this.startListening();
+    this.fetch();
+  }
+
+  close(): void {
+    if (!this.isOpen()) return;
+    this.isOpen.set(false);
+    this.stopListening();
+  }
+
+  ngOnDestroy(): void {
+    this.destroyed = true;
+    this.stopListening();
+  }
+
+  private startListening(): void {
+    if (this.listening || typeof window === 'undefined') return;
+    window.addEventListener('keydown', this.onKeydown);
+    this.listening = true;
+  }
+
+  private stopListening(): void {
+    if (!this.listening) return;
+    window.removeEventListener('keydown', this.onKeydown);
+    this.listening = false;
+  }
+
+  private fetch(): void {
+    const seq = ++this.requestSeq;
+    this.asked.update((n) => n + 1);
+    this.state.set('loading');
+    loadItems().then(
+      (items) => {
+        if (this.destroyed || seq !== this.requestSeq) return;
+        this.items.set(items);
+        this.state.set('ready');
+      },
+      () => {
+        if (this.destroyed || seq !== this.requestSeq) return;
+        this.items.set([]);
+        this.state.set('ready');
+      },
+    );
+  }
+}

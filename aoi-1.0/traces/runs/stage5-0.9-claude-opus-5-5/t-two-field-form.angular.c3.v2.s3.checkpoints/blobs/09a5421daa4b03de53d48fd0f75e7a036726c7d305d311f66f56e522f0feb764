@@ -1,0 +1,18 @@
+/** Validation helpers for the add-item form. */
+
+export function normalizeName(raw: string): string {
+  return (raw ?? '').trim();
+}
+
+/** Returns the parsed quantity if it is a whole number > 0, otherwise null. */
+export function parseQuantity(raw: string): number | null {
+  const s = (raw ?? '').trim();
+  if (!/^\d+$/.test(s)) return null;
+  const n = Number(s);
+  if (!Number.isSafeInteger(n) || n <= 0) return null;
+  return n;
+}
+
+export function canAdd(name: string, quantity: string): boolean {
+  return normalizeName(name).length > 0 && parseQuantity(quantity) !== null;
+}

@@ -1,0 +1,74 @@
+import { Component, computed, signal } from '@angular/core';
+
+export interface ListItem {
+  id: number;
+  name: string;
+  quantity: number;
+}
+
+@Component({
+  selector: 'app-two-field-form',
+  template: `
+    <div data-app>
+      <form (submit)="$event.preventDefault(); add(nameInput, qtyInput)">
+        <input
+          #nameInput
+          data-name
+          type="text"
+          aria-label="Name"
+          placeholder="Name"
+          [value]="name()"
+          (input)="name.set(nameInput.value)"
+        />
+        <input
+          #qtyInput
+          data-quantity
+          type="text"
+          inputmode="numeric"
+          aria-label="Quantity"
+          placeholder="Quantity"
+          [value]="quantity()"
+          (input)="quantity.set(qtyInput.value)"
+        />
+        <button data-add type="submit" [disabled]="!canAdd()">Add</button>
+      </form>
+      <ul>
+        @for (item of items(); track item.id) {
+          <li data-row><span data-label>{{ item.name }} x{{ item.quantity }}</span></li>
+        }
+      </ul>
+    </div>
+  `,
+})
+export class TwoFieldForm {
+  readonly name = signal('');
+  readonly quantity = signal('');
+  readonly items = signal<ListItem[]>([]);
+  private nextId = 1;
+
+  private readonly parsedQuantity = computed(() => {
+    const raw = this.quantity().trim();
+    if (!/^\d+$/.test(raw)) return null;
+    const n = Number(raw);
+    return Number.isSafeInteger(n) && n > 0 ? n : null;
+  });
+
+  readonly canAdd = computed(
+    () => this.name().trim().length > 0 && this.parsedQuantity() !== null,
+  );
+
+  add(nameInput?: HTMLInputElement, qtyInput?: HTMLInputElement): void {
+    if (nameInput) this.name.set(nameInput.value);
+    if (qtyInput) this.quantity.set(qtyInput.value);
+    if (!this.canAdd()) return;
+    const qty = this.parsedQuantity()!;
+    this.items.update((list) => [
+      ...list,
+      { id: this.nextId++, name: this.name().trim(), quantity: qty },
+    ]);
+    this.name.set('');
+    this.quantity.set('');
+    if (nameInput) nameInput.value = '';
+    if (qtyInput) qtyInput.value = '';
+  }
+}

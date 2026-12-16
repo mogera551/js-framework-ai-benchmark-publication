@@ -1,0 +1,28 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  it('shouts and clears', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    const input = el.querySelector('[data-message]') as HTMLInputElement;
+    input.value = 'hello';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(el.querySelector('[data-count]')?.textContent).toBe('5');
+    (el.querySelector('[data-shout]') as HTMLElement).click();
+    fixture.detectChanges();
+    expect(input.value).toBe('HELLO');
+    (el.querySelector('[data-clear]') as HTMLElement).click();
+    fixture.detectChanges();
+    expect(input.value).toBe('');
+    expect(el.querySelector('[data-count]')?.textContent).toBe('0');
+  });
+});

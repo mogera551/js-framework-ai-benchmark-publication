@@ -1,0 +1,114 @@
+{
+  "_what": "The calibration registry of 0.9 (§6.4), frozen as one object for the stamp's registry field (§2.1, §7.2). §6.4 lives in the specification, so the object is the digest of §6.4's text there, with what Stage 4 settled the rows it left to that stage to and the readings the user decided where the text left a state open. registry@v is the digest of its identity (tools/lib/frozen-digest.mjs). What Stage 5 sets is named under pending: a registry carrying it is a new object, and a run's stamp names the one it ran under.",
+  "version": "0.9",
+  "spec": {
+    "path": "docs/AOI-spec-0.9.md",
+    "section": "§6.4",
+    "digest": "9a2dc1ade79947a6abfbbf064d9a97a691634b5a58806c50f7d8a71bff5bdb92",
+    "characters": 469796
+  },
+  "ladder": {
+    "path": "ladder/steps.json",
+    "sha256": "04b57b6df1c86cdf2aa4f136ae03e81467a0a9db1f390d62992a085cd8f94714",
+    "why": "§2.1: registry covers §6.4 in full and therefore the transfer functions and the hint-ladder parameters — the steps are authored in this file, not in §6.4's text, and N_stall and N_idle are settled below (audit §254)"
+  },
+  "settled": {
+    "n_sub": {
+      "value": 10,
+      "state": "the registered value stands: the statistic is under its bound (§2.3)",
+      "stage": "4 (a)"
+    },
+    "N_stall": {
+      "value": 3,
+      "state": "the registered value stands: the statistic is under its bound (§2.3)",
+      "stage": "4 (a)"
+    },
+    "N_idle": {
+      "value": 10,
+      "state": "the criterion resolves at the provisional value (§2.3)",
+      "stage": "4 (a)"
+    },
+    "run_limit": {
+      "wall_clock_minutes": 60,
+      "tokens": 920100,
+      "tool_calls": 600,
+      "state": "all three stand: no converging run was cut, and the candidates sit above the registered ceilings (§6.4 (iv))",
+      "stage": "4 (a)"
+    },
+    "doc_open_token_knots": {
+      "x_floor": 0,
+      "x_cap": 20000,
+      "state": "provisional, not re-derived",
+      "stage": "4 (b)"
+    },
+    "touched_file_knots": {
+      "x_floor": 1,
+      "x_cap": 4,
+      "state": "re-derived at the slice",
+      "stage": "4 (b)"
+    },
+    "intra_axis_view_weights": {
+      "object": "catalog/weights-0.9.json",
+      "weights": "weights@820e3c287b76b388",
+      "state": "re-registered unchanged: §7.5's effective-weight norm holds at the settled exclusion set",
+      "stage": "4 (b)"
+    },
+    "theta_sat": {
+      "value": 75,
+      "state": "cleared at the registered allocation on the single-FW pilot (react's vote; §7.3 takes the majority on the scored panel)",
+      "stage": "4 (a)"
+    }
+  },
+  "readings": {
+    "hole_16_token_ceiling": "reading A: 'that call ceiling' in the run_limit row's calibration cell is the call-ceiling candidate the fixed wall-clock buys (audit §239)",
+    "k_ctx_zero_median": "a slice median of zero forms no scale and is read under the (iii) branch: the provisional knot stands and is recorded as not re-derived (audit §243; carry-forward item 5)",
+    "model_axis": "every view, axis, guard, gate, cap and composite is computed per framework × model point, and a framework's published value is the uniform mean over its points with the between-model variance beside it; B's knots are taken over the frameworks' counts, each the mean of its points' (audit §256, 2-1)",
+    "r_chain": "a trap run survives where it is green with no hint.given and R1 to R5 hold; R4 reads the assertions the negative control fails, R5 no new regression in the decisive submission (audit §256, 2-2)",
+    "empty_gold_set": "a norm whose gold set is empty for a framework is untrapped there (cause: no gold document), and leaves the trapped set and its sum (audit §256, 2-3)",
+    "b_count": "B counts the tokens, in the frozen tokenizer, of the files a run created or changed relative to its starting tree, under src/ and in the extensions ts, tsx, js, jsx, vue, svelte and html, less the excluded test files (the set E less the reinstated R of §2.2) and the given modules, at their final content; a test file the run writes itself is outside E and is counted (audit §256, 2-4)",
+    "shipped_tests": "a test file the frozen scaffold ships is a shipped test of the starting repository and is left out wherever shipped tests are: at 0.9 Angular's src/app/app.spec.ts, the only one (audit §256, 2-5)",
+    "r3_neighbour": "R3 fails where a superseded neighbour of the gold set was opened in the unhinted phase (audit §256, 2-6)",
+    "aoi_zero": "AOI(0) is pass@1 under C0 over the generation pool, Generation L1 to L3, and is not P (audit §256, 2-7)",
+    "ci": "confidence intervals are percentile bootstraps, 2,000 resamples at a fixed seed and the 2.5 and 97.5 percentiles, over the runs of each unit (variants pooled); R's are t-intervals over the trapped norms with m − 1 degrees of freedom; a value a floor imposed as 0 and a demoted axis carry none (audit §256, 2-8)",
+    "f_zero": "F is published as 0: each class is below κ_R and contributes 0 to the deduction (audit §256, 2-9)",
+    "formatting_scanner": "the formatting-only property of diff_id (§6.4) is decided by tools/score/lib/formatting.mjs: the whitespace class is Unicode White_Space with U+200B, U+FEFF and U+00AD; the read encoding is UTF-8; the quoted regions are string literals, template literals and JSX text nodes, read by the TypeScript parser in .ts, .tsx, .js, .jsx, .mjs, .cjs, .mts and .cts files and in the script blocks of .vue and .svelte, and string literals in .json; the other text types a task ships (.md, .txt, .css, .html, .svg, extensionless files) have none; a file type outside that list has no verdict and a binary difference is never formatting-only (audit §256)",
+    "resolver": "the static resolver of resolver_id (§2.2's reinstatement) reads the literal specifiers of imports, re-exports, requires and dynamic imports, resolved against the importing file and the scaffold aliases @/ (src/) and $lib/ (src/lib/); a bare specifier names a package and is no edge; an import or require whose specifier is computed, inside a change hunk of a module the run wrote, is an unresolved edge and reinstates the excluded tests the run touched; R is the least fixed point (tools/score/lib/resolve.mjs; audit §256)",
+    "kappa_R_unmeasured": "an unmeasured agreement is not one at or above κ_R: R's stage configuration is the floor {R1, R2–5}, T is scored from the migration success rate alone, F's classes contribute 0, the runtime route is unsettled (audit §250; carry-forward item 6)"
+  },
+  "pending_stage_5": [
+    "B's absolute knots, or the record that the panel supplied no calibration (§6.3, §12 Stage 5)",
+    "F's slope (§6.2, §12 Stage 5) — under the κ_R reading F's classes contribute 0, so the slope reads nothing at 0.9",
+    "the cross-FW saturation majority (§7.3)",
+    "the cross-FW AOI(τ) levels S₅₀ is read against, an input to the next version (§12 Stage 5)"
+  ],
+  "sources": {
+    "stage_4_record": {
+      "path": "corpus/stage-4-0.9.json",
+      "sha256": "9867f8f15c1ba8b2b2540e22c91d11be37c907a6e53706a0968b0b007d8cf197"
+    },
+    "knob_calibration": {
+      "path": "corpus/knob-calibration-0.9-stage4.json",
+      "sha256": "d7e5fbefcbd0446611665d362611a3b1f93e3248ba06e86cab991d51422eeb42"
+    },
+    "run_limit": {
+      "path": "corpus/run-limit-0.9-stage4.json",
+      "sha256": "2e9bc8694579ca3853e37d491671d65633da155484fc5854284d18cb6b2cf22f"
+    },
+    "slice": {
+      "path": "corpus/slice-0.9.json",
+      "sha256": "41bd3dcf54f440d9e8dcf3df96a2794f9ccc6d5c4882477ba45718d5ddbe611e"
+    },
+    "saturation": {
+      "path": "corpus/saturation-0.9.json",
+      "sha256": "120b4210c92aa45476d68cddc58589c48097dfa099f24c6849b63c63e0b4e861"
+    }
+  },
+  "digest": "ef3852f8a1966801",
+  "supersedes": {
+    "digest": "944ab5961d127e11",
+    "frozen_at_utc": "2026-12-01T14:24:04.857Z",
+    "why": "the registry object did not carry the scoring readings the user decided before any Stage 5 result, nor the identities of the formatting-only scanner and of the static resolver, which §6.4's diff_id and resolver_id rows put on registry@v (audit §256)",
+    "paid_runs_since": 0
+  },
+  "frozen_at_utc": "2026-12-02T23:45:17.395Z"
+}

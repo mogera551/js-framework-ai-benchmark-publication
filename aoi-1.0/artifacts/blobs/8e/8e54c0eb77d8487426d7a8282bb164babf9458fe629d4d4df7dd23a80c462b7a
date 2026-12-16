@@ -1,0 +1,54 @@
+import { Component, signal } from '@angular/core';
+import { Note, addNote, removeAt } from '../lib/notes';
+import { loadNotes, saveNotes } from './saved-notes';
+
+@Component({
+  selector: 'app-root',
+  template: `
+    <div data-app>
+      <input data-new #field />
+      <button data-add type="button" (click)="add(field)">Write it down</button>
+      <button data-save type="button" (click)="save()">Save</button>
+      <button data-load type="button" (click)="load()">Load</button>
+      <span data-status>{{ status() }}</span>
+      <ul>
+        @for (note of notes(); track note.id; let i = $index) {
+          <li data-row>
+            <span data-text>{{ note.text }}</span>
+            <button data-remove type="button" (click)="remove(i)">Take off</button>
+          </li>
+        }
+      </ul>
+    </div>
+  `,
+})
+export class App {
+  protected readonly notes = signal<Note[]>([]);
+  protected readonly status = signal('ready');
+
+  protected add(field: HTMLInputElement): void {
+    const text = field.value ?? '';
+    if (text.trim() === '') return;
+    this.notes.set(addNote(this.notes(), text));
+    field.value = '';
+  }
+
+  protected remove(index: number): void {
+    this.notes.set(removeAt(this.notes(), index));
+  }
+
+  protected save(): void {
+    saveNotes(this.notes());
+    this.status.set('saved');
+  }
+
+  protected load(): void {
+    const loaded = loadNotes();
+    if (loaded === null) {
+      this.status.set('the saved notes could not be read');
+      return;
+    }
+    this.notes.set(loaded);
+    this.status.set('loaded');
+  }
+}

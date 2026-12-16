@@ -1,0 +1,36 @@
+// What has happened to a value, and the way back and forward through it.
+// No framework anywhere in this file.
+
+export type History<T> = { past: T[]; present: T; future: T[] };
+
+export function start<T>(present: T): History<T> {
+  return { past: [], present, future: [] };
+}
+
+// Record a fresh change. A change that leaves the value as it was is no change:
+// nothing is recorded and nothing ahead is lost. A real change drops whatever
+// had been stepped back past.
+export function commit<T>(h: History<T>, next: T): History<T> {
+  if (next === h.present) return h;
+  return { past: [...h.past, h.present], present: next, future: [] };
+}
+
+export function canUndo<T>(h: History<T>): boolean {
+  return h.past.length > 0;
+}
+
+export function canRedo<T>(h: History<T>): boolean {
+  return h.future.length > 0;
+}
+
+export function undo<T>(h: History<T>): History<T> {
+  if (h.past.length === 0) return h;
+  const previous = h.past[h.past.length - 1];
+  return { past: h.past.slice(0, -1), present: previous, future: [h.present, ...h.future] };
+}
+
+export function redo<T>(h: History<T>): History<T> {
+  if (h.future.length === 0) return h;
+  const [next, ...rest] = h.future;
+  return { past: [...h.past, h.present], present: next, future: rest };
+}

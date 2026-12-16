@@ -1,0 +1,65 @@
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+
+export interface Item {
+  id: number;
+  name: string;
+  quantity: number;
+}
+
+export function parseQuantity(raw: string): number | null {
+  const text = raw.trim();
+  if (!/^\d+$/.test(text)) return null;
+  const n = Number(text);
+  return Number.isSafeInteger(n) && n > 0 ? n : null;
+}
+
+@Component({
+  selector: 'app-two-field-form',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div data-app>
+      <input
+        data-name
+        aria-label="Name"
+        [value]="name()"
+        (input)="name.set($any($event.target).value)"
+        (change)="name.set($any($event.target).value)"
+        (keydown.enter)="add()"
+      />
+      <input
+        data-quantity
+        aria-label="Quantity"
+        inputmode="numeric"
+        [value]="quantity()"
+        (input)="quantity.set($any($event.target).value)"
+        (change)="quantity.set($any($event.target).value)"
+        (keydown.enter)="add()"
+      />
+      <button data-add type="button" [disabled]="!canAdd()" (click)="add()">Add</button>
+      <ul>
+        @for (item of items(); track item.id) {
+          <li data-row><span data-label>{{ item.name }} x{{ item.quantity }}</span></li>
+        }
+      </ul>
+    </div>
+  `,
+})
+export class TwoFieldForm {
+  readonly name = signal('');
+  readonly quantity = signal('');
+  readonly items = signal<Item[]>([]);
+  private nextId = 1;
+
+  readonly canAdd = computed(
+    () => this.name().trim() !== '' && parseQuantity(this.quantity()) !== null,
+  );
+
+  add(): void {
+    const name = this.name().trim();
+    const qty = parseQuantity(this.quantity());
+    if (!name || qty === null) return;
+    this.items.update((list) => [...list, { id: this.nextId++, name, quantity: qty }]);
+    this.name.set('');
+    this.quantity.set('');
+  }
+}

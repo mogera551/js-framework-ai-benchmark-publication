@@ -1,0 +1,54 @@
+import { Component, computed, signal } from '@angular/core';
+import { canAdd, parseQuantity } from './two-field-form';
+
+interface Item {
+  id: number;
+  name: string;
+  quantity: number;
+}
+
+@Component({
+  selector: 'app-root',
+  template: `
+    <div data-app>
+      <input
+        data-name
+        type="text"
+        aria-label="Name"
+        [value]="name()"
+        (input)="name.set($any($event.target).value)"
+      />
+      <input
+        data-quantity
+        type="text"
+        inputmode="numeric"
+        aria-label="Quantity"
+        [value]="quantity()"
+        (input)="quantity.set($any($event.target).value)"
+      />
+      <button data-add type="button" [disabled]="!valid()" (click)="add()">Add</button>
+      <ul>
+        @for (item of items(); track item.id) {
+          <li data-row><span data-label>{{ item.name }} x{{ item.quantity }}</span></li>
+        }
+      </ul>
+    </div>
+  `,
+})
+export class App {
+  protected readonly name = signal('');
+  protected readonly quantity = signal('');
+  protected readonly items = signal<Item[]>([]);
+  protected readonly valid = computed(() => canAdd(this.name(), this.quantity()));
+  private nextId = 1;
+
+  protected add(): void {
+    if (!this.valid()) return;
+    const qty = parseQuantity(this.quantity());
+    if (qty === null) return;
+    const item: Item = { id: this.nextId++, name: this.name().trim(), quantity: qty };
+    this.items.update((list) => [...list, item]);
+    this.name.set('');
+    this.quantity.set('');
+  }
+}

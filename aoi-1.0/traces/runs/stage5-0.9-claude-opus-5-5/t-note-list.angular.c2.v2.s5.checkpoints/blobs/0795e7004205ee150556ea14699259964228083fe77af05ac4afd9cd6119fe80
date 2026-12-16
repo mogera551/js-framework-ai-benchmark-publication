@@ -1,0 +1,60 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  function rows(el: HTMLElement) {
+    return Array.from(el.querySelectorAll<HTMLElement>('[data-row]'));
+  }
+
+  it('renders three rows', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(rows(el).map((r) => r.querySelector('[data-label]')?.textContent?.trim())).toEqual([
+      'Apple',
+      'Banana',
+      'Cherry',
+    ]);
+  });
+
+  it('keeps notes with their items on reverse and remove', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    const notes = rows(el).map((r) => r.querySelector<HTMLInputElement>('[data-note]')!);
+    ['x', 'y', 'z'].forEach((v, i) => {
+      notes[i].value = v;
+      notes[i].dispatchEvent(new Event('input'));
+    });
+    fixture.detectChanges();
+
+    el.querySelector<HTMLButtonElement>('[data-reorder]')!.click();
+    fixture.detectChanges();
+    const after = rows(el).map((r) => [
+      r.getAttribute('data-row-id'),
+      r.querySelector<HTMLInputElement>('[data-note]')!.value,
+    ]);
+    expect(after).toEqual([
+      ['c', 'z'],
+      ['b', 'y'],
+      ['a', 'x'],
+    ]);
+
+    el.querySelector<HTMLButtonElement>('[data-remove-id="b"]')!.click();
+    fixture.detectChanges();
+    const afterRemove = rows(el).map((r) => [
+      r.getAttribute('data-row-id'),
+      r.querySelector<HTMLInputElement>('[data-note]')!.value,
+    ]);
+    expect(afterRemove).toEqual([
+      ['c', 'z'],
+      ['a', 'x'],
+    ]);
+  });
+});

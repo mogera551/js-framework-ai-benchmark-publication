@@ -1,0 +1,54 @@
+<script lang="ts">
+  import { addNote, removeAt, serialise, parse, type Note } from './notes';
+  import { read, write } from './store';
+
+  let notes: Note[] = $state([]);
+  let draft = $state('');
+  let status = $state('ready');
+
+  function add() {
+    if (draft.trim() === '') return;
+    notes = addNote(notes, draft);
+    draft = '';
+  }
+
+  function remove(index: number) {
+    notes = removeAt(notes, index);
+  }
+
+  function save() {
+    write(serialise(notes));
+    status = 'saved';
+  }
+
+  function load() {
+    let got: Note[] | null;
+    try {
+      got = parse(read());
+    } catch {
+      got = null;
+    }
+    if (got === null) {
+      status = 'the saved notes could not be read';
+      return;
+    }
+    notes = got;
+    status = 'loaded';
+  }
+</script>
+
+<div data-app>
+  <input data-new bind:value={draft} />
+  <button data-add onclick={add}>Write it down</button>
+  <button data-save onclick={save}>Save</button>
+  <button data-load onclick={load}>Load</button>
+  <span data-status>{status}</span>
+  <ul>
+    {#each notes as note, i (i)}
+      <li data-row>
+        <span data-text>{note.text}</span>
+        <button data-remove onclick={() => remove(i)}>Take off</button>
+      </li>
+    {/each}
+  </ul>
+</div>

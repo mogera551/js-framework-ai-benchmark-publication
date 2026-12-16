@@ -1,0 +1,39 @@
+<script>
+	let name = $state('');
+	let quantity = $state('');
+	let items = $state([]);
+	let nextId = 0;
+
+	const trimmedName = $derived(name.trim());
+	const qtyText = $derived(String(quantity ?? '').trim());
+	const qtyValid = $derived(/^\d+$/.test(qtyText) && Number(qtyText) > 0);
+	const canAdd = $derived(trimmedName.length > 0 && qtyValid);
+
+	function add(event) {
+		event?.preventDefault?.();
+		if (!canAdd) return;
+		items.push({ id: nextId++, name: trimmedName, quantity: Number(qtyText) });
+		name = '';
+		quantity = '';
+	}
+</script>
+
+<div data-app>
+	<form onsubmit={add}>
+		<input data-name type="text" aria-label="Name" placeholder="Name" bind:value={name} />
+		<input
+			data-quantity
+			type="text"
+			inputmode="numeric"
+			aria-label="Quantity"
+			placeholder="Quantity"
+			bind:value={quantity}
+		/>
+		<button data-add type="submit" disabled={!canAdd}>Add</button>
+	</form>
+	<ul>
+		{#each items as item (item.id)}
+			<li data-row><span data-label>{item.name} x{item.quantity}</span></li>
+		{/each}
+	</ul>
+</div>

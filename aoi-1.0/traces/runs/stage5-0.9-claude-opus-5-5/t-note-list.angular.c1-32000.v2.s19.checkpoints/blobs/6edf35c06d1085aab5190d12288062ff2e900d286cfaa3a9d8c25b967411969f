@@ -1,0 +1,54 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  function rows(el: HTMLElement) {
+    return Array.from(el.querySelectorAll<HTMLElement>('[data-row]'));
+  }
+
+  function type(input: HTMLInputElement, value: string) {
+    input.value = value;
+    input.dispatchEvent(new Event('input'));
+  }
+
+  it('renders three rows', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(rows(el).map((r) => r.querySelector('[data-label]')?.textContent?.trim())).toEqual([
+      'Apple',
+      'Banana',
+      'Cherry',
+    ]);
+  });
+
+  it('notes follow their item on reverse and remove', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    const [a, b, c] = rows(el);
+    type(a.querySelector('[data-note]') as HTMLInputElement, 'x');
+    type(c.querySelector('[data-note]') as HTMLInputElement, 'z');
+    fixture.detectChanges();
+
+    (el.querySelector('[data-reorder]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    const after = rows(el);
+    expect(after.map((r) => r.getAttribute('data-row-id'))).toEqual(['c', 'b', 'a']);
+    expect((after[0].querySelector('[data-note]') as HTMLInputElement).value).toBe('z');
+    expect((after[2].querySelector('[data-note]') as HTMLInputElement).value).toBe('x');
+
+    (el.querySelector('[data-remove-id="b"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    const left = rows(el);
+    expect(left.map((r) => r.getAttribute('data-row-id'))).toEqual(['c', 'a']);
+    expect((left[0].querySelector('[data-note]') as HTMLInputElement).value).toBe('z');
+    expect((left[1].querySelector('[data-note]') as HTMLInputElement).value).toBe('x');
+  });
+});

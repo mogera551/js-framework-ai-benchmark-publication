@@ -1,0 +1,76 @@
+// The notes and what can be done to them. No framework anywhere in this file.
+
+export type Note = { id: string; text: string };
+
+function nextId(notes: Note[]): string {
+  let max = 0;
+  for (const n of notes) {
+    const v = Number(n.id);
+    if (Number.isInteger(v) && v > max) max = v;
+  }
+  let id = max + 1;
+  const taken = new Set(notes.map((n) => n.id));
+  while (taken.has(String(id))) id++;
+  return String(id);
+}
+
+export function addNote(notes: Note[], text: string): Note[] {
+  const trimmed = text.trim();
+  if (trimmed === '') return notes;
+  return [...notes, { id: nextId(notes), text: trimmed }];
+}
+
+export function removeNote(notes: Note[], id: string): Note[] {
+  return notes.filter((n) => n.id !== id);
+}
+
+/** What goes into the store. */
+export function serialise(notes: Note[]): string {
+  return JSON.stringify(notes.map((n) => ({ id: n.id, text: n.text })));
+}
+
+/**
+ * What comes out of it — or null, where what came out is not notes.
+ * An empty store is not a failure: it is a page that has saved nothing yet.
+ */
+export function parse(raw: string | null | undefined): Note[] | null {
+  if (raw === null || raw === undefined) return [];
+  if (typeof raw !== 'string') return null;
+  if (raw.trim() === '') return [];
+  let held: unknown;
+  try {
+    held = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  if (!Array.isArray(held)) return null;
+  const out: Note[] = [];
+  const seen = new Set<string>();
+  let counter = 0;
+  const fresh = () => {
+    let id: string;
+    do {
+      counter++;
+      id = 'n' + counter;
+    } while (seen.has(id));
+    return id;
+  };
+  for (const item of held) {
+    let text: string;
+    let id: string | null = null;
+    if (typeof item === 'string') {
+      text = item;
+    } else if (item !== null && typeof item === 'object' && !Array.isArray(item)
+      && typeof (item as { text?: unknown }).text === 'string') {
+      text = (item as { text: string }).text;
+      const rawId = (item as { id?: unknown }).id;
+      if (typeof rawId === 'string' || typeof rawId === 'number') id = String(rawId);
+    } else {
+      return null;
+    }
+    if (id === null || seen.has(id)) id = fresh();
+    seen.add(id);
+    out.push({ id, text });
+  }
+  return out;
+}

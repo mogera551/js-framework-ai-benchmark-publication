@@ -1,0 +1,31 @@
+<script>
+	let message = $state('');
+
+	/** Count user-perceived characters (grapheme clusters), not UTF-16 code units. */
+	/** @param {string} text */
+	function countCharacters(text) {
+		if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+			let n = 0;
+			for (const _ of new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)) n++;
+			return n;
+		}
+		return Array.from(text).length;
+	}
+
+	let count = $derived(countCharacters(message));
+
+	function shout() {
+		message = message.toUpperCase();
+	}
+
+	function clear() {
+		message = '';
+	}
+</script>
+
+<div data-app>
+	<input data-message type="text" aria-label="Message" bind:value={message} />
+	<span data-count aria-live="polite">{count}</span>
+	<button data-shout type="button" onclick={shout}>Shout</button>
+	<button data-clear type="button" onclick={clear}>Clear</button>
+</div>

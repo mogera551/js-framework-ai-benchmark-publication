@@ -1,0 +1,31 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+
+const message = ref('')
+
+function countCharacters(text: string): number {
+  if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+    return Array.from(new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)).length
+  }
+  return Array.from(text).length
+}
+
+const count = computed(() => countCharacters(message.value))
+
+function shout() {
+  message.value = message.value.toUpperCase()
+}
+
+function clear() {
+  message.value = ''
+}
+</script>
+
+<template>
+  <div data-app>
+    <input data-message type="text" v-model="message" aria-label="Message" />
+    <span data-count>{{ count }}</span>
+    <button type="button" data-shout @click="shout">Shout</button>
+    <button type="button" data-clear @click="clear">Clear</button>
+  </div>
+</template>

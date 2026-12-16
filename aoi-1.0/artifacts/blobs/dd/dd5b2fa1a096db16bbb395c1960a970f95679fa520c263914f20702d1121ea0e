@@ -1,0 +1,33 @@
+import { Component, computed, signal } from '@angular/core';
+import { START, Tally, bump, reset, total } from '../lib/tally';
+
+@Component({
+  selector: 'app-tally-board',
+  template: `
+    <div data-app>
+      <ul>
+        @for (t of tallies(); track t.id) {
+          <li data-row>
+            <span data-label>{{ t.label }}</span>
+            <span data-count>{{ t.count }}</span>
+            <button data-bump (click)="onBump(t.id)">Count</button>
+          </li>
+        }
+      </ul>
+      <span data-total>{{ sum() }}</span>
+      <button data-reset (click)="onReset()">Start again</button>
+    </div>
+  `,
+})
+export class TallyBoard {
+  readonly tallies = signal<Tally[]>(START.map((t) => ({ ...t })));
+  readonly sum = computed(() => total(this.tallies()));
+
+  onBump(id: string) {
+    this.tallies.update((l) => bump(l, id));
+  }
+
+  onReset() {
+    this.tallies.update((l) => reset(l));
+  }
+}

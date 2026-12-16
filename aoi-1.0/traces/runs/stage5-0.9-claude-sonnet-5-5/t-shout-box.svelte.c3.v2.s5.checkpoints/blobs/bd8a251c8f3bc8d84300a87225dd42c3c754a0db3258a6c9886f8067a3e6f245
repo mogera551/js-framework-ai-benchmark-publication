@@ -1,0 +1,16 @@
+<script>
+  let message = '';
+  function shout() {
+    message = message.toUpperCase();
+  }
+  function clear() {
+    message = '';
+  }
+</script>
+
+<div data-app>
+  <input data-message bind:value={message} />
+  <span data-count>{message.length}</span>
+  <button data-shout on:click={shout}>Shout</button>
+  <button data-clear on:click={clear}>Clear</button>
+</div>

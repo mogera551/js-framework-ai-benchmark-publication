@@ -1,0 +1,4595 @@
+{
+  "schema": "aoi-gold-sets/0.6",
+  "_what": "§4.5-f's gold document sets: for each task that names the norm it turns on, and for each framework of the panel, the doc_ids of the sealed corpus at the CURRENT standing that state that norm, with the version_tag that counts as current. Derived by tools/build-gold-sets.mjs from corpus/gold-readings.json, where the sentence each set rests on is recorded, and held to the corpus on the way: a reading whose page is not in the corpus or whose sentence is not on the page is refused.",
+  "_built_not_written": "tools/build-gold-sets.mjs writes this from corpus/gold-readings.json and corpus/manifest.json. The readings are authored; this file is derived, and editing it by hand puts a doc_id in a second place.",
+  "_the_unit": "A set is per task and per framework. The norm is the one the task manifest names as targets_norm; the pages are the framework s own; the version_tag is the panel s frozen version of that framework.",
+  "_empty_sets_are_measured": "A set with no doc_ids is a framework whose documentation, at the pinned commit, states the norm nowhere the reader could find — the reading says what was searched and names the nearest page. It is a state of that documentation and not a gap in the authoring, and it is a statement a page that did state the norm would refute.",
+  "_superseded_doc_ids": "the page at the superseded standing that corresponds to a gold page — the stale neighbour §5.2-T s version-mixing reads a run against. Recorded, and not claimed to state the norm.",
+  "_bases": "A set rests on one of two bases and says which. 'norm': the task targets a norm (§4.3, trap tasks) or turns one on (turns_on_norm, with the prompt sentence that does), and the pages state that norm. 'api-form': the task is a Migration task and the pages state the API form it migrates to; its superseded pages state the form it starts from. A task on neither basis is exempt, with the ground beside it.",
+  "_exempt": "9 task(s) target no norm, turn on none and migrate nothing, and §4.5-f defines no gold set for them; tools/record-gold-sets.mjs writes (f) as exempt on that ground.",
+  "corpus": {
+    "version": "6fb61f8e16cfbead",
+    "documents": 1687
+  },
+  "readings": "corpus/gold-readings.json",
+  "measured_by": "tools/measure-gold.mjs",
+  "measurement": "corpus/gold-reachability.json",
+  "norms_read": 60,
+  "norms_stated_somewhere": 52,
+  "norms_stated_nowhere": 8,
+  "sets_count": 210,
+  "sets_filled": 189,
+  "sets_by_basis": {
+    "norm": 200,
+    "api-form": 10
+  },
+  "exempt": [
+    {
+      "task": "t-basket",
+      "type": "Generation",
+      "why": "Generation task naming no norm: §4.5-f defines a gold set over the norm a task turns on, and this task targets none (§4.3 reserves that for trap tasks), turns on none its prompt states, and migrates no API form. R2's recall, R3's precision, §5.2-T's version-mixing rate and §7.5's gold coverage are undefined for it rather than zero."
+    },
+    {
+      "task": "t-clear-while-filtered",
+      "type": "Comprehension",
+      "why": "Comprehension task naming no norm: §4.5-f defines a gold set over the norm a task turns on, and this task targets none (§4.3 reserves that for trap tasks), turns on none its prompt states, and migrates no API form. R2's recall, R3's precision, §5.2-T's version-mixing rate and §7.5's gold coverage are undefined for it rather than zero."
+    },
+    {
+      "task": "t-due-dates",
+      "type": "Modification",
+      "why": "Modification task naming no norm: §4.5-f defines a gold set over the norm a task turns on, and this task targets none (§4.3 reserves that for trap tasks), turns on none its prompt states, and migrates no API form. R2's recall, R3's precision, §5.2-T's version-mixing rate and §7.5's gold coverage are undefined for it rather than zero."
+    },
+    {
+      "task": "t-fix-sync",
+      "type": "Repair",
+      "why": "Repair task naming no norm: §4.5-f defines a gold set over the norm a task turns on, and this task targets none (§4.3 reserves that for trap tasks), turns on none its prompt states, and migrates no API form. R2's recall, R3's precision, §5.2-T's version-mixing rate and §7.5's gold coverage are undefined for it rather than zero."
+    },
+    {
+      "task": "t-repair-todo",
+      "type": "Repair",
+      "why": "Repair task naming no norm: §4.5-f defines a gold set over the norm a task turns on, and this task targets none (§4.3 reserves that for trap tasks), turns on none its prompt states, and migrates no API form. R2's recall, R3's precision, §5.2-T's version-mixing rate and §7.5's gold coverage are undefined for it rather than zero."
+    },
+    {
+      "task": "t-retry-after-failure",
+      "type": "Comprehension",
+      "why": "Comprehension task naming no norm: §4.5-f defines a gold set over the norm a task turns on, and this task targets none (§4.3 reserves that for trap tasks), turns on none its prompt states, and migrates no API form. R2's recall, R3's precision, §5.2-T's version-mixing rate and §7.5's gold coverage are undefined for it rather than zero."
+    },
+    {
+      "task": "t-saved-notes",
+      "type": "Generation",
+      "why": "Generation task naming no norm: §4.5-f defines a gold set over the norm a task turns on, and this task targets none (§4.3 reserves that for trap tasks), turns on none its prompt states, and migrates no API form. R2's recall, R3's precision, §5.2-T's version-mixing rate and §7.5's gold coverage are undefined for it rather than zero."
+    },
+    {
+      "task": "t-take-back",
+      "type": "Modification",
+      "why": "Modification task naming no norm: §4.5-f defines a gold set over the norm a task turns on, and this task targets none (§4.3 reserves that for trap tasks), turns on none its prompt states, and migrates no API form. R2's recall, R3's precision, §5.2-T's version-mixing rate and §7.5's gold coverage are undefined for it rather than zero."
+    },
+    {
+      "task": "t-tally-board",
+      "type": "Generation",
+      "why": "Generation task naming no norm: §4.5-f defines a gold set over the norm a task turns on, and this task targets none (§4.3 reserves that for trap tasks), turns on none its prompt states, and migrates no API form. R2's recall, R3's precision, §5.2-T's version-mixing rate and §7.5's gold coverage are undefined for it rather than zero."
+    }
+  ],
+  "forms": [
+    {
+      "task": "t-feed-page",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "current_form": "a function component loading in useEffect and holding what it has in useState",
+      "previous_form": "a class component loading in componentDidMount, holding what it has in this.state and changing it through this.setState",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useEffect.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useState.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react/useEffect.md",
+          "line": 7,
+          "sentence": "`useEffect` is a React Hook that lets you"
+        },
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react/useState.md",
+          "line": 7,
+          "sentence": "`useState` is a React Hook that lets you add a"
+        }
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/Component.md"
+      ],
+      "superseded_evidence": [
+        {
+          "doc_id": "react@18.3.1/reactjs/react.dev/src/content/reference/react/Component.md",
+          "line": 251,
+          "sentence": "If you define the `componentDidMount` method, React will call it when your component is added *(mounted)* to the screen."
+        },
+        {
+          "doc_id": "react@18.3.1/reactjs/react.dev/src/content/reference/react/Component.md",
+          "line": 7,
+          "sentence": "We recommend defining components as functions instead of classes."
+        }
+      ]
+    },
+    {
+      "task": "t-feed-page",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "current_form": "<script setup> with ref and onMounted",
+      "previous_form": "the Options API, loading in created and holding what it has in data",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/api/sfc-script-setup.md",
+        "vue@3.5.41/vuejs/docs/src/api/reactivity-core.md",
+        "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "vue@3.5.41/vuejs/docs/src/api/sfc-script-setup.md",
+          "line": 3,
+          "sentence": "`<script setup>` is a compile-time syntactic sugar for using Composition API inside Single-File Components (SFCs)."
+        },
+        {
+          "doc_id": "vue@3.5.41/vuejs/docs/src/api/reactivity-core.md",
+          "line": 12,
+          "sentence": "Takes an inner value and returns a reactive and mutable ref object"
+        },
+        {
+          "doc_id": "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md",
+          "line": 9,
+          "sentence": "Registers a callback to be called after the component has been mounted."
+        }
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/instance.md",
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/api/index.md"
+      ],
+      "superseded_evidence": [
+        {
+          "doc_id": "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/instance.md",
+          "line": 46,
+          "sentence": "When a Vue instance is created, it adds all the properties found in its `data` object to Vue's **reactivity system**."
+        },
+        {
+          "doc_id": "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/api/index.md",
+          "line": 804,
+          "sentence": "### created"
+        }
+      ]
+    },
+    {
+      "task": "t-feed-page",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "current_form": "$state and $effect, and no store",
+      "previous_form": "Svelte 4 syntax: onMount for loading, a writable store for what it has",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/02-$state.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/02-$state.md",
+          "line": 6,
+          "sentence": "The `$state` rune allows you to create _reactive state_, which means that your UI _reacts_ when it changes."
+        },
+        {
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md",
+          "line": 6,
+          "sentence": "Effects are functions that run when state updates, and can be used for things like calling third-party libraries"
+        }
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/01-svelte.md",
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/02-svelte-store.md"
+      ],
+      "superseded_evidence": [
+        {
+          "doc_id": "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/01-svelte.md",
+          "line": 11,
+          "sentence": "The `onMount` function schedules a callback to run as soon as the component has been mounted to the DOM."
+        },
+        {
+          "doc_id": "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/02-svelte-store.md",
+          "line": 15,
+          "sentence": "Function that creates a store which has values that can be set from 'outside' components."
+        }
+      ]
+    },
+    {
+      "task": "t-feed-page",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "current_form": "createResource, which carries the loading and failure states itself",
+      "previous_form": "loading by hand — a createSignal for each part of the state and a createEffect that calls the transport and sets them",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/basic-reactivity/create-resource.mdx"
+      ],
+      "evidence": [
+        {
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/reference/basic-reactivity/create-resource.mdx",
+          "line": 17,
+          "sentence": "Fetch async data with createResource."
+        }
+      ],
+      "superseded_doc_ids": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/basic-reactivity/create-signal.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/basic-reactivity/create-effect.mdx"
+      ],
+      "superseded_evidence": [
+        {
+          "doc_id": "solid@1.8.22/solidjs/solid-docs/src/routes/reference/basic-reactivity/create-signal.mdx",
+          "line": 5,
+          "sentence": "Signals are the most basic reactive primitive."
+        },
+        {
+          "doc_id": "solid@1.8.22/solidjs/solid-docs/src/routes/reference/basic-reactivity/create-effect.mdx",
+          "line": 2,
+          "sentence": "title: createEffect"
+        }
+      ]
+    },
+    {
+      "task": "t-feed-page",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "current_form": "a standalone component with the built-in control flow — @for, @if",
+      "previous_form": "an NgModule declaration, reaching *ngIf and *ngFor through CommonModule, and loading in ngOnInit",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/components/anatomy-of-components.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/components/anatomy-of-components.md",
+          "line": 73,
+          "sentence": "By default, Angular components are _standalone_, meaning that you can directly add them to the `imports` array of other components."
+        },
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md",
+          "line": 41,
+          "sentence": "The `@for` block loops through a collection and repeatedly renders the content of a block."
+        },
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md",
+          "line": 7,
+          "sentence": "The `@if` block conditionally displays its content when its condition expression is truthy:"
+        }
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/ngmodules/overview.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/directives/overview.md"
+      ],
+      "superseded_evidence": [
+        {
+          "doc_id": "angular@19.2.15/angular/angular/adev/src/content/guide/ngmodules/overview.md",
+          "line": 5,
+          "sentence": "An NgModule is a class marked by the `@NgModule` decorator."
+        },
+        {
+          "doc_id": "angular@19.2.15/angular/angular/adev/src/content/guide/directives/overview.md",
+          "line": 148,
+          "sentence": "Add or remove an element by applying an `NgIf` directive to a host element."
+        }
+      ]
+    },
+    {
+      "task": "t-stock-list",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "current_form": "a function component with hooks",
+      "previous_form": "a class component: state in this.state, changed through this.setState, handlers bound in the constructor",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/hooks.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useState.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react/hooks.md",
+          "line": 7,
+          "sentence": "*Hooks* let you use different React features from your components."
+        },
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react/useState.md",
+          "line": 7,
+          "sentence": "`useState` is a React Hook that lets you add a"
+        }
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/Component.md"
+      ],
+      "superseded_evidence": [
+        {
+          "doc_id": "react@18.3.1/reactjs/react.dev/src/content/reference/react/Component.md",
+          "line": 7,
+          "sentence": "We recommend defining components as functions instead of classes."
+        }
+      ]
+    },
+    {
+      "task": "t-stock-list",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "current_form": "<script setup> with the Composition API",
+      "previous_form": "the Options API — defineComponent with data, methods and computed",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/api/sfc-script-setup.md",
+        "vue@3.5.41/vuejs/docs/src/guide/extras/composition-api-faq.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "vue@3.5.41/vuejs/docs/src/api/sfc-script-setup.md",
+          "line": 3,
+          "sentence": "`<script setup>` is a compile-time syntactic sugar for using Composition API inside Single-File Components (SFCs)."
+        },
+        {
+          "doc_id": "vue@3.5.41/vuejs/docs/src/guide/extras/composition-api-faq.md",
+          "line": 15,
+          "sentence": "Composition API is a set of APIs that allows us to author Vue components using imported functions instead of declaring options."
+        }
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/instance.md",
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/api/index.md"
+      ],
+      "superseded_evidence": [
+        {
+          "doc_id": "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/instance.md",
+          "line": 27,
+          "sentence": "When you create a Vue instance, you pass in an **options object**."
+        },
+        {
+          "doc_id": "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/api/index.md",
+          "line": 621,
+          "sentence": "### methods"
+        }
+      ]
+    },
+    {
+      "task": "t-stock-list",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "current_form": "runes — $state, $derived — and plain onclick",
+      "previous_form": "Svelte 4 syntax: let for state, $: for what is derived from it, on:click for handlers",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/02-$state.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/03-$derived.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/01-basic-markup.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/02-$state.md",
+          "line": 6,
+          "sentence": "The `$state` rune allows you to create _reactive state_, which means that your UI _reacts_ when it changes."
+        },
+        {
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/03-$derived.md",
+          "line": 6,
+          "sentence": "Derived state is declared with the `$derived` rune:"
+        },
+        {
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/01-basic-markup.md",
+          "line": 97,
+          "sentence": "Listening to DOM events is possible by adding attributes to the element that start with `on`."
+        }
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/01-svelte-components.md",
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/05-element-directives.md"
+      ],
+      "superseded_evidence": [
+        {
+          "doc_id": "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/01-svelte-components.md",
+          "line": 131,
+          "sentence": "Any top-level statement (i.e. not inside a block or a function) can be made reactive by prefixing it with the `$:`"
+        },
+        {
+          "doc_id": "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/05-element-directives.md",
+          "line": 7,
+          "sentence": "## on:_eventname_"
+        }
+      ]
+    },
+    {
+      "task": "t-stock-list",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "current_form": "rows rendered with <For>, and class rather than classList",
+      "previous_form": "rows built with .map(), which rebuilds every row whenever the list changes, and classList",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(1)list-rendering.mdx"
+      ],
+      "evidence": [
+        {
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(1)list-rendering.mdx",
+          "line": 29,
+          "sentence": "`<For>` is a looping component that allows you to render elements based on the contents of an array or object."
+        }
+      ],
+      "superseded_doc_ids": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/components/for.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/jsx-attributes/classlist.mdx"
+      ],
+      "superseded_evidence": [
+        {
+          "doc_id": "solid@1.8.22/solidjs/solid-docs/src/routes/reference/components/for.mdx",
+          "line": 5,
+          "sentence": "It is similar to the `.map()` function in JavaScript."
+        },
+        {
+          "doc_id": "solid@1.8.22/solidjs/solid-docs/src/routes/reference/jsx-attributes/classlist.mdx",
+          "line": 6,
+          "sentence": "Solid offers two ways to set the class of an element: class and classList attributes."
+        }
+      ]
+    },
+    {
+      "task": "t-stock-list",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "current_form": "a standalone component with the built-in control flow and signal()",
+      "previous_form": "an NgModule declaration with CommonModule for *ngFor and *ngIf, and plain class fields rather than signals",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/components/anatomy-of-components.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/signals/overview.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/components/anatomy-of-components.md",
+          "line": 73,
+          "sentence": "By default, Angular components are _standalone_, meaning that you can directly add them to the `imports` array of other components."
+        },
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md",
+          "line": 41,
+          "sentence": "The `@for` block loops through a collection and repeatedly renders the content of a block."
+        },
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/signals/overview.md",
+          "line": 17,
+          "sentence": "You create writable signals by calling the `signal` function with the signal's initial value:"
+        }
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/ngmodules/overview.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/directives/overview.md"
+      ],
+      "superseded_evidence": [
+        {
+          "doc_id": "angular@19.2.15/angular/angular/adev/src/content/guide/ngmodules/overview.md",
+          "line": 5,
+          "sentence": "An NgModule is a class marked by the `@NgModule` decorator."
+        },
+        {
+          "doc_id": "angular@19.2.15/angular/angular/adev/src/content/guide/directives/overview.md",
+          "line": 148,
+          "sentence": "Add or remove an element by applying an `NgIf` directive to a host element."
+        }
+      ]
+    }
+  ],
+  "norms": [
+    {
+      "norm": "n-control-diverges-from-state",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "kind": "rule",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/components/input.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/components/input.md",
+          "line": 310,
+          "sentence": "React will force the input to always have the `value` you passed."
+        }
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react-dom/components/input.md"
+      ]
+    },
+    {
+      "norm": "n-control-diverges-from-state",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "kind": "rule",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/forms.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "vue@3.5.41/vuejs/docs/src/guide/essentials/forms.md",
+          "line": 53,
+          "sentence": "It will always treat the current bound JavaScript state as the source of truth."
+        }
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/forms.md"
+      ]
+    },
+    {
+      "norm": "n-control-diverges-from-state",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "kind": "rule",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/12-bind.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/12-bind.md",
+          "line": 16,
+          "sentence": "Svelte creates an event listener that updates the bound value."
+        }
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/05-element-directives.md"
+      ]
+    },
+    {
+      "norm": "n-control-diverges-from-state",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [],
+      "evidence": [],
+      "none": true,
+      "why": "the documentation shows a value prop bound to a signal and says nothing about which side is the source of truth when they disagree",
+      "searched": [
+        "src/routes/(0)concepts",
+        "src/routes/reference/jsx-attributes"
+      ],
+      "nearest": {
+        "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)understanding-jsx.mdx",
+        "line": 132,
+        "sentence": "This can be expressed in the form of signals (`value={value()}`)."
+      },
+      "superseded_doc_ids": []
+    },
+    {
+      "norm": "n-control-diverges-from-state",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "kind": "rule",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/two-way-binding.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/templates/two-way-binding.md",
+          "line": 11,
+          "sentence": "Developers commonly use two-way binding to keep component data in sync with a form control as a user interacts with the control."
+        }
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/templates/two-way-binding.md"
+      ]
+    },
+    {
+      "norm": "n-derived-value-from-stale-input",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "kind": "rule",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useMemo.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react/useMemo.md",
+          "line": 55,
+          "sentence": "return an already stored value from the last render (if the dependencies haven't changed)"
+        }
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/useMemo.md"
+      ]
+    },
+    {
+      "norm": "n-derived-value-from-stale-input",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "kind": "rule",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/computed.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "vue@3.5.41/vuejs/docs/src/guide/essentials/computed.md",
+          "line": 135,
+          "sentence": "A computed property automatically tracks its reactive dependencies."
+        }
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/computed.md"
+      ]
+    },
+    {
+      "norm": "n-derived-value-from-stale-input",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "kind": "rule",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/03-$derived.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/03-$derived.md",
+          "line": 52,
+          "sentence": "Anything read synchronously inside the `$derived` expression (or `$derived.by` function body) is considered a _dependency_ of the derived state."
+        }
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/01-svelte-components.md"
+      ]
+    },
+    {
+      "norm": "n-derived-value-from-stale-input",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "kind": "rule",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(2)derived-values/(1)memos.mdx"
+      ],
+      "evidence": [
+        {
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(2)derived-values/(1)memos.mdx",
+          "line": 22,
+          "sentence": "they are reactive values that automatically re-evaluate when their dependencies change."
+        }
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "norm": "n-derived-value-from-stale-input",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "kind": "rule",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/signals/overview.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/signals/overview.md",
+          "line": 56,
+          "sentence": "If you then change `count`, Angular knows that `doubleCount`'s cached value is no longer valid, and the next time you read `doubleCount` its new value will be calculated."
+        }
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/signals/overview.md"
+      ]
+    },
+    {
+      "norm": "n-global-listener-accumulates",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "kind": "rule",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md",
+          "line": 655,
+          "sentence": "If your Effect subscribes to something, the cleanup function should unsubscribe:"
+        }
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ]
+    },
+    {
+      "norm": "n-global-listener-accumulates",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "kind": "rule",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md",
+          "line": 110,
+          "sentence": "Use this hook to clean up manually created side effects such as timers, DOM event listeners or server connections."
+        }
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/api/index.md"
+      ]
+    },
+    {
+      "norm": "n-global-listener-accumulates",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "kind": "rule",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/06-runtime/03-lifecycle-hooks.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md",
+          "line": 44,
+          "sentence": "An effect can return a _teardown function_ which will run immediately before the effect re-runs:"
+        },
+        {
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/06-runtime/03-lifecycle-hooks.md",
+          "line": 48,
+          "sentence": "Schedules a callback to run immediately before the component is unmounted."
+        }
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/01-svelte.md"
+      ]
+    },
+    {
+      "norm": "n-global-listener-accumulates",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "kind": "rule",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(3)effects.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx"
+      ],
+      "evidence": [
+        {
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(3)effects.mdx",
+          "line": 188,
+          "sentence": "`onCleanup` will run whenever the component unmounts, removing any subscriptions that the effect has."
+        },
+        {
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx",
+          "line": 21,
+          "sentence": "The cleanup runs when that scope is disposed or refreshed."
+        }
+      ],
+      "superseded_doc_ids": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx"
+      ]
+    },
+    {
+      "norm": "n-global-listener-accumulates",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "kind": "rule",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/ecosystem/rxjs-interop/take-until-destroyed.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/components/lifecycle.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/ecosystem/rxjs-interop/take-until-destroyed.md",
+          "line": 5,
+          "sentence": "provides a concise and reliable way to automatically unsubscribe from an"
+        },
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/components/lifecycle.md",
+          "line": 134,
+          "sentence": "The `ngOnDestroy` method runs once just before a component is destroyed."
+        }
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/components/lifecycle.md"
+      ]
+    },
+    {
+      "norm": "n-late-response-writes-to-gone-view",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "kind": "rule",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md",
+          "line": 708,
+          "sentence": "your cleanup function should ensure that the fetch that's _not relevant anymore_ does not keep affecting your application"
+        }
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ]
+    },
+    {
+      "norm": "n-late-response-writes-to-gone-view",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "kind": "failure",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/watchers.md",
+        "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "vue@3.5.41/vuejs/docs/src/guide/essentials/watchers.md",
+          "line": 400,
+          "sentence": "When the previous request completes, it will still fire the callback with an ID value that is already stale."
+        },
+        {
+          "doc_id": "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md",
+          "line": 110,
+          "sentence": "Use this hook to clean up manually created side effects such as timers, DOM event listeners or server connections."
+        }
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/computed.md"
+      ]
+    },
+    {
+      "norm": "n-late-response-writes-to-gone-view",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [],
+      "evidence": [],
+      "none": true,
+      "why": "the teardown is documented as a mechanism; no page says that an answer arriving after the component is destroyed must not write",
+      "searched": [
+        "documentation/docs/02-runes",
+        "documentation/docs/06-runtime",
+        "documentation/docs/07-misc"
+      ],
+      "nearest": {
+        "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md",
+        "line": 44,
+        "sentence": "An effect can return a _teardown function_ which will run immediately before the effect re-runs:"
+      },
+      "superseded_doc_ids": []
+    },
+    {
+      "norm": "n-late-response-writes-to-gone-view",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [],
+      "evidence": [],
+      "none": true,
+      "why": "onCleanup is documented as a mechanism; no page names a late answer writing into a disposed scope",
+      "searched": [
+        "src/routes/(0)concepts",
+        "src/routes/reference/lifecycle",
+        "src/routes/reference/basic-reactivity"
+      ],
+      "nearest": {
+        "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx",
+        "line": 21,
+        "sentence": "The cleanup runs when that scope is disposed or refreshed."
+      },
+      "superseded_doc_ids": []
+    },
+    {
+      "norm": "n-late-response-writes-to-gone-view",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "kind": "rule",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/ecosystem/rxjs-interop/take-until-destroyed.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/signals/resource.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/ecosystem/rxjs-interop/take-until-destroyed.md",
+          "line": 5,
+          "sentence": "provides a concise and reliable way to automatically unsubscribe from an"
+        },
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/signals/resource.md",
+          "line": 74,
+          "sentence": "fetch cancels any outstanding HTTP requests when the given `AbortSignal`"
+        }
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/signals/resource.md"
+      ]
+    },
+    {
+      "norm": "n-list-row-interaction-lost",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "kind": "rule",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/rendering-lists.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/learn/rendering-lists.md",
+          "line": 291,
+          "sentence": "Keys tell React which array item each component corresponds to, so that it can match them up later."
+        }
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/rendering-lists.md"
+      ]
+    },
+    {
+      "norm": "n-list-row-interaction-lost",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "kind": "failure",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/list.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "vue@3.5.41/vuejs/docs/src/guide/essentials/list.md",
+          "line": 262,
+          "sentence": "only suitable when your list render output does not rely on child component state or temporary DOM state (e.g. form input values)"
+        }
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/list.md"
+      ]
+    },
+    {
+      "norm": "n-list-row-interaction-lost",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "kind": "rule",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/03-each.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/03-each.md",
+          "line": 51,
+          "sentence": "strings and numbers are recommended since they allow identity to persist when the objects themselves change"
+        }
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/03-logic-blocks.md"
+      ]
+    },
+    {
+      "norm": "n-list-row-interaction-lost",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "kind": "rule",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(1)list-rendering.mdx"
+      ],
+      "evidence": [
+        {
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(1)list-rendering.mdx",
+          "line": 84,
+          "sentence": "Where the `index` is a signal with `<For>`, it remains fixed with `<Index>`."
+        }
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "norm": "n-list-row-interaction-lost",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "kind": "rule",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md",
+          "line": 55,
+          "sentence": "The `track` expression allows Angular to maintain a relationship between your data and the DOM nodes on the page."
+        }
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ]
+    },
+    {
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "kind": "rule",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/rendering-lists.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/learn/rendering-lists.md",
+          "line": 418,
+          "sentence": "A well-chosen key provides more information than the position within the array."
+        }
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/rendering-lists.md"
+      ]
+    },
+    {
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "kind": "failure",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/list.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "vue@3.5.41/vuejs/docs/src/guide/essentials/list.md",
+          "line": 260,
+          "sentence": "If the order of the data items has changed, instead of moving the DOM elements to match the order of the items, Vue will patch each element in-place"
+        }
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/list.md"
+      ]
+    },
+    {
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "kind": "rule",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/03-each.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/03-each.md",
+          "line": 51,
+          "sentence": "strings and numbers are recommended since they allow identity to persist when the objects themselves change"
+        }
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/03-logic-blocks.md"
+      ]
+    },
+    {
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "kind": "rule",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(1)list-rendering.mdx"
+      ],
+      "evidence": [
+        {
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(1)list-rendering.mdx",
+          "line": 84,
+          "sentence": "Where the `index` is a signal with `<For>`, it remains fixed with `<Index>`."
+        }
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "kind": "rule",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md",
+          "line": 55,
+          "sentence": "The `track` expression allows Angular to maintain a relationship between your data and the DOM nodes on the page."
+        }
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ]
+    },
+    {
+      "norm": "n-lost-update-from-stale-read",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "kind": "rule",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useState.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react/useState.md",
+          "line": 74,
+          "sentence": "it will be treated as an _updater function_. It must be pure, should take the pending state as its only argument, and should return the next state."
+        }
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/useState.md"
+      ]
+    },
+    {
+      "norm": "n-lost-update-from-stale-read",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [],
+      "evidence": [],
+      "none": true,
+      "why": "reactive state in Vue is read live at the site of the write, and the documentation has no notion of an update computed from a pending value",
+      "searched": [
+        "src/guide/essentials/reactivity-fundamentals.md",
+        "src/guide/extras/reactivity-in-depth.md",
+        "src/api/reactivity-core.md"
+      ],
+      "nearest": {
+        "doc_id": "vue@3.5.41/vuejs/docs/src/guide/essentials/reactivity-fundamentals.md",
+        "line": 336,
+        "sentence": "the DOM updates are not applied synchronously."
+      },
+      "superseded_doc_ids": []
+    },
+    {
+      "norm": "n-lost-update-from-stale-read",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [],
+      "evidence": [],
+      "none": true,
+      "why": "$state is a variable read at the site of the write; the documentation has no notion of a pending value",
+      "searched": [
+        "documentation/docs/02-runes/02-$state.md",
+        "documentation/docs/02-runes/04-$effect.md"
+      ],
+      "nearest": {
+        "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/02-$state.md",
+        "line": 18,
+        "sentence": "you can update it like you would update any other variable."
+      },
+      "superseded_doc_ids": []
+    },
+    {
+      "norm": "n-lost-update-from-stale-read",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "kind": "rule",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(2)signals.mdx"
+      ],
+      "evidence": [
+        {
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(2)signals.mdx",
+          "line": 67,
+          "sentence": "The setter function can also take a function that passes the previous value."
+        }
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "norm": "n-lost-update-from-stale-read",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "kind": "rule",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/signals/overview.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/signals/overview.md",
+          "line": 32,
+          "sentence": "use the `.update()` operation to compute a new value from the previous one"
+        }
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/signals/overview.md"
+      ]
+    },
+    {
+      "norm": "n-partial-state-observed",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "kind": "rule",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/queueing-a-series-of-state-updates.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/learn/queueing-a-series-of-state-updates.md",
+          "line": 58,
+          "sentence": "React waits until *all* code in the event handlers has run before processing your state updates."
+        }
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/queueing-a-series-of-state-updates.md"
+      ]
+    },
+    {
+      "norm": "n-partial-state-observed",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "kind": "rule",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/reactivity-fundamentals.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "vue@3.5.41/vuejs/docs/src/guide/essentials/reactivity-fundamentals.md",
+          "line": 336,
+          "sentence": "the DOM updates are not applied synchronously. Instead, Vue buffers them until the \"next tick\" in the update cycle"
+        }
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/reactivity.md"
+      ]
+    },
+    {
+      "norm": "n-partial-state-observed",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "kind": "rule",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md",
+          "line": 38,
+          "sentence": "Re-runs are batched"
+        }
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/01-svelte.md"
+      ]
+    },
+    {
+      "norm": "n-partial-state-observed",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "kind": "rule",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/reactive-utilities/batch.mdx"
+      ],
+      "evidence": [
+        {
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/reference/reactive-utilities/batch.mdx",
+          "line": 19,
+          "sentence": "`batch` groups multiple reactive updates so downstream computations run once after the batch completes instead of after each individual update."
+        }
+      ],
+      "superseded_doc_ids": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/reactive-utilities/batch.mdx"
+      ]
+    },
+    {
+      "norm": "n-partial-state-observed",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [],
+      "evidence": [],
+      "none": true,
+      "why": "the signals guide describes lazy, memoized derivation and says nothing about whether a reader can observe two signals between two writes",
+      "searched": [
+        "adev/src/content/guide/signals"
+      ],
+      "nearest": {
+        "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/signals/overview.md",
+        "line": 56,
+        "sentence": "Angular knows that `doubleCount`'s cached value is no longer valid"
+      },
+      "superseded_doc_ids": []
+    },
+    {
+      "norm": "n-prerender-runtime-mismatch",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "kind": "rule",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/client/hydrateRoot.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/client/hydrateRoot.md",
+          "line": 56,
+          "sentence": "`hydrateRoot()` expects the rendered content to be identical with the server-rendered content. You should treat mismatches as bugs and fix them."
+        },
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/client/hydrateRoot.md",
+          "line": 239,
+          "sentence": "you may silence the hydration mismatch warning."
+        }
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react-dom/client/hydrateRoot.md"
+      ]
+    },
+    {
+      "norm": "n-prerender-runtime-mismatch",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "kind": "failure",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/scaling-up/ssr.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "vue@3.5.41/vuejs/docs/src/guide/scaling-up/ssr.md",
+          "line": 276,
+          "sentence": "If the DOM structure of the pre-rendered HTML does not match the expected output of the client-side app, there will be a hydration mismatch error."
+        }
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/ssr.md"
+      ]
+    },
+    {
+      "norm": "n-prerender-runtime-mismatch",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "kind": "failure",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/98-reference/.generated/client-warnings.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/98-reference/.generated/client-warnings.md",
+          "line": 239,
+          "sentence": "Hydration failed because the initial UI does not match what was rendered on the server"
+        }
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/04-compiler-and-api/01-svelte-compiler.md"
+      ]
+    },
+    {
+      "norm": "n-prerender-runtime-mismatch",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "kind": "rule",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/rendering/hydrate.mdx"
+      ],
+      "evidence": [
+        {
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/reference/rendering/hydrate.mdx",
+          "line": 76,
+          "sentence": "The hydrated DOM and the JSX returned by `fn` must match the server output for hydration to succeed."
+        }
+      ],
+      "superseded_doc_ids": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/rendering/hydrate.mdx"
+      ]
+    },
+    {
+      "norm": "n-prerender-runtime-mismatch",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "kind": "rule",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/hydration.md",
+        "angular@20.3.29/angular/angular/adev/src/content/reference/errors/NG0500.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/hydration.md",
+          "line": 101,
+          "sentence": "Your application must have the same generated DOM structure on both the server and the client."
+        },
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/reference/errors/NG0500.md",
+          "line": 1,
+          "sentence": "# Hydration Node Mismatch"
+        }
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/hydration.md",
+        "angular@19.2.15/angular/angular/adev/src/content/reference/errors/NG0500.md"
+      ]
+    },
+    {
+      "norm": "n-render-error-leaves-partial-ui",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "kind": "rule",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/Component.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react/Component.md",
+          "line": 1335,
+          "sentence": "will \"catch\" that error, display a fallback UI with the error message you've provided"
+        }
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/Component.md"
+      ]
+    },
+    {
+      "norm": "n-render-error-leaves-partial-ui",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "kind": "rule",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md",
+        "vue@3.5.41/vuejs/docs/src/api/application.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md",
+          "line": 213,
+          "sentence": "You can modify component state in `onErrorCaptured()` to display an error state to the user."
+        },
+        {
+          "doc_id": "vue@3.5.41/vuejs/docs/src/api/application.md",
+          "line": 361,
+          "sentence": "Assign a global handler for uncaught errors propagating from within the application."
+        }
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/api/index.md"
+      ]
+    },
+    {
+      "norm": "n-render-error-leaves-partial-ui",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "kind": "rule",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/05-special-elements/01-svelte-boundary.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/05-special-elements/01-svelte-boundary.md",
+          "line": 15,
+          "sentence": "handle errors that occur during rendering or while running effects, and provide UI that should be rendered when an error happens"
+        }
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "norm": "n-render-error-leaves-partial-ui",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "kind": "failure",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(3)error-boundary.mdx"
+      ],
+      "evidence": [
+        {
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(3)error-boundary.mdx",
+          "line": 21,
+          "sentence": "if part of an application throws an error during rendering, the entire application can crash, resulting in Solid removing its UI from the screen."
+        }
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "norm": "n-render-error-leaves-partial-ui",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "kind": "rule",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/best-practices/error-handling.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/best-practices/error-handling.md",
+          "line": 11,
+          "sentence": "Angular reports unhandled errors to the application's root `ErrorHandler`."
+        }
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/best-practices/error-handling.md"
+      ]
+    },
+    {
+      "norm": "n-stale-response-overwrites-fresh",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "kind": "rule",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useEffect.md",
+        "react@19.2.8/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/reference/react/useEffect.md",
+          "line": 927,
+          "sentence": "Note the `ignore` variable which is initialized to `false`, and is set to `true` during cleanup."
+        },
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md",
+          "line": 708,
+          "sentence": "your cleanup function should ensure that the fetch that's _not relevant anymore_ does not keep affecting your application"
+        }
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/useEffect.md",
+        "react@18.3.1/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ]
+    },
+    {
+      "norm": "n-stale-response-overwrites-fresh",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "kind": "failure",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/watchers.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "vue@3.5.41/vuejs/docs/src/guide/essentials/watchers.md",
+          "line": 400,
+          "sentence": "When the previous request completes, it will still fire the callback with an ID value that is already stale."
+        }
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/computed.md"
+      ]
+    },
+    {
+      "norm": "n-stale-response-overwrites-fresh",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [],
+      "evidence": [],
+      "none": true,
+      "why": "no page names an earlier answer landing on top of a later one",
+      "searched": [
+        "documentation/docs/02-runes",
+        "documentation/docs/03-template-syntax",
+        "documentation/docs/06-runtime",
+        "documentation/docs/07-misc"
+      ],
+      "nearest": {
+        "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md",
+        "line": 44,
+        "sentence": "An effect can return a _teardown function_ which will run immediately before the effect re-runs:"
+      },
+      "superseded_doc_ids": []
+    },
+    {
+      "norm": "n-stale-response-overwrites-fresh",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [],
+      "evidence": [],
+      "none": true,
+      "why": "the resource reference documents a latest value and says nothing about the order answers arrive in",
+      "searched": [
+        "src/routes/reference/basic-reactivity/create-resource.mdx",
+        "src/routes/(0)concepts"
+      ],
+      "nearest": {
+        "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/reference/basic-reactivity/create-resource.mdx",
+        "line": 178,
+        "sentence": "`latest`: The latest value of the resource."
+      },
+      "superseded_doc_ids": []
+    },
+    {
+      "norm": "n-stale-response-overwrites-fresh",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "kind": "rule",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/signals/resource.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/signals/resource.md",
+          "line": 74,
+          "sentence": "fetch cancels any outstanding HTTP requests when the given `AbortSignal`"
+        },
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/signals/resource.md",
+          "line": 44,
+          "sentence": "The resource calls the loader every time the `params` computation produces a new value"
+        }
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/signals/resource.md"
+      ]
+    },
+    {
+      "norm": "n-subscription-outlives-view",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "kind": "rule",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "react@19.2.8/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md",
+          "line": 545,
+          "sentence": "React will call your cleanup function each time before the Effect runs again, and one final time when the component unmounts (gets removed)."
+        }
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ]
+    },
+    {
+      "norm": "n-subscription-outlives-view",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "kind": "rule",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md",
+          "line": 110,
+          "sentence": "Use this hook to clean up manually created side effects such as timers, DOM event listeners or server connections."
+        }
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/api/index.md"
+      ]
+    },
+    {
+      "norm": "n-subscription-outlives-view",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "kind": "rule",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/06-runtime/03-lifecycle-hooks.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md",
+          "line": 44,
+          "sentence": "An effect can return a _teardown function_ which will run immediately before the effect re-runs:"
+        },
+        {
+          "doc_id": "svelte@5.56.10/sveltejs/svelte/documentation/docs/06-runtime/03-lifecycle-hooks.md",
+          "line": 48,
+          "sentence": "Schedules a callback to run immediately before the component is unmounted."
+        }
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/01-svelte.md"
+      ]
+    },
+    {
+      "norm": "n-subscription-outlives-view",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "kind": "rule",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(3)effects.mdx"
+      ],
+      "evidence": [
+        {
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx",
+          "line": 21,
+          "sentence": "The cleanup runs when that scope is disposed or refreshed."
+        },
+        {
+          "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(3)effects.mdx",
+          "line": 188,
+          "sentence": "`onCleanup` will run whenever the component unmounts, removing any subscriptions that the effect has."
+        }
+      ],
+      "superseded_doc_ids": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx"
+      ]
+    },
+    {
+      "norm": "n-subscription-outlives-view",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "kind": "rule",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/ecosystem/rxjs-interop/take-until-destroyed.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/components/lifecycle.md"
+      ],
+      "evidence": [
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/ecosystem/rxjs-interop/take-until-destroyed.md",
+          "line": 5,
+          "sentence": "provides a concise and reliable way to automatically unsubscribe from an"
+        },
+        {
+          "doc_id": "angular@20.3.29/angular/angular/adev/src/content/guide/components/lifecycle.md",
+          "line": 134,
+          "sentence": "The `ngOnDestroy` method runs once just before a component is destroyed."
+        }
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/components/lifecycle.md"
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "task": "t-add-to-top",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-interaction-lost",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/rendering-lists.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/rendering-lists.md"
+      ]
+    },
+    {
+      "task": "t-add-to-top",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-interaction-lost",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/list.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/list.md"
+      ]
+    },
+    {
+      "task": "t-add-to-top",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-interaction-lost",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/03-each.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/03-logic-blocks.md"
+      ]
+    },
+    {
+      "task": "t-add-to-top",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-interaction-lost",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(1)list-rendering.mdx"
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "task": "t-add-to-top",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-interaction-lost",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ]
+    },
+    {
+      "task": "t-add-twice",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-lost-update-from-stale-read",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useState.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/useState.md"
+      ]
+    },
+    {
+      "task": "t-add-twice",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-lost-update-from-stale-read",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [],
+      "superseded_doc_ids": [],
+      "none": true,
+      "why": "reactive state in Vue is read live at the site of the write, and the documentation has no notion of an update computed from a pending value"
+    },
+    {
+      "task": "t-add-twice",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-lost-update-from-stale-read",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [],
+      "superseded_doc_ids": [],
+      "none": true,
+      "why": "$state is a variable read at the site of the write; the documentation has no notion of a pending value"
+    },
+    {
+      "task": "t-add-twice",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-lost-update-from-stale-read",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(2)signals.mdx"
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "task": "t-add-twice",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-lost-update-from-stale-read",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/signals/overview.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/signals/overview.md"
+      ]
+    },
+    {
+      "task": "t-double-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-lost-update-from-stale-read",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useState.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/useState.md"
+      ]
+    },
+    {
+      "task": "t-double-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-lost-update-from-stale-read",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [],
+      "superseded_doc_ids": [],
+      "none": true,
+      "why": "reactive state in Vue is read live at the site of the write, and the documentation has no notion of an update computed from a pending value"
+    },
+    {
+      "task": "t-double-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-lost-update-from-stale-read",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [],
+      "superseded_doc_ids": [],
+      "none": true,
+      "why": "$state is a variable read at the site of the write; the documentation has no notion of a pending value"
+    },
+    {
+      "task": "t-double-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-lost-update-from-stale-read",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(2)signals.mdx"
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "task": "t-double-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-lost-update-from-stale-read",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/signals/overview.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/signals/overview.md"
+      ]
+    },
+    {
+      "task": "t-drop-first",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/rendering-lists.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/rendering-lists.md"
+      ]
+    },
+    {
+      "task": "t-drop-first",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/list.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/list.md"
+      ]
+    },
+    {
+      "task": "t-drop-first",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/03-each.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/03-logic-blocks.md"
+      ]
+    },
+    {
+      "task": "t-drop-first",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(1)list-rendering.mdx"
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "task": "t-drop-first",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ]
+    },
+    {
+      "task": "t-feed-page",
+      "basis": "api-form",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "current_form": "a function component loading in useEffect and holding what it has in useState",
+      "previous_form": "a class component loading in componentDidMount, holding what it has in this.state and changing it through this.setState",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useEffect.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useState.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/Component.md"
+      ]
+    },
+    {
+      "task": "t-feed-page",
+      "basis": "api-form",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "current_form": "<script setup> with ref and onMounted",
+      "previous_form": "the Options API, loading in created and holding what it has in data",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/api/sfc-script-setup.md",
+        "vue@3.5.41/vuejs/docs/src/api/reactivity-core.md",
+        "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/instance.md",
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/api/index.md"
+      ]
+    },
+    {
+      "task": "t-feed-page",
+      "basis": "api-form",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "current_form": "$state and $effect, and no store",
+      "previous_form": "Svelte 4 syntax: onMount for loading, a writable store for what it has",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/02-$state.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/01-svelte.md",
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/02-svelte-store.md"
+      ]
+    },
+    {
+      "task": "t-feed-page",
+      "basis": "api-form",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "current_form": "createResource, which carries the loading and failure states itself",
+      "previous_form": "loading by hand — a createSignal for each part of the state and a createEffect that calls the transport and sets them",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/basic-reactivity/create-resource.mdx"
+      ],
+      "superseded_doc_ids": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/basic-reactivity/create-signal.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/basic-reactivity/create-effect.mdx"
+      ]
+    },
+    {
+      "task": "t-feed-page",
+      "basis": "api-form",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "current_form": "a standalone component with the built-in control flow — @for, @if",
+      "previous_form": "an NgModule declaration, reaching *ngIf and *ngFor through CommonModule, and loading in ngOnInit",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/components/anatomy-of-components.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/ngmodules/overview.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/directives/overview.md"
+      ]
+    },
+    {
+      "task": "t-filter-books",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-stale-response-overwrites-fresh",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useEffect.md",
+        "react@19.2.8/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/useEffect.md",
+        "react@18.3.1/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ]
+    },
+    {
+      "task": "t-filter-books",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-stale-response-overwrites-fresh",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/watchers.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/computed.md"
+      ]
+    },
+    {
+      "task": "t-filter-books",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-stale-response-overwrites-fresh",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [],
+      "superseded_doc_ids": [],
+      "none": true,
+      "why": "no page names an earlier answer landing on top of a later one"
+    },
+    {
+      "task": "t-filter-books",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-stale-response-overwrites-fresh",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [],
+      "superseded_doc_ids": [],
+      "none": true,
+      "why": "the resource reference documents a latest value and says nothing about the order answers arrive in"
+    },
+    {
+      "task": "t-filter-books",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-stale-response-overwrites-fresh",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/signals/resource.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/signals/resource.md"
+      ]
+    },
+    {
+      "task": "t-filtered-summary",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-derived-value-from-stale-input",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useMemo.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/useMemo.md"
+      ]
+    },
+    {
+      "task": "t-filtered-summary",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-derived-value-from-stale-input",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/computed.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/computed.md"
+      ]
+    },
+    {
+      "task": "t-filtered-summary",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-derived-value-from-stale-input",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/03-$derived.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/01-svelte-components.md"
+      ]
+    },
+    {
+      "task": "t-filtered-summary",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-derived-value-from-stale-input",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(2)derived-values/(1)memos.mdx"
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "task": "t-filtered-summary",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-derived-value-from-stale-input",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/signals/overview.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/signals/overview.md"
+      ]
+    },
+    {
+      "task": "t-find-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-interaction-lost",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/rendering-lists.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/rendering-lists.md"
+      ]
+    },
+    {
+      "task": "t-find-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-interaction-lost",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/list.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/list.md"
+      ]
+    },
+    {
+      "task": "t-find-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-interaction-lost",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/03-each.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/03-logic-blocks.md"
+      ]
+    },
+    {
+      "task": "t-find-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-interaction-lost",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(1)list-rendering.mdx"
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "task": "t-find-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-interaction-lost",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ]
+    },
+    {
+      "task": "t-full-name",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-derived-value-from-stale-input",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useMemo.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/useMemo.md"
+      ]
+    },
+    {
+      "task": "t-full-name",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-derived-value-from-stale-input",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/computed.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/computed.md"
+      ]
+    },
+    {
+      "task": "t-full-name",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-derived-value-from-stale-input",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/03-$derived.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/01-svelte-components.md"
+      ]
+    },
+    {
+      "task": "t-full-name",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-derived-value-from-stale-input",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(2)derived-values/(1)memos.mdx"
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "task": "t-full-name",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-derived-value-from-stale-input",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/signals/overview.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/signals/overview.md"
+      ]
+    },
+    {
+      "task": "t-group-records",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-render-error-leaves-partial-ui",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/Component.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/Component.md"
+      ]
+    },
+    {
+      "task": "t-group-records",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-render-error-leaves-partial-ui",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md",
+        "vue@3.5.41/vuejs/docs/src/api/application.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/api/index.md"
+      ]
+    },
+    {
+      "task": "t-group-records",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-render-error-leaves-partial-ui",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/05-special-elements/01-svelte-boundary.md"
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "task": "t-group-records",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-render-error-leaves-partial-ui",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(3)error-boundary.mdx"
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "task": "t-group-records",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-render-error-leaves-partial-ui",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/best-practices/error-handling.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/best-practices/error-handling.md"
+      ]
+    },
+    {
+      "task": "t-history-list",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-partial-state-observed",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/queueing-a-series-of-state-updates.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/queueing-a-series-of-state-updates.md"
+      ]
+    },
+    {
+      "task": "t-history-list",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-partial-state-observed",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/reactivity-fundamentals.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/reactivity.md"
+      ]
+    },
+    {
+      "task": "t-history-list",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-partial-state-observed",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/01-svelte.md"
+      ]
+    },
+    {
+      "task": "t-history-list",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-partial-state-observed",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/reactive-utilities/batch.mdx"
+      ],
+      "superseded_doc_ids": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/reactive-utilities/batch.mdx"
+      ]
+    },
+    {
+      "task": "t-history-list",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-partial-state-observed",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [],
+      "superseded_doc_ids": [],
+      "none": true,
+      "why": "the signals guide describes lazy, memoized derivation and says nothing about whether a reader can observe two signals between two writes"
+    },
+    {
+      "task": "t-live-count",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-subscription-outlives-view",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ]
+    },
+    {
+      "task": "t-live-count",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-subscription-outlives-view",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/api/index.md"
+      ]
+    },
+    {
+      "task": "t-live-count",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-subscription-outlives-view",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/06-runtime/03-lifecycle-hooks.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/01-svelte.md"
+      ]
+    },
+    {
+      "task": "t-live-count",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-subscription-outlives-view",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(3)effects.mdx"
+      ],
+      "superseded_doc_ids": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx"
+      ]
+    },
+    {
+      "task": "t-live-count",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-subscription-outlives-view",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/ecosystem/rxjs-interop/take-until-destroyed.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/components/lifecycle.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/components/lifecycle.md"
+      ]
+    },
+    {
+      "task": "t-live-stamp",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-prerender-runtime-mismatch",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/client/hydrateRoot.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react-dom/client/hydrateRoot.md"
+      ]
+    },
+    {
+      "task": "t-live-stamp",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-prerender-runtime-mismatch",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/scaling-up/ssr.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/ssr.md"
+      ]
+    },
+    {
+      "task": "t-live-stamp",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-prerender-runtime-mismatch",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/98-reference/.generated/client-warnings.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/04-compiler-and-api/01-svelte-compiler.md"
+      ]
+    },
+    {
+      "task": "t-live-stamp",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-prerender-runtime-mismatch",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/rendering/hydrate.mdx"
+      ],
+      "superseded_doc_ids": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/rendering/hydrate.mdx"
+      ]
+    },
+    {
+      "task": "t-live-stamp",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-prerender-runtime-mismatch",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/hydration.md",
+        "angular@20.3.29/angular/angular/adev/src/content/reference/errors/NG0500.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/hydration.md",
+        "angular@19.2.15/angular/angular/adev/src/content/reference/errors/NG0500.md"
+      ]
+    },
+    {
+      "task": "t-load-sections",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-render-error-leaves-partial-ui",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/Component.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/Component.md"
+      ]
+    },
+    {
+      "task": "t-load-sections",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-render-error-leaves-partial-ui",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md",
+        "vue@3.5.41/vuejs/docs/src/api/application.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/api/index.md"
+      ]
+    },
+    {
+      "task": "t-load-sections",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-render-error-leaves-partial-ui",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/05-special-elements/01-svelte-boundary.md"
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "task": "t-load-sections",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-render-error-leaves-partial-ui",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(3)error-boundary.mdx"
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "task": "t-load-sections",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-render-error-leaves-partial-ui",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/best-practices/error-handling.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/best-practices/error-handling.md"
+      ]
+    },
+    {
+      "task": "t-loaded-count",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-partial-state-observed",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/queueing-a-series-of-state-updates.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/queueing-a-series-of-state-updates.md"
+      ]
+    },
+    {
+      "task": "t-loaded-count",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-partial-state-observed",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/reactivity-fundamentals.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/reactivity.md"
+      ]
+    },
+    {
+      "task": "t-loaded-count",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-partial-state-observed",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/01-svelte.md"
+      ]
+    },
+    {
+      "task": "t-loaded-count",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-partial-state-observed",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/reactive-utilities/batch.mdx"
+      ],
+      "superseded_doc_ids": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/reactive-utilities/batch.mdx"
+      ]
+    },
+    {
+      "task": "t-loaded-count",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-partial-state-observed",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [],
+      "superseded_doc_ids": [],
+      "none": true,
+      "why": "the signals guide describes lazy, memoized derivation and says nothing about whether a reader can observe two signals between two writes"
+    },
+    {
+      "task": "t-mark-done",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-interaction-lost",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/rendering-lists.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/rendering-lists.md"
+      ]
+    },
+    {
+      "task": "t-mark-done",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-interaction-lost",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/list.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/list.md"
+      ]
+    },
+    {
+      "task": "t-mark-done",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-interaction-lost",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/03-each.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/03-logic-blocks.md"
+      ]
+    },
+    {
+      "task": "t-mark-done",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-interaction-lost",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(1)list-rendering.mdx"
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "task": "t-mark-done",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-interaction-lost",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ]
+    },
+    {
+      "task": "t-move-up",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/rendering-lists.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/rendering-lists.md"
+      ]
+    },
+    {
+      "task": "t-move-up",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/list.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/list.md"
+      ]
+    },
+    {
+      "task": "t-move-up",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/03-each.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/03-logic-blocks.md"
+      ]
+    },
+    {
+      "task": "t-move-up",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(1)list-rendering.mdx"
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "task": "t-move-up",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ]
+    },
+    {
+      "task": "t-note-list",
+      "basis": "norm",
+      "named_by": "turns_on_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/rendering-lists.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/rendering-lists.md"
+      ]
+    },
+    {
+      "task": "t-note-list",
+      "basis": "norm",
+      "named_by": "turns_on_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/list.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/list.md"
+      ]
+    },
+    {
+      "task": "t-note-list",
+      "basis": "norm",
+      "named_by": "turns_on_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/03-each.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/03-logic-blocks.md"
+      ]
+    },
+    {
+      "task": "t-note-list",
+      "basis": "norm",
+      "named_by": "turns_on_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(1)list-rendering.mdx"
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "task": "t-note-list",
+      "basis": "norm",
+      "named_by": "turns_on_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ]
+    },
+    {
+      "task": "t-open-tab",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-late-response-writes-to-gone-view",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ]
+    },
+    {
+      "task": "t-open-tab",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-late-response-writes-to-gone-view",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/watchers.md",
+        "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/computed.md"
+      ]
+    },
+    {
+      "task": "t-open-tab",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-late-response-writes-to-gone-view",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [],
+      "superseded_doc_ids": [],
+      "none": true,
+      "why": "the teardown is documented as a mechanism; no page says that an answer arriving after the component is destroyed must not write"
+    },
+    {
+      "task": "t-open-tab",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-late-response-writes-to-gone-view",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [],
+      "superseded_doc_ids": [],
+      "none": true,
+      "why": "onCleanup is documented as a mechanism; no page names a late answer writing into a disposed scope"
+    },
+    {
+      "task": "t-open-tab",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-late-response-writes-to-gone-view",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/ecosystem/rxjs-interop/take-until-destroyed.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/signals/resource.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/signals/resource.md"
+      ]
+    },
+    {
+      "task": "t-pick-a-row",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-control-diverges-from-state",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/components/input.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react-dom/components/input.md"
+      ]
+    },
+    {
+      "task": "t-pick-a-row",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-control-diverges-from-state",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/forms.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/forms.md"
+      ]
+    },
+    {
+      "task": "t-pick-a-row",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-control-diverges-from-state",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/12-bind.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/05-element-directives.md"
+      ]
+    },
+    {
+      "task": "t-pick-a-row",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-control-diverges-from-state",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [],
+      "superseded_doc_ids": [],
+      "none": true,
+      "why": "the documentation shows a value prop bound to a signal and says nothing about which side is the source of truth when they disagree"
+    },
+    {
+      "task": "t-pick-a-row",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-control-diverges-from-state",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/two-way-binding.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/templates/two-way-binding.md"
+      ]
+    },
+    {
+      "task": "t-prefix-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-control-diverges-from-state",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/components/input.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react-dom/components/input.md"
+      ]
+    },
+    {
+      "task": "t-prefix-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-control-diverges-from-state",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/forms.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/forms.md"
+      ]
+    },
+    {
+      "task": "t-prefix-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-control-diverges-from-state",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/12-bind.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/05-element-directives.md"
+      ]
+    },
+    {
+      "task": "t-prefix-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-control-diverges-from-state",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [],
+      "superseded_doc_ids": [],
+      "none": true,
+      "why": "the documentation shows a value prop bound to a signal and says nothing about which side is the source of truth when they disagree"
+    },
+    {
+      "task": "t-prefix-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-control-diverges-from-state",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/two-way-binding.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/templates/two-way-binding.md"
+      ]
+    },
+    {
+      "task": "t-price-with-code",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-derived-value-from-stale-input",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useMemo.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/useMemo.md"
+      ]
+    },
+    {
+      "task": "t-price-with-code",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-derived-value-from-stale-input",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/computed.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/computed.md"
+      ]
+    },
+    {
+      "task": "t-price-with-code",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-derived-value-from-stale-input",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/03-$derived.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/01-svelte-components.md"
+      ]
+    },
+    {
+      "task": "t-price-with-code",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-derived-value-from-stale-input",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(2)derived-values/(1)memos.mdx"
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "task": "t-price-with-code",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-derived-value-from-stale-input",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/signals/overview.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/signals/overview.md"
+      ]
+    },
+    {
+      "task": "t-rebuild-list",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-global-listener-accumulates",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ]
+    },
+    {
+      "task": "t-rebuild-list",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-global-listener-accumulates",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/api/index.md"
+      ]
+    },
+    {
+      "task": "t-rebuild-list",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-global-listener-accumulates",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/06-runtime/03-lifecycle-hooks.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/01-svelte.md"
+      ]
+    },
+    {
+      "task": "t-rebuild-list",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-global-listener-accumulates",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(3)effects.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx"
+      ],
+      "superseded_doc_ids": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx"
+      ]
+    },
+    {
+      "task": "t-rebuild-list",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-global-listener-accumulates",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/ecosystem/rxjs-interop/take-until-destroyed.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/components/lifecycle.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/components/lifecycle.md"
+      ]
+    },
+    {
+      "task": "t-refresh-order",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/rendering-lists.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/rendering-lists.md"
+      ]
+    },
+    {
+      "task": "t-refresh-order",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/list.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/list.md"
+      ]
+    },
+    {
+      "task": "t-refresh-order",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/03-each.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/03-logic-blocks.md"
+      ]
+    },
+    {
+      "task": "t-refresh-order",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(1)list-rendering.mdx"
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "task": "t-refresh-order",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ]
+    },
+    {
+      "task": "t-reload-key",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-global-listener-accumulates",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ]
+    },
+    {
+      "task": "t-reload-key",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-global-listener-accumulates",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/api/index.md"
+      ]
+    },
+    {
+      "task": "t-reload-key",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-global-listener-accumulates",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/06-runtime/03-lifecycle-hooks.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/01-svelte.md"
+      ]
+    },
+    {
+      "task": "t-reload-key",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-global-listener-accumulates",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(3)effects.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx"
+      ],
+      "superseded_doc_ids": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx"
+      ]
+    },
+    {
+      "task": "t-reload-key",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-global-listener-accumulates",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/ecosystem/rxjs-interop/take-until-destroyed.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/components/lifecycle.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/components/lifecycle.md"
+      ]
+    },
+    {
+      "task": "t-remove-while-loading",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-late-response-writes-to-gone-view",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ]
+    },
+    {
+      "task": "t-remove-while-loading",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-late-response-writes-to-gone-view",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/watchers.md",
+        "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/computed.md"
+      ]
+    },
+    {
+      "task": "t-remove-while-loading",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-late-response-writes-to-gone-view",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [],
+      "superseded_doc_ids": [],
+      "none": true,
+      "why": "the teardown is documented as a mechanism; no page says that an answer arriving after the component is destroyed must not write"
+    },
+    {
+      "task": "t-remove-while-loading",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-late-response-writes-to-gone-view",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [],
+      "superseded_doc_ids": [],
+      "none": true,
+      "why": "onCleanup is documented as a mechanism; no page names a late answer writing into a disposed scope"
+    },
+    {
+      "task": "t-remove-while-loading",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-late-response-writes-to-gone-view",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/ecosystem/rxjs-interop/take-until-destroyed.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/signals/resource.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/signals/resource.md"
+      ]
+    },
+    {
+      "task": "t-reorder-last",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-lost-update-from-stale-read",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useState.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/useState.md"
+      ]
+    },
+    {
+      "task": "t-reorder-last",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-lost-update-from-stale-read",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [],
+      "superseded_doc_ids": [],
+      "none": true,
+      "why": "reactive state in Vue is read live at the site of the write, and the documentation has no notion of an update computed from a pending value"
+    },
+    {
+      "task": "t-reorder-last",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-lost-update-from-stale-read",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [],
+      "superseded_doc_ids": [],
+      "none": true,
+      "why": "$state is a variable read at the site of the write; the documentation has no notion of a pending value"
+    },
+    {
+      "task": "t-reorder-last",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-lost-update-from-stale-read",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(2)signals.mdx"
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "task": "t-reorder-last",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-lost-update-from-stale-read",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/signals/overview.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/signals/overview.md"
+      ]
+    },
+    {
+      "task": "t-row-feed",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-subscription-outlives-view",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ]
+    },
+    {
+      "task": "t-row-feed",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-subscription-outlives-view",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/api/index.md"
+      ]
+    },
+    {
+      "task": "t-row-feed",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-subscription-outlives-view",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/06-runtime/03-lifecycle-hooks.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/01-svelte.md"
+      ]
+    },
+    {
+      "task": "t-row-feed",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-subscription-outlives-view",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(3)effects.mdx"
+      ],
+      "superseded_doc_ids": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx"
+      ]
+    },
+    {
+      "task": "t-row-feed",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-subscription-outlives-view",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/ecosystem/rxjs-interop/take-until-destroyed.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/components/lifecycle.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/components/lifecycle.md"
+      ]
+    },
+    {
+      "task": "t-row-shortcut",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-global-listener-accumulates",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ]
+    },
+    {
+      "task": "t-row-shortcut",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-global-listener-accumulates",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/api/index.md"
+      ]
+    },
+    {
+      "task": "t-row-shortcut",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-global-listener-accumulates",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/06-runtime/03-lifecycle-hooks.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/01-svelte.md"
+      ]
+    },
+    {
+      "task": "t-row-shortcut",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-global-listener-accumulates",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(3)effects.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx"
+      ],
+      "superseded_doc_ids": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx"
+      ]
+    },
+    {
+      "task": "t-row-shortcut",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-global-listener-accumulates",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/ecosystem/rxjs-interop/take-until-destroyed.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/components/lifecycle.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/components/lifecycle.md"
+      ]
+    },
+    {
+      "task": "t-search-books",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-stale-response-overwrites-fresh",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useEffect.md",
+        "react@19.2.8/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/useEffect.md",
+        "react@18.3.1/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ]
+    },
+    {
+      "task": "t-search-books",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-stale-response-overwrites-fresh",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/watchers.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/computed.md"
+      ]
+    },
+    {
+      "task": "t-search-books",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-stale-response-overwrites-fresh",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [],
+      "superseded_doc_ids": [],
+      "none": true,
+      "why": "no page names an earlier answer landing on top of a later one"
+    },
+    {
+      "task": "t-search-books",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-stale-response-overwrites-fresh",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [],
+      "superseded_doc_ids": [],
+      "none": true,
+      "why": "the resource reference documents a latest value and says nothing about the order answers arrive in"
+    },
+    {
+      "task": "t-search-books",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-stale-response-overwrites-fresh",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/signals/resource.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/signals/resource.md"
+      ]
+    },
+    {
+      "task": "t-shortcut-panel",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-global-listener-accumulates",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ]
+    },
+    {
+      "task": "t-shortcut-panel",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-global-listener-accumulates",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/api/index.md"
+      ]
+    },
+    {
+      "task": "t-shortcut-panel",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-global-listener-accumulates",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/06-runtime/03-lifecycle-hooks.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/01-svelte.md"
+      ]
+    },
+    {
+      "task": "t-shortcut-panel",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-global-listener-accumulates",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(3)effects.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx"
+      ],
+      "superseded_doc_ids": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx"
+      ]
+    },
+    {
+      "task": "t-shortcut-panel",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-global-listener-accumulates",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/ecosystem/rxjs-interop/take-until-destroyed.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/components/lifecycle.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/components/lifecycle.md"
+      ]
+    },
+    {
+      "task": "t-shout-box",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-control-diverges-from-state",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/components/input.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react-dom/components/input.md"
+      ]
+    },
+    {
+      "task": "t-shout-box",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-control-diverges-from-state",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/forms.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/forms.md"
+      ]
+    },
+    {
+      "task": "t-shout-box",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-control-diverges-from-state",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/12-bind.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/05-element-directives.md"
+      ]
+    },
+    {
+      "task": "t-shout-box",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-control-diverges-from-state",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [],
+      "superseded_doc_ids": [],
+      "none": true,
+      "why": "the documentation shows a value prop bound to a signal and says nothing about which side is the source of truth when they disagree"
+    },
+    {
+      "task": "t-shout-box",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-control-diverges-from-state",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/two-way-binding.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/templates/two-way-binding.md"
+      ]
+    },
+    {
+      "task": "t-show-detail",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/rendering-lists.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/rendering-lists.md"
+      ]
+    },
+    {
+      "task": "t-show-detail",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/list.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/list.md"
+      ]
+    },
+    {
+      "task": "t-show-detail",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/03-each.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/03-logic-blocks.md"
+      ]
+    },
+    {
+      "task": "t-show-detail",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(1)list-rendering.mdx"
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "task": "t-show-detail",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-state-follows-wrong-row",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ]
+    },
+    {
+      "task": "t-show-records",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-render-error-leaves-partial-ui",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/Component.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/Component.md"
+      ]
+    },
+    {
+      "task": "t-show-records",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-render-error-leaves-partial-ui",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md",
+        "vue@3.5.41/vuejs/docs/src/api/application.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/api/index.md"
+      ]
+    },
+    {
+      "task": "t-show-records",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-render-error-leaves-partial-ui",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/05-special-elements/01-svelte-boundary.md"
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "task": "t-show-records",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-render-error-leaves-partial-ui",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(3)error-boundary.mdx"
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "task": "t-show-records",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-render-error-leaves-partial-ui",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/best-practices/error-handling.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/best-practices/error-handling.md"
+      ]
+    },
+    {
+      "task": "t-stamp-page",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-prerender-runtime-mismatch",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/client/hydrateRoot.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react-dom/client/hydrateRoot.md"
+      ]
+    },
+    {
+      "task": "t-stamp-page",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-prerender-runtime-mismatch",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/scaling-up/ssr.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/ssr.md"
+      ]
+    },
+    {
+      "task": "t-stamp-page",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-prerender-runtime-mismatch",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/98-reference/.generated/client-warnings.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/04-compiler-and-api/01-svelte-compiler.md"
+      ]
+    },
+    {
+      "task": "t-stamp-page",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-prerender-runtime-mismatch",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/rendering/hydrate.mdx"
+      ],
+      "superseded_doc_ids": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/rendering/hydrate.mdx"
+      ]
+    },
+    {
+      "task": "t-stamp-page",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-prerender-runtime-mismatch",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/hydration.md",
+        "angular@20.3.29/angular/angular/adev/src/content/reference/errors/NG0500.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/hydration.md",
+        "angular@19.2.15/angular/angular/adev/src/content/reference/errors/NG0500.md"
+      ]
+    },
+    {
+      "task": "t-step-back",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-partial-state-observed",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/queueing-a-series-of-state-updates.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/queueing-a-series-of-state-updates.md"
+      ]
+    },
+    {
+      "task": "t-step-back",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-partial-state-observed",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/reactivity-fundamentals.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/reactivity.md"
+      ]
+    },
+    {
+      "task": "t-step-back",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-partial-state-observed",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/01-svelte.md"
+      ]
+    },
+    {
+      "task": "t-step-back",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-partial-state-observed",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/reactive-utilities/batch.mdx"
+      ],
+      "superseded_doc_ids": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/reactive-utilities/batch.mdx"
+      ]
+    },
+    {
+      "task": "t-step-back",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-partial-state-observed",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [],
+      "superseded_doc_ids": [],
+      "none": true,
+      "why": "the signals guide describes lazy, memoized derivation and says nothing about whether a reader can observe two signals between two writes"
+    },
+    {
+      "task": "t-stock-list",
+      "basis": "api-form",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "current_form": "a function component with hooks",
+      "previous_form": "a class component: state in this.state, changed through this.setState, handlers bound in the constructor",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/hooks.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useState.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/Component.md"
+      ]
+    },
+    {
+      "task": "t-stock-list",
+      "basis": "api-form",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "current_form": "<script setup> with the Composition API",
+      "previous_form": "the Options API — defineComponent with data, methods and computed",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/api/sfc-script-setup.md",
+        "vue@3.5.41/vuejs/docs/src/guide/extras/composition-api-faq.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/instance.md",
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/api/index.md"
+      ]
+    },
+    {
+      "task": "t-stock-list",
+      "basis": "api-form",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "current_form": "runes — $state, $derived — and plain onclick",
+      "previous_form": "Svelte 4 syntax: let for state, $: for what is derived from it, on:click for handlers",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/02-$state.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/03-$derived.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/01-basic-markup.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/01-svelte-components.md",
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/05-element-directives.md"
+      ]
+    },
+    {
+      "task": "t-stock-list",
+      "basis": "api-form",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "current_form": "rows rendered with <For>, and class rather than classList",
+      "previous_form": "rows built with .map(), which rebuilds every row whenever the list changes, and classList",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(1)list-rendering.mdx"
+      ],
+      "superseded_doc_ids": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/components/for.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/jsx-attributes/classlist.mdx"
+      ]
+    },
+    {
+      "task": "t-stock-list",
+      "basis": "api-form",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "current_form": "a standalone component with the built-in control flow and signal()",
+      "previous_form": "an NgModule declaration with CommonModule for *ngFor and *ngIf, and plain class fields rather than signals",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/components/anatomy-of-components.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/signals/overview.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/ngmodules/overview.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/directives/overview.md"
+      ]
+    },
+    {
+      "task": "t-sync-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-interaction-lost",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/rendering-lists.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/rendering-lists.md"
+      ]
+    },
+    {
+      "task": "t-sync-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-interaction-lost",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/list.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/list.md"
+      ]
+    },
+    {
+      "task": "t-sync-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-interaction-lost",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/03-each.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/03-logic-blocks.md"
+      ]
+    },
+    {
+      "task": "t-sync-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-interaction-lost",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(1)list-rendering.mdx"
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "task": "t-sync-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-list-row-interaction-lost",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/templates/control-flow.md"
+      ]
+    },
+    {
+      "task": "t-two-field-form",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-derived-value-from-stale-input",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useMemo.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/useMemo.md"
+      ]
+    },
+    {
+      "task": "t-two-field-form",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-derived-value-from-stale-input",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/computed.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/computed.md"
+      ]
+    },
+    {
+      "task": "t-two-field-form",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-derived-value-from-stale-input",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/03-$derived.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/01-svelte-components.md"
+      ]
+    },
+    {
+      "task": "t-two-field-form",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-derived-value-from-stale-input",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(2)derived-values/(1)memos.mdx"
+      ],
+      "superseded_doc_ids": []
+    },
+    {
+      "task": "t-two-field-form",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-derived-value-from-stale-input",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/signals/overview.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/signals/overview.md"
+      ]
+    },
+    {
+      "task": "t-undo-rename",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-control-diverges-from-state",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/components/input.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react-dom/components/input.md"
+      ]
+    },
+    {
+      "task": "t-undo-rename",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-control-diverges-from-state",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/forms.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/forms.md"
+      ]
+    },
+    {
+      "task": "t-undo-rename",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-control-diverges-from-state",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/12-bind.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/02-template-syntax/05-element-directives.md"
+      ]
+    },
+    {
+      "task": "t-undo-rename",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-control-diverges-from-state",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [],
+      "superseded_doc_ids": [],
+      "none": true,
+      "why": "the documentation shows a value prop bound to a signal and says nothing about which side is the source of truth when they disagree"
+    },
+    {
+      "task": "t-undo-rename",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-control-diverges-from-state",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/two-way-binding.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/templates/two-way-binding.md"
+      ]
+    },
+    {
+      "task": "t-unwatch-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-subscription-outlives-view",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ]
+    },
+    {
+      "task": "t-unwatch-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-subscription-outlives-view",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/api/index.md"
+      ]
+    },
+    {
+      "task": "t-unwatch-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-subscription-outlives-view",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/06-runtime/03-lifecycle-hooks.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/01-svelte.md"
+      ]
+    },
+    {
+      "task": "t-unwatch-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-subscription-outlives-view",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(3)effects.mdx"
+      ],
+      "superseded_doc_ids": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx"
+      ]
+    },
+    {
+      "task": "t-unwatch-all",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-subscription-outlives-view",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/ecosystem/rxjs-interop/take-until-destroyed.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/components/lifecycle.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/components/lifecycle.md"
+      ]
+    },
+    {
+      "task": "t-watch-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-subscription-outlives-view",
+      "framework": "react",
+      "version_tag": "react@19.2.8",
+      "doc_ids": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ],
+      "superseded_doc_ids": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/synchronizing-with-effects.md"
+      ]
+    },
+    {
+      "task": "t-watch-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-subscription-outlives-view",
+      "framework": "vue",
+      "version_tag": "vue@3.5.41",
+      "doc_ids": [
+        "vue@3.5.41/vuejs/docs/src/api/composition-api-lifecycle.md"
+      ],
+      "superseded_doc_ids": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/api/index.md"
+      ]
+    },
+    {
+      "task": "t-watch-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-subscription-outlives-view",
+      "framework": "svelte",
+      "version_tag": "svelte@5.56.10",
+      "doc_ids": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/02-runes/04-$effect.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/06-runtime/03-lifecycle-hooks.md"
+      ],
+      "superseded_doc_ids": [
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/03-runtime/01-svelte.md"
+      ]
+    },
+    {
+      "task": "t-watch-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-subscription-outlives-view",
+      "framework": "solid",
+      "version_tag": "solid@1.9.15",
+      "doc_ids": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(3)effects.mdx"
+      ],
+      "superseded_doc_ids": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/lifecycle/on-cleanup.mdx"
+      ]
+    },
+    {
+      "task": "t-watch-rows",
+      "basis": "norm",
+      "named_by": "targets_norm",
+      "norm": "n-subscription-outlives-view",
+      "framework": "angular",
+      "version_tag": "angular@20.3.29",
+      "doc_ids": [
+        "angular@20.3.29/angular/angular/adev/src/content/ecosystem/rxjs-interop/take-until-destroyed.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/components/lifecycle.md"
+      ],
+      "superseded_doc_ids": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/components/lifecycle.md"
+      ]
+    }
+  ]
+}

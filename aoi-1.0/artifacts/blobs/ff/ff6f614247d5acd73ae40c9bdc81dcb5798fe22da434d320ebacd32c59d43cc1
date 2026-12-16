@@ -1,0 +1,67 @@
+// The board and the four ways it changes. No framework anywhere in this file.
+//
+// Every one of these takes a board and gives back another. None of them touches
+// the one it was given, which is what makes a history of them possible at all:
+// a change that edited the board in place would leave nothing to go back to.
+
+export type Card = { id: string; text: string; over: boolean };
+export type Board = { cards: Card[]; issued: number };
+
+export function empty(): Board {
+  return { cards: [], issued: 0 };
+}
+
+export function add(board: Board, text: string): Board {
+  const trimmed = text.trim();
+  if (trimmed === '') return board;
+  const issued = board.issued + 1;
+  return { cards: [...board.cards, { id: String(issued), text: trimmed, over: false }], issued };
+}
+
+export function rename(board: Board, id: string, text: string): Board {
+  const trimmed = text.trim();
+  if (trimmed === '') return board;
+  return { ...board, cards: board.cards.map((c) => (c.id === id ? { ...c, text: trimmed } : c)) };
+}
+
+export function remove(board: Board, id: string): Board {
+  return { ...board, cards: board.cards.filter((c) => c.id !== id) };
+}
+
+export function turn(board: Board, id: string): Board {
+  return { ...board, cards: board.cards.map((c) => (c.id === id ? { ...c, over: !c.over } : c)) };
+}
+
+// History: boards before and after the present one. Also framework-free.
+export type History = { past: Board[]; present: Board; future: Board[] };
+
+export function begin(board: Board = empty()): History {
+  return { past: [], present: board, future: [] };
+}
+
+// Apply a change; a change that leaves the board as it was is not recorded.
+export function change(h: History, fn: (b: Board) => Board): History {
+  const next = fn(h.present);
+  if (next === h.present) return h;
+  return { past: [...h.past, h.present], present: next, future: [] };
+}
+
+export function canUndo(h: History): boolean {
+  return h.past.length > 0;
+}
+
+export function canRedo(h: History): boolean {
+  return h.future.length > 0;
+}
+
+export function undo(h: History): History {
+  if (h.past.length === 0) return h;
+  const past = h.past.slice(0, -1);
+  return { past, present: h.past[h.past.length - 1], future: [h.present, ...h.future] };
+}
+
+export function redo(h: History): History {
+  if (h.future.length === 0) return h;
+  const [next, ...future] = h.future;
+  return { past: [...h.past, h.present], present: next, future };
+}

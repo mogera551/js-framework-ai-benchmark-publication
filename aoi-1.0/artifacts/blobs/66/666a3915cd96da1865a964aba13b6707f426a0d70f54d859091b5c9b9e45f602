@@ -1,0 +1,7 @@
+import { TallyBoard } from './TallyBoard'
+
+function App() {
+  return <TallyBoard />
+}
+
+export default App

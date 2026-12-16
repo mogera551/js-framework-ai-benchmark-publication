@@ -1,0 +1,48 @@
+<script lang="ts">
+  import { loadItems, type Item } from './api';
+
+  let open = $state(false);
+  let asked = $state(0);
+  let status = $state<'idle' | 'loading' | 'ready'>('idle');
+  let rows = $state<Item[]>([]);
+  let latest = 0;
+
+  async function ask() {
+    const id = ++latest;
+    asked += 1;
+    status = 'loading';
+    const items = await loadItems();
+    if (id !== latest) return;
+    rows = items;
+    status = 'ready';
+  }
+
+  function openPanel() {
+    open = true;
+    ask();
+  }
+
+  function onkeydown(e: KeyboardEvent) {
+    if (!open) return;
+    if (e.key !== 'r' || e.ctrlKey || e.metaKey || e.altKey) return;
+    ask();
+  }
+</script>
+
+<svelte:window {onkeydown} />
+
+<div data-app>
+  <button data-open onclick={openPanel}>Open</button>
+  <span data-asked>{asked}</span>
+  <span data-state>{status}</span>
+  {#if open}
+    <div data-panel>
+      <button data-close onclick={() => (open = false)}>Close</button>
+      <ul>
+        {#each rows as row (row.id)}
+          <li data-row>{row.label}</li>
+        {/each}
+      </ul>
+    </div>
+  {/if}
+</div>

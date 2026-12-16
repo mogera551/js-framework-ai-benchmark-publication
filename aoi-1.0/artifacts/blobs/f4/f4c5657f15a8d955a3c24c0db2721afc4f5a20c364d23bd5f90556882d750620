@@ -1,0 +1,12 @@
+<div data-app>
+  <button type="button" data-reorder (click)="reverse()">Reverse</button>
+  <ul>
+    @for (row of rows(); track row.id) {
+      <li data-row [attr.data-row-id]="row.id">
+        <span data-label>{{ row.name }}</span>
+        <input data-note type="text" />
+        <button type="button" data-remove [attr.data-remove-id]="row.id" (click)="remove(row.id)">Remove</button>
+      </li>
+    }
+  </ul>
+</div>

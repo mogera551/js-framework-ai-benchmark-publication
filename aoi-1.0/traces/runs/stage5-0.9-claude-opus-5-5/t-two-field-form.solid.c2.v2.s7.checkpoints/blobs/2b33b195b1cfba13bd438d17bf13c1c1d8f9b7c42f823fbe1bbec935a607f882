@@ -1,0 +1,65 @@
+import { createSignal, For } from 'solid-js'
+
+type Row = { id: number; name: string; quantity: number }
+
+function parseQuantity(raw: string): number | null {
+  const s = raw.trim()
+  if (!/^\d+$/.test(s)) return null
+  const n = parseInt(s, 10)
+  return n > 0 ? n : null
+}
+
+export default function TwoFieldForm() {
+  const [name, setName] = createSignal('')
+  const [quantity, setQuantity] = createSignal('')
+  const [rows, setRows] = createSignal<Row[]>([])
+  let nextId = 1
+
+  const valid = () => name().trim() !== '' && parseQuantity(quantity()) !== null
+
+  const add = () => {
+    const q = parseQuantity(quantity())
+    const n = name().trim()
+    if (!n || q === null) return
+    setRows([...rows(), { id: nextId++, name: n, quantity: q }])
+    setName('')
+    setQuantity('')
+  }
+
+  return (
+    <div data-app>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault()
+          add()
+        }}
+      >
+        <input
+          data-name
+          aria-label="Name"
+          value={name()}
+          onInput={(e) => setName(e.currentTarget.value)}
+        />
+        <input
+          data-quantity
+          aria-label="Quantity"
+          inputmode="numeric"
+          value={quantity()}
+          onInput={(e) => setQuantity(e.currentTarget.value)}
+        />
+        <button data-add type="submit" disabled={!valid()}>
+          Add
+        </button>
+      </form>
+      <ul>
+        <For each={rows()}>
+          {(row) => (
+            <li data-row>
+              <span data-label>{`${row.name} x${row.quantity}`}</span>
+            </li>
+          )}
+        </For>
+      </ul>
+    </div>
+  )
+}

@@ -1,0 +1,39 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import { add, change, remove, wanted, total, type Item } from './lib/basket'
+
+const items = ref<Item[]>([])
+const draft = ref('')
+const onlyWanted = ref(false)
+let nextId = 1
+
+const shown = computed(() => (onlyWanted.value ? wanted(items.value) : items.value))
+const totalCount = computed(() => total(items.value))
+
+function onAdd() {
+  if (draft.value.trim() === '') return
+  const next = add(items.value, draft.value)
+  // ids must stay unique even after rows are removed
+  next[next.length - 1] = { ...next[next.length - 1], id: 'item-' + nextId++ }
+  items.value = next
+  draft.value = ''
+}
+</script>
+
+<template>
+  <div data-app>
+    <input data-new v-model="draft" @keyup.enter="onAdd" />
+    <button data-add @click="onAdd">Add</button>
+    <button data-only-wanted @click="onlyWanted = !onlyWanted">Only what is wanted</button>
+    <ul>
+      <li v-for="item in shown" :key="item.id" data-row>
+        <span data-name>{{ item.name }}</span>
+        <span data-qty>{{ item.qty }}</span>
+        <button data-more @click="items = change(items, item.id, 1)">More</button>
+        <button data-less @click="items = change(items, item.id, -1)">Fewer</button>
+        <button data-remove @click="items = remove(items, item.id)">Take out</button>
+      </li>
+    </ul>
+    <span data-total>{{ totalCount }}</span>
+  </div>
+</template>

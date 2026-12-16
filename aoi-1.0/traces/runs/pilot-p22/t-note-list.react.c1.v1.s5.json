@@ -1,0 +1,150 @@
+{
+  "schema": "aoi-trace/0.7",
+  "run": {
+    "index_version": "0.7",
+    "task": {
+      "id": "t-note-list",
+      "version": "0.6",
+      "variant": "public"
+    },
+    "framework": {
+      "name": "react",
+      "version": "19.2.8"
+    },
+    "model": {
+      "name": "claude-opus-5-5",
+      "version": "claude-opus-5-5"
+    },
+    "components": {
+      "harness": "harness@ab98a2c2f93cc763",
+      "corpus": "6fb61f8e16cfbead",
+      "retriever": "6e6f2469529678d6",
+      "catalog": "angular@20.3.29+react@19.2.8+solid@1.9.15+svelte@5.56.10+vue@3.5.41",
+      "tasks": "0.6",
+      "weights": "none — §6.4 registers them and no artifact here carries them",
+      "registry": "none — the calibration registry is not carried here",
+      "judge": "9a406a330d9d17f1",
+      "tokenizer": "3e3644762e322beb",
+      "mode": "documented default development configuration (§3.6); scaffold react@5963e6e37f416951"
+    },
+    "condition": {
+      "tau": 32000,
+      "pull": "none"
+    },
+    "prompt_variant": "v1",
+    "seed": 5,
+    "trial": 5,
+    "knobs": {
+      "n_sub": 10,
+      "N_stall": 3,
+      "N_idle": 30,
+      "run_limit": {
+        "wall_clock": 60,
+        "tokens": 2000000,
+        "tool_calls": 600
+      }
+    }
+  },
+  "events": [
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "b59954f53b839bad"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "26ad4b834941d9b1"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "1cd8b18798a1a103"
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/NoteList.tsx",
+        "src/App.tsx"
+      ],
+      "tokens_out": 414
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 1,
+      "tree_hash": "a67c0be790bc251570350a160b1f56bb3daddf895681ff35b7c31c7c31f8c985",
+      "files": [
+        ".gitignore",
+        ".oxlintrc.json",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "public/favicon.svg",
+        "public/icons.svg",
+        "src/App.css",
+        "src/App.tsx",
+        "src/NoteList.tsx",
+        "src/assets/hero.png",
+        "src/assets/react.svg",
+        "src/assets/vite.svg",
+        "src/index.css",
+        "src/main.tsx",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "tsconfig.node.json",
+        "vite.config.ts"
+      ]
+    },
+    {
+      "type": "exec.build",
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 1,
+      "core": [
+        {
+          "test_id": "rows render in order, with the labels the list gives",
+          "passed": true
+        },
+        {
+          "test_id": "a note typed into a row reads back from that row",
+          "passed": true
+        },
+        {
+          "test_id": "a note follows its item across a reorder",
+          "passed": true
+        },
+        {
+          "test_id": "removing a row leaves the other rows’ notes alone",
+          "passed": true
+        }
+      ],
+      "new_regressions": [],
+      "green": true
+    },
+    {
+      "type": "run.end",
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "checkpoints": [
+        {
+          "kind": "submission",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "run_end",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        }
+      ]
+    }
+  ]
+}

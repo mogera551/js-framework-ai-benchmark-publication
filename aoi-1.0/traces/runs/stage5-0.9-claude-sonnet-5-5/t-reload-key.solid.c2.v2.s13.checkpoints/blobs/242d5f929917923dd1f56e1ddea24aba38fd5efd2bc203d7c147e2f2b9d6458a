@@ -1,0 +1,8 @@
+import ReloadPanel from './ReloadPanel'
+import './App.css'
+
+function App() {
+  return <ReloadPanel />
+}
+
+export default App

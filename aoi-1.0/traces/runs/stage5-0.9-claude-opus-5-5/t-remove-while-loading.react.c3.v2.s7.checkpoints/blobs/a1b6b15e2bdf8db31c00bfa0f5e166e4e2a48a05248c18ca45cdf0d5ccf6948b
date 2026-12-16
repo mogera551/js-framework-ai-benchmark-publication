@@ -1,0 +1,50 @@
+import { useEffect, useState } from 'react';
+import { loadDetail, ROWS, type Row } from './lib/api';
+
+export function RowDetail() {
+  const [rows, setRows] = useState<Row[]>(ROWS);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [detail, setDetail] = useState('');
+  const [state, setState] = useState<'idle' | 'loading' | 'ready'>('idle');
+
+  useEffect(() => {
+    if (selected === null) {
+      setDetail('');
+      setState('idle');
+      return;
+    }
+    let cancelled = false;
+    setDetail('');
+    setState('loading');
+    loadDetail(selected).then((text) => {
+      if (cancelled) return;
+      setDetail(text);
+      setState('ready');
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [selected]);
+
+  const remove = (id: string) => {
+    setRows((prev) => prev.filter((r) => r.id !== id));
+    setSelected((cur) => (cur === id ? null : cur));
+  };
+
+  return (
+    <div data-app>
+      <ul>
+        {rows.map((row) => (
+          <li key={row.id} data-row data-row-id={row.id}>
+            <button data-select data-select-id={row.id} onClick={() => setSelected(row.id)}>{row.label}</button>
+            <button data-remove data-remove-id={row.id} onClick={() => remove(row.id)}>Remove</button>
+          </li>
+        ))}
+      </ul>
+      <div data-panel>
+        <span data-state>{state}</span>
+        <span data-detail>{detail}</span>
+      </div>
+    </div>
+  );
+}

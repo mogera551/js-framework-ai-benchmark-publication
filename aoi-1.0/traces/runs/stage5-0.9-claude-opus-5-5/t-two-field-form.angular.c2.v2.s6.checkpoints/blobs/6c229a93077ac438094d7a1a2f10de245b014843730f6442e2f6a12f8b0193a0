@@ -1,0 +1,40 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+function type(el: HTMLInputElement, value: string) {
+  el.value = value;
+  el.dispatchEvent(new Event('input'));
+}
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  it('adds a row and clears fields', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const name = root.querySelector('[data-name]') as HTMLInputElement;
+    const qty = root.querySelector('[data-quantity]') as HTMLInputElement;
+    const add = root.querySelector('[data-add]') as HTMLButtonElement;
+    expect(add.disabled).toBe(true);
+    type(name, 'Apple');
+    type(qty, '0');
+    fixture.detectChanges();
+    expect(add.disabled).toBe(true);
+    type(qty, '3');
+    fixture.detectChanges();
+    expect(add.disabled).toBe(false);
+    add.click();
+    fixture.detectChanges();
+    const rows = root.querySelectorAll('[data-row]');
+    expect(rows.length).toBe(1);
+    expect(rows[0].querySelector('[data-label]')?.textContent?.trim()).toBe('Apple x3');
+    expect(name.value).toBe('');
+    expect(qty.value).toBe('');
+    expect(add.disabled).toBe(true);
+  });
+});

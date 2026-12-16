@@ -1,0 +1,40 @@
+// A memory of what has happened to a value. No framework anywhere in this file.
+//
+// The past is a stack of earlier values, the future a stack of values stepped
+// back past. Making a fresh change drops the future: it no longer follows from
+// where things now are.
+
+export type History<T> = { past: T[]; present: T; future: T[] };
+
+export function start<T>(present: T): History<T> {
+  return { past: [], present, future: [] };
+}
+
+// Record a change. A change that leaves the value as it was is no change at
+// all: it is not remembered, and it does not discard the future.
+export function record<T>(history: History<T>, next: T): History<T> {
+  if (next === history.present) return history;
+  return { past: [...history.past, history.present], present: next, future: [] };
+}
+
+export function canUndo<T>(history: History<T>): boolean {
+  return history.past.length > 0;
+}
+
+export function canRedo<T>(history: History<T>): boolean {
+  return history.future.length > 0;
+}
+
+export function undo<T>(history: History<T>): History<T> {
+  const past = history.past.slice();
+  if (past.length === 0) return history;
+  const previous = past.pop() as T;
+  return { past, present: previous, future: [history.present, ...history.future] };
+}
+
+export function redo<T>(history: History<T>): History<T> {
+  const future = history.future.slice();
+  if (future.length === 0) return history;
+  const next = future.shift() as T;
+  return { past: [...history.past, history.present], present: next, future };
+}

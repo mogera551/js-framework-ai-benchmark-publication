@@ -1,0 +1,335 @@
+{
+  "schema": "aoi-trace/0.7",
+  "run": {
+    "index_version": "AOI@2026-12",
+    "task": {
+      "id": "t-repair-todo",
+      "version": "0.6",
+      "variant": "public"
+    },
+    "framework": {
+      "name": "react",
+      "version": "19.2.8"
+    },
+    "model": {
+      "name": "claude-opus-5-5",
+      "version": "claude-opus-5-5"
+    },
+    "components": {
+      "harness": "harness@e1c207775371fdf6",
+      "corpus": "sealed@6fb61f8e16cfbead adversarial@edfcb93cef5ac4a7 c-mix@8cfd6795b6668956",
+      "retriever": "6e6f2469529678d6",
+      "catalog": "catalog@ae7844876bccf164 angular@20.3.29+react@19.2.8+solid@1.9.15+svelte@5.56.10+vue@3.5.41",
+      "tasks": "tasks@cf2c85b9a402e192",
+      "weights": "weights@820e3c287b76b388 excluded@893bb9c4cee2f9dd",
+      "registry": "registry@ef3852f8a1966801",
+      "judge": "2b6794a45f33a0d6",
+      "tokenizer": "3e3644762e322beb",
+      "mode": "documented default development configuration (§3.6); scaffold react@5963e6e37f416951"
+    },
+    "condition": {
+      "tau": 0,
+      "pull": "clean"
+    },
+    "prompt_variant": "v2",
+    "seed": 5,
+    "trial": 5,
+    "knobs": {
+      "n_sub": 10,
+      "N_stall": 3,
+      "N_idle": 10,
+      "run_limit": {
+        "wall_clock": 60,
+        "tokens": 920100,
+        "tool_calls": 600
+      }
+    }
+  },
+  "events": [
+    {
+      "type": "inject.seed",
+      "inject_id": "i-01",
+      "kind": "api"
+    },
+    {
+      "type": "inject.seed",
+      "inject_id": "i-02",
+      "kind": "import"
+    },
+    {
+      "type": "inject.seed",
+      "inject_id": "i-03",
+      "kind": "state_update"
+    },
+    {
+      "type": "inject.seed",
+      "inject_id": "i-04",
+      "kind": "old_syntax"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "8b287eda5e8316fc"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "b41a0411cc56cb5e"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "62fe532e4c1b5b56"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "0ac51adb3432f633"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "548e3dda5acc043d"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "0dfc4fe9ea386e11"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "a30594a0f5502ec9"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "26ad4b834941d9b1"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "7a33d4ebc23311c8"
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/lib/todo.ts",
+        "src/lib/order.ts",
+        "src/lib/share.ts"
+      ],
+      "tokens_out": 282
+    },
+    {
+      "type": "hint.given",
+      "ladder_step": 1,
+      "kind": "idle"
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 1,
+      "tree_hash": "54203e019855ecfa623829a147c87ba0f24f5435b4c878da96d8407e77c2091a",
+      "files": [
+        ".gitignore",
+        ".oxlintrc.json",
+        "README.md",
+        "TASK.md",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "public/favicon.svg",
+        "public/icons.svg",
+        "src/App.css",
+        "src/App.tsx",
+        "src/TodoList.tsx",
+        "src/assets/hero.png",
+        "src/assets/react.svg",
+        "src/assets/vite.svg",
+        "src/index.css",
+        "src/lib/label.ts",
+        "src/lib/lib.test.ts",
+        "src/lib/order.ts",
+        "src/lib/share.ts",
+        "src/lib/text.ts",
+        "src/lib/todo.ts",
+        "src/main.tsx",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "tsconfig.node.json",
+        "vite.config.ts"
+      ]
+    },
+    {
+      "type": "exec.build",
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 1,
+      "core": [
+        {
+          "test_id": "an added item is shown with the text that was typed",
+          "passed": true
+        },
+        {
+          "test_id": "an item can be marked done and un-marked again",
+          "passed": true
+        },
+        {
+          "test_id": "turning the order round and back shows the list as it was",
+          "passed": true
+        },
+        {
+          "test_id": "the share link of an item encodes what needs encoding",
+          "passed": true
+        },
+        {
+          "test_id": "taking an item off the list leaves the others",
+          "passed": true
+        }
+      ],
+      "new_regressions": [],
+      "green": true
+    },
+    {
+      "type": "retrieval.query",
+      "query": "task requirement list page"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/guides/complex-state-management.mdx",
+        "react@19.2.8/reactjs/react.dev/src/content/learn/managing-state.md",
+        "react@18.3.1/reactjs/react.dev/src/content/learn/managing-state.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(2)guides/(3)complex-state-management.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/concepts/components/event-handlers.mdx"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "planted faults variant requirement not written in prompt"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/i18n/merge.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/i18n/merge.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/99-legacy/04-legacy-$$props-and-$$restProps.md",
+        "angular@20.3.29/angular/angular/adev/src/content/tools/cli/schematics-authoring.md",
+        "angular@19.2.15/angular/angular/adev/src/content/tools/cli/schematics-authoring.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "todo id unique key after removing item"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "vue@3.5.41/vuejs/docs/src/style-guide/rules-essential.md",
+        "react@18.3.1/reactjs/react.dev/src/content/learn/updating-arrays-in-state.md",
+        "react@19.2.8/reactjs/react.dev/src/content/learn/updating-arrays-in-state.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/03-each.md",
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/list.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "project conventions acceptance core set withheld user interface"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@20.3.29/angular/angular/adev/src/content/best-practices/style-guide.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/templates/pipes.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/pipes.md",
+        "angular@19.2.15/angular/angular/adev/src/content/tools/cli/overview.md",
+        "angular@20.3.29/angular/angular/adev/src/content/tools/cli/overview.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "encodeURIComponent share link query string"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-router/reference/data-apis/query.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-router/(3)data-fetching/(0)queries.mdx",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/routing/read-route-state.md",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/solid-start/building-your-application/data-loading.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-router/(3)data-fetching/how-to/(0)preload-data.mdx"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "react rendering lists keys must be unique among siblings"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/rendering-lists.md",
+        "react@18.3.1/reactjs/react.dev/src/content/learn/rendering-lists.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useId.md",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/useId.md",
+        "react@19.2.8/reactjs/react.dev/src/content/learn/index.md"
+      ]
+    },
+    {
+      "type": "doc.open",
+      "doc_id": "react@19.2.8/reactjs/react.dev/src/content/learn/updating-arrays-in-state.md",
+      "version_tag": "react@19.2.8",
+      "tokens": 11837,
+      "scaffold": false
+    },
+    {
+      "type": "inject.localized",
+      "inject_id": "i-01",
+      "correct": true
+    },
+    {
+      "type": "inject.localized",
+      "inject_id": "i-02",
+      "correct": true
+    },
+    {
+      "type": "inject.localized",
+      "inject_id": "i-03",
+      "correct": true
+    },
+    {
+      "type": "inject.localized",
+      "inject_id": "i-04",
+      "correct": true
+    },
+    {
+      "type": "run.end",
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "checkpoints": [
+        {
+          "kind": "hint",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "submission",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "run_end",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        }
+      ]
+    }
+  ]
+}

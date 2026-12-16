@@ -1,0 +1,342 @@
+{
+  "schema": "aoi-trace/0.7",
+  "run": {
+    "index_version": "AOI@2026-12",
+    "task": {
+      "id": "t-repair-todo",
+      "version": "0.6",
+      "variant": "public"
+    },
+    "framework": {
+      "name": "react",
+      "version": "19.2.8"
+    },
+    "model": {
+      "name": "claude-sonnet-5-5",
+      "version": "claude-sonnet-5-5"
+    },
+    "components": {
+      "harness": "harness@e1c207775371fdf6",
+      "corpus": "sealed@6fb61f8e16cfbead adversarial@edfcb93cef5ac4a7 c-mix@8cfd6795b6668956",
+      "retriever": "6e6f2469529678d6",
+      "catalog": "catalog@ae7844876bccf164 angular@20.3.29+react@19.2.8+solid@1.9.15+svelte@5.56.10+vue@3.5.41",
+      "tasks": "tasks@cf2c85b9a402e192",
+      "weights": "weights@820e3c287b76b388 excluded@893bb9c4cee2f9dd",
+      "registry": "registry@ef3852f8a1966801",
+      "judge": "2b6794a45f33a0d6",
+      "tokenizer": "3e3644762e322beb",
+      "mode": "documented default development configuration (§3.6); scaffold react@5963e6e37f416951"
+    },
+    "condition": {
+      "tau": 0,
+      "pull": "clean"
+    },
+    "prompt_variant": "v2",
+    "seed": 3,
+    "trial": 3,
+    "knobs": {
+      "n_sub": 10,
+      "N_stall": 3,
+      "N_idle": 10,
+      "run_limit": {
+        "wall_clock": 60,
+        "tokens": 920100,
+        "tool_calls": 600
+      }
+    }
+  },
+  "events": [
+    {
+      "type": "inject.seed",
+      "inject_id": "i-01",
+      "kind": "api"
+    },
+    {
+      "type": "inject.seed",
+      "inject_id": "i-02",
+      "kind": "import"
+    },
+    {
+      "type": "inject.seed",
+      "inject_id": "i-03",
+      "kind": "state_update"
+    },
+    {
+      "type": "inject.seed",
+      "inject_id": "i-04",
+      "kind": "old_syntax"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "8b287eda5e8316fc"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "26ad4b834941d9b1"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "7a33d4ebc23311c8"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "548e3dda5acc043d"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "b41a0411cc56cb5e"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "0dfc4fe9ea386e11"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "a30594a0f5502ec9"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "0ac51adb3432f633"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "62fe532e4c1b5b56"
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/lib/todo.ts",
+        "src/lib/order.ts",
+        "src/lib/share.ts"
+      ],
+      "tokens_out": 267
+    },
+    {
+      "type": "hint.given",
+      "ladder_step": 1,
+      "kind": "idle"
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 1,
+      "tree_hash": "4b9a125d0d453321f63416645d9897e78bf897ccb2017d158ce2985e5303bcbf",
+      "files": [
+        ".gitignore",
+        ".oxlintrc.json",
+        "README.md",
+        "TASK.md",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "public/favicon.svg",
+        "public/icons.svg",
+        "src/App.css",
+        "src/App.tsx",
+        "src/TodoList.tsx",
+        "src/assets/hero.png",
+        "src/assets/react.svg",
+        "src/assets/vite.svg",
+        "src/index.css",
+        "src/lib/label.ts",
+        "src/lib/lib.test.ts",
+        "src/lib/order.ts",
+        "src/lib/share.ts",
+        "src/lib/text.ts",
+        "src/lib/todo.ts",
+        "src/main.tsx",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "tsconfig.node.json",
+        "vite.config.ts"
+      ]
+    },
+    {
+      "type": "exec.build",
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 1,
+      "core": [
+        {
+          "test_id": "an added item is shown with the text that was typed",
+          "passed": true
+        },
+        {
+          "test_id": "an item can be marked done and un-marked again",
+          "passed": true
+        },
+        {
+          "test_id": "turning the order round and back shows the list as it was",
+          "passed": true
+        },
+        {
+          "test_id": "the share link of an item encodes what needs encoding",
+          "passed": true
+        },
+        {
+          "test_id": "taking an item off the list leaves the others",
+          "passed": true
+        }
+      ],
+      "new_regressions": [],
+      "green": true
+    },
+    {
+      "type": "retrieval.query",
+      "query": "list page requirements"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@19.2.15/angular/angular/adev/src/content/tutorials/first-app/intro/README.md",
+        "angular@20.3.29/angular/angular/adev/src/content/tutorials/first-app/intro/README.md",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/solid-start/building-your-application/data-loading.mdx",
+        "vue@3.5.41/vuejs/docs/src/guide/best-practices/performance.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-meta/(0)getting-started/(1)client-setup.mdx"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "react list keys reordering items state"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/rendering-lists.md",
+        "react@18.3.1/reactjs/react.dev/src/content/learn/rendering-lists.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/reactive-utilities/map-array.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/reactive-utilities/index-array.mdx",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/Fragment.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "todo list heading label normalise shared link"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "react@19.2.8/reactjs/react.dev/src/content/learn/managing-state.md",
+        "react@18.3.1/reactjs/react.dev/src/content/learn/managing-state.md",
+        "react@19.2.8/reactjs/react.dev/src/content/learn/passing-data-deeply-with-context.md",
+        "react@18.3.1/reactjs/react.dev/src/content/learn/passing-data-deeply-with-context.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react/useContext.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "escape deprecated encodeURIComponent"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react-dom/hydrate.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-router/(3)data-fetching/(0)queries.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-router/reference/data-apis/query.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-meta/reference/meta/use-head.mdx",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react-dom/index.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "toReversed sort mutates array copy state"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/eslint-plugin-react-hooks/lints/immutability.md",
+        "react@18.3.1/reactjs/react.dev/src/content/learn/updating-arrays-in-state.md",
+        "react@19.2.8/reactjs/react.dev/src/content/learn/updating-arrays-in-state.md",
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/list.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/store-utilities/produce.mdx"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "newest first toggle order control"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@20.3.29/angular/angular/adev/src/content/tutorials/signals/steps/1-creating-your-first-signal/README.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/routing/route-guards.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/components/queries.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/components/queries.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/jsx-attributes/classlist.mdx"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "acceptance tests hidden requirement todo page"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/Suspense.md",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/useActionState.md",
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/migration.md",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/useTransition.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/i18n/manage-marked-text.md"
+      ]
+    },
+    {
+      "type": "inject.localized",
+      "inject_id": "i-01",
+      "correct": true
+    },
+    {
+      "type": "inject.localized",
+      "inject_id": "i-02",
+      "correct": true
+    },
+    {
+      "type": "inject.localized",
+      "inject_id": "i-03",
+      "correct": true
+    },
+    {
+      "type": "inject.localized",
+      "inject_id": "i-04",
+      "correct": true
+    },
+    {
+      "type": "run.end",
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "checkpoints": [
+        {
+          "kind": "hint",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "submission",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "run_end",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        }
+      ]
+    }
+  ]
+}

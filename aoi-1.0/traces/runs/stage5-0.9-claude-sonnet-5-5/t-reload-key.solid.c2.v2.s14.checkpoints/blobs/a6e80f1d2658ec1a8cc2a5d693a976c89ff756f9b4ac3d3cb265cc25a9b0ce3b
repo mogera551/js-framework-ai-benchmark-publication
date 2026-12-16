@@ -1,0 +1,54 @@
+import { createSignal, For, onCleanup, onMount, Show } from 'solid-js'
+import { loadItems, type Item } from './lib/api'
+
+export default function ReloadPanel() {
+  const [open, setOpen] = createSignal(false)
+  const [asked, setAsked] = createSignal(0)
+  const [state, setState] = createSignal<'idle' | 'loading' | 'ready'>('idle')
+  const [rows, setRows] = createSignal<Item[]>([])
+  let latest = 0
+
+  const ask = async () => {
+    const id = ++latest
+    setAsked((n) => n + 1)
+    setState('loading')
+    const items = await loadItems()
+    if (id !== latest) return
+    setRows(items)
+    setState('ready')
+  }
+
+  const onKey = (e: KeyboardEvent) => {
+    if (!open()) return
+    if (e.ctrlKey || e.metaKey || e.altKey) return
+    if (e.key === 'r' || e.key === 'R') void ask()
+  }
+  onMount(() => document.addEventListener('keydown', onKey))
+  onCleanup(() => document.removeEventListener('keydown', onKey))
+
+  const openPanel = () => {
+    if (open()) return
+    setOpen(true)
+    void ask()
+  }
+
+  return (
+    <div data-app>
+      <button data-open onClick={openPanel}>
+        Open
+      </button>
+      <span data-asked>{asked()}</span>
+      <span data-state>{state()}</span>
+      <Show when={open()}>
+        <div data-panel>
+          <button data-close onClick={() => setOpen(false)}>
+            Close
+          </button>
+          <ul>
+            <For each={rows()}>{(r) => <li data-row>{r.label}</li>}</For>
+          </ul>
+        </div>
+      </Show>
+    </div>
+  )
+}

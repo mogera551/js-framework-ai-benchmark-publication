@@ -1,0 +1,22 @@
+import { read, write } from '../lib/store';
+import { Note, parse, serialise } from '../lib/notes';
+
+/** Hands the list to the store. */
+export function saveNotes(notes: Note[]): void {
+  write(serialise(notes));
+}
+
+/** What the store holds as notes, or null when it cannot be read. */
+export function loadNotes(): Note[] | null {
+  let raw: string | null;
+  try {
+    raw = read();
+  } catch {
+    return null;
+  }
+  try {
+    return parse(raw);
+  } catch {
+    return null;
+  }
+}

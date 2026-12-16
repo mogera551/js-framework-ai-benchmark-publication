@@ -1,0 +1,61 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { loadItems, type Item } from './lib/api'
+
+export default function ReloadPanel() {
+  const [open, setOpen] = useState(false)
+  const [asked, setAsked] = useState(0)
+  const [state, setState] = useState<'idle' | 'loading' | 'ready'>('idle')
+  const [rows, setRows] = useState<Item[]>([])
+  const latest = useRef(0)
+
+  const request = useCallback(() => {
+    const id = ++latest.current
+    setAsked((n) => n + 1)
+    setState('loading')
+    loadItems().then((items) => {
+      if (id !== latest.current) return
+      setRows(items)
+      setState('ready')
+    })
+  }, [])
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return
+      if (e.key === 'r' || e.key === 'R') request()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open, request])
+
+  const onOpen = () => {
+    if (open) return
+    setOpen(true)
+    request()
+  }
+
+  return (
+    <div data-app>
+      <button data-open onClick={onOpen}>
+        Open
+      </button>
+      <span data-asked>{asked}</span>
+      <span data-state>{state}</span>
+      {open && (
+        <div data-panel>
+          <button data-close onClick={() => setOpen(false)}>
+            Close
+          </button>
+          <ul>
+            {rows.map((r) => (
+              <li data-row key={r.id}>
+                {r.label}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  )
+}

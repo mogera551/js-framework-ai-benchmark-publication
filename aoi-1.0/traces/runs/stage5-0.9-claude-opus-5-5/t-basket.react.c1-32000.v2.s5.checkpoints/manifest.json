@@ -1,0 +1,52 @@
+{
+  "schema": "aoi-checkpoint-trees/0.1",
+  "_what": "One entry per run.end checkpoint, in order: the files of the tree that differ from the starting tree (path to the sha256 of its bytes, under blobs/), taken before the harness built it, and the starting paths it no longer holds. 'start' gives the starting side of every path an entry changed or deleted. §2.2's evidential test reads these; the trace's evidential is true on every checkpoint until scoring computes it (audit §255).",
+  "trace": "t-basket.react.c1-32000.v2.s5.json",
+  "start_files": 19,
+  "start": {
+    "src/App.tsx": "62338c59cc9ef09796ab18a5568242661a74c75930b7bf53eaa653f4ec0a6157",
+    "src/lib/basket.ts": "eaed5f6fcc198a7b7ad4677d6a2bb4a59e3857a291e9ce760e6d1f1b20828364"
+  },
+  "checkpoints": [
+    {
+      "index": 1,
+      "kind": "submission",
+      "changed": {
+        "src/App.tsx": "67f47485ec3f63fe3075f8e92bcf465fc5f9aa56aa5092c19a426a79f3f270e2",
+        "src/Basket.tsx": "f1c61b0681b2aa28f6376268835d2333c965163c3f6c8fc0e58aec74210b0548",
+        "src/lib/basket.ts": "a51e5b6a87b5a883fb94034e5d1115854f1fa7132deaff9cf7e52a473b24747d"
+      },
+      "deleted": []
+    },
+    {
+      "index": 2,
+      "kind": "submission",
+      "changed": {
+        "src/App.tsx": "67f47485ec3f63fe3075f8e92bcf465fc5f9aa56aa5092c19a426a79f3f270e2",
+        "src/Basket.tsx": "4002b5052bb25bd5b8b6a89dce4dc14af861b1a3644ad7d0e4f4f715a9a053d3",
+        "src/lib/basket.ts": "c0f26f1b3d304ab4a881f7b0d428d4f0c8fdb08a4c7078758477798c0c86de2c"
+      },
+      "deleted": []
+    },
+    {
+      "index": 3,
+      "kind": "submission",
+      "changed": {
+        "src/App.tsx": "67f47485ec3f63fe3075f8e92bcf465fc5f9aa56aa5092c19a426a79f3f270e2",
+        "src/Basket.tsx": "f7f50a8bed825fe26496a68dec44c00e5691a104d5a76fe47b51086ca4d330db",
+        "src/lib/basket.ts": "c0f26f1b3d304ab4a881f7b0d428d4f0c8fdb08a4c7078758477798c0c86de2c"
+      },
+      "deleted": []
+    },
+    {
+      "index": 4,
+      "kind": "run_end",
+      "changed": {
+        "src/App.tsx": "67f47485ec3f63fe3075f8e92bcf465fc5f9aa56aa5092c19a426a79f3f270e2",
+        "src/Basket.tsx": "f7f50a8bed825fe26496a68dec44c00e5691a104d5a76fe47b51086ca4d330db",
+        "src/lib/basket.ts": "c0f26f1b3d304ab4a881f7b0d428d4f0c8fdb08a4c7078758477798c0c86de2c"
+      },
+      "deleted": []
+    }
+  ]
+}

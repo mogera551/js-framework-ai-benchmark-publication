@@ -1,0 +1,41 @@
+<script>
+	let name = $state('');
+	let quantity = $state('');
+	let rows = $state([]);
+	let nextId = 0;
+
+	function parseQuantity(value) {
+		const s = String(value ?? '').trim();
+		if (!/^\d+$/.test(s)) return null;
+		const n = Number(s);
+		return Number.isSafeInteger(n) && n > 0 ? n : null;
+	}
+
+	let qty = $derived(parseQuantity(quantity));
+	let valid = $derived(String(name ?? '').trim() !== '' && qty !== null);
+
+	function add() {
+		if (!valid) return;
+		rows.push({ id: nextId++, name: name.trim(), quantity: qty });
+		name = '';
+		quantity = '';
+	}
+</script>
+
+<div data-app>
+	<input data-name type="text" placeholder="Name" aria-label="Name" bind:value={name} />
+	<input
+		data-quantity
+		type="text"
+		inputmode="numeric"
+		placeholder="Quantity"
+		aria-label="Quantity"
+		bind:value={quantity}
+	/>
+	<button data-add type="button" disabled={!valid} onclick={add}>Add</button>
+	<ul>
+		{#each rows as row (row.id)}
+			<li data-row><span data-label>{row.name} x{row.quantity}</span></li>
+		{/each}
+	</ul>
+</div>

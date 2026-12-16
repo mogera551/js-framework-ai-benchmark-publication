@@ -1,0 +1,70 @@
+<script lang="ts">
+	import { onDestroy } from 'svelte';
+	import { loadItems, type Item } from './api';
+
+	let open = $state(false);
+	let asked = $state(0);
+	let status = $state<'idle' | 'loading' | 'ready'>('idle');
+	let items = $state<Item[]>([]);
+
+	let latest = 0;
+	let destroyed = false;
+
+	async function ask() {
+		const token = ++latest;
+		asked += 1;
+		status = 'loading';
+		try {
+			const result = await loadItems();
+			if (destroyed || token !== latest) return;
+			items = result;
+			status = 'ready';
+		} catch {
+			if (destroyed || token !== latest) return;
+			items = [];
+			status = 'ready';
+		}
+	}
+
+	function openPanel() {
+		if (open) return;
+		open = true;
+		ask();
+	}
+
+	function closePanel() {
+		open = false;
+	}
+
+	function onKeydown(e: KeyboardEvent) {
+		if (!open) return;
+		if (e.ctrlKey || e.metaKey || e.altKey) return;
+		if (e.key === 'r' || e.key === 'R') {
+			ask();
+		}
+	}
+
+	onDestroy(() => {
+		destroyed = true;
+	});
+</script>
+
+<svelte:window onkeydown={onKeydown} />
+
+<div data-app>
+	<button data-open onclick={openPanel}>Open</button>
+	<span data-asked>{asked}</span>
+	<span data-state>{status}</span>
+	{#if open}
+		<div data-panel>
+			<button data-close onclick={closePanel}>Close</button>
+			<ul>
+				{#if status === 'ready'}
+					{#each items as item (item.id)}
+						<li data-row>{item.label}</li>
+					{/each}
+				{/if}
+			</ul>
+		</div>
+	{/if}
+</div>

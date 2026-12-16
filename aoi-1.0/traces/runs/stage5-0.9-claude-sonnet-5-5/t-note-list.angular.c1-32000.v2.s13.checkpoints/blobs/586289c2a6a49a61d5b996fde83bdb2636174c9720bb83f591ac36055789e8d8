@@ -1,0 +1,9 @@
+import { Component } from '@angular/core';
+import { NoteList } from './note-list';
+
+@Component({
+  selector: 'app-root',
+  imports: [NoteList],
+  template: '<app-note-list />',
+})
+export class App {}

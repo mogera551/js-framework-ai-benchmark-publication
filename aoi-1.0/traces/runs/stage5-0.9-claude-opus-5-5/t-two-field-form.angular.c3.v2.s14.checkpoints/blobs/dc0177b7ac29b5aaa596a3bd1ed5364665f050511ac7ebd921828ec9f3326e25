@@ -1,0 +1,69 @@
+import { Component, computed, signal } from '@angular/core';
+
+interface Row {
+  id: number;
+  name: string;
+  quantity: number;
+}
+
+@Component({
+  selector: 'app-two-field-form',
+  template: `
+    <div data-app>
+      <input
+        data-name
+        type="text"
+        placeholder="Name"
+        aria-label="Name"
+        [value]="name()"
+        (input)="name.set($any($event.target).value)"
+        (keydown.enter)="add()"
+      />
+      <input
+        data-quantity
+        type="text"
+        inputmode="numeric"
+        placeholder="Quantity"
+        aria-label="Quantity"
+        [value]="quantity()"
+        (input)="quantity.set($any($event.target).value)"
+        (keydown.enter)="add()"
+      />
+      <button data-add type="button" [disabled]="!valid()" (click)="add()">Add</button>
+      <ul>
+        @for (row of rows(); track row.id) {
+          <li data-row><span data-label>{{ row.name }} x{{ row.quantity }}</span></li>
+        }
+      </ul>
+    </div>
+  `,
+})
+export class TwoFieldForm {
+  protected readonly name = signal('');
+  protected readonly quantity = signal('');
+  protected readonly rows = signal<Row[]>([]);
+  private nextId = 1;
+
+  private readonly parsedQuantity = computed(() => {
+    const q = this.quantity().trim();
+    if (!/^\d+$/.test(q)) return null;
+    const n = Number(q);
+    return Number.isSafeInteger(n) && n > 0 ? n : null;
+  });
+
+  protected readonly valid = computed(
+    () => this.name().trim().length > 0 && this.parsedQuantity() !== null,
+  );
+
+  add(): void {
+    if (!this.valid()) return;
+    const row: Row = {
+      id: this.nextId++,
+      name: this.name().trim(),
+      quantity: this.parsedQuantity()!,
+    };
+    this.rows.update((rs) => [...rs, row]);
+    this.name.set('');
+    this.quantity.set('');
+  }
+}

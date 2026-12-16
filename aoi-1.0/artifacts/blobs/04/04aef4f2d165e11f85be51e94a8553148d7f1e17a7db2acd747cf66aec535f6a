@@ -1,0 +1,20 @@
+<script lang="ts">
+	import { START, bump, reset, total, type Tally } from './tally';
+
+	let tallies: Tally[] = $state(START.map((t) => ({ ...t })));
+	const sum = $derived(total(tallies));
+</script>
+
+<div data-app>
+	<ul>
+		{#each tallies as t (t.id)}
+			<li data-row>
+				<span data-label>{t.label}</span>
+				<span data-count>{t.count}</span>
+				<button data-bump type="button" onclick={() => (tallies = bump(tallies, t.id))}>Count</button>
+			</li>
+		{/each}
+	</ul>
+	<span data-total>{sum}</span>
+	<button data-reset type="button" onclick={() => (tallies = reset(tallies))}>Start again</button>
+</div>

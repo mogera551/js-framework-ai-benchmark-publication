@@ -1,0 +1,46 @@
+// The feed for solid, loaded with createResource: the resource makes the first
+// request when the page is shown, holds the answer, and carries the loading and
+// failure states itself. Load again is the resource's refetch.
+import { createResource, For, type JSX } from 'solid-js';
+import { asking, failed, loaded, parse, reasonOf, starting, type Feed, type Post } from './lib/feed';
+import { get } from './lib/transport';
+
+async function fetchFeed(): Promise<Post[]> {
+  const posts = parse(await get());
+  if (posts === null) throw new Error('the feed could not be read');
+  return posts;
+}
+
+export function Feed_(): JSX.Element {
+  const [posts, { refetch }] = createResource<Post[]>(fetchFeed);
+
+  const feed = (): Feed => {
+    switch (posts.state) {
+      case 'errored':
+        return failed(reasonOf(posts.error));
+      case 'ready':
+        return loaded(starting(), posts() ?? []);
+      case 'refreshing':
+        return asking({ state: 'ready', posts: posts.latest ?? [], problem: '' });
+      default:
+        return starting();
+    }
+  };
+
+  return (
+    <div data-app>
+      <span data-state>{feed().state}</span>
+      <span data-problem>{feed().problem}</span>
+      <button data-again onClick={() => void refetch()}>Load again</button>
+      <ul>
+        <For each={feed().posts}>{(post) => (
+          <li data-post>
+            <span data-title>{post.title}</span>
+          </li>
+        )}</For>
+      </ul>
+    </div>
+  );
+}
+
+export { Feed_ as Feed };

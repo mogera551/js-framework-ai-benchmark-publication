@@ -1,0 +1,9 @@
+<script setup lang="ts">
+import SavedNotes from '../SavedNotes.vue'
+</script>
+
+<template>
+  <main>
+    <SavedNotes />
+  </main>
+</template>

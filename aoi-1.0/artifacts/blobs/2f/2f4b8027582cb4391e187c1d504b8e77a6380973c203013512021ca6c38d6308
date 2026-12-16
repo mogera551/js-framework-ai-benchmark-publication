@@ -1,0 +1,105 @@
+import { Component, DestroyRef, Renderer2, inject, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Item, loadItems } from '../lib/api';
+
+type PanelState = 'idle' | 'loading' | 'ready';
+
+@Component({
+  selector: 'app-reload-panel',
+  template: `
+    <div data-app>
+      <button type="button" data-open (click)="open()">Open</button>
+      <span data-asked>{{ asked() }}</span>
+      <span data-state>{{ state() }}</span>
+      @if (isOpen()) {
+        <div data-panel>
+          <button type="button" data-close (click)="close()">Close</button>
+          <ul>
+            @for (row of rows(); track row.id) {
+              <li data-row>{{ row.label }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  `,
+})
+export class ReloadPanel {
+  private readonly renderer = inject(Renderer2);
+  private readonly document = inject(DOCUMENT);
+
+  protected readonly isOpen = signal(false);
+  protected readonly asked = signal(0);
+  protected readonly state = signal<PanelState>('idle');
+  protected readonly rows = signal<Item[]>([]);
+
+  private latest = 0;
+  private unlistenKey: (() => void) | null = null;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.detachKey());
+  }
+
+  open(): void {
+    if (this.isOpen()) {
+      return;
+    }
+    this.isOpen.set(true);
+    this.attachKey();
+    this.ask();
+  }
+
+  close(): void {
+    if (!this.isOpen()) {
+      return;
+    }
+    this.isOpen.set(false);
+    this.detachKey();
+  }
+
+  private attachKey(): void {
+    if (this.unlistenKey) {
+      return;
+    }
+    this.unlistenKey = this.renderer.listen(this.document, 'keydown', (event: KeyboardEvent) => {
+      if (!this.isOpen()) {
+        return;
+      }
+      if (event.ctrlKey || event.metaKey || event.altKey) {
+        return;
+      }
+      if (event.key === 'r' || event.key === 'R') {
+        this.ask();
+      }
+    });
+  }
+
+  private detachKey(): void {
+    if (this.unlistenKey) {
+      this.unlistenKey();
+      this.unlistenKey = null;
+    }
+  }
+
+  private ask(): void {
+    const seq = ++this.latest;
+    this.asked.update((n) => n + 1);
+    this.state.set('loading');
+    loadItems().then(
+      (items) => {
+        if (seq !== this.latest) {
+          return;
+        }
+        this.rows.set(items);
+        this.state.set('ready');
+      },
+      () => {
+        if (seq !== this.latest) {
+          return;
+        }
+        this.rows.set([]);
+        this.state.set('ready');
+      },
+    );
+  }
+}

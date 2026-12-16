@@ -1,0 +1,347 @@
+{
+  "schema": "aoi-trace/0.7",
+  "run": {
+    "index_version": "0.7",
+    "task": {
+      "id": "t-take-back",
+      "version": "0.6",
+      "variant": "public"
+    },
+    "framework": {
+      "name": "vue",
+      "version": "3.5.41"
+    },
+    "model": {
+      "name": "claude-opus-5-5",
+      "version": "claude-opus-5-5"
+    },
+    "components": {
+      "harness": "harness@504f476c366e99dc",
+      "corpus": "6fb61f8e16cfbead",
+      "retriever": "6e6f2469529678d6",
+      "catalog": "angular@20.3.29+react@19.2.8+solid@1.9.15+svelte@5.56.10+vue@3.5.41",
+      "tasks": "0.6",
+      "weights": "none — §6.4 registers them and no artifact here carries them",
+      "registry": "none — the calibration registry is not carried here",
+      "judge": "9a406a330d9d17f1",
+      "tokenizer": "3e3644762e322beb",
+      "mode": "documented default development configuration (§3.6); scaffold vue@bb48adbce5cc6839"
+    },
+    "condition": {
+      "tau": 0,
+      "pull": "clean"
+    },
+    "prompt_variant": "v1",
+    "seed": 5,
+    "trial": 5,
+    "knobs": {
+      "n_sub": 10,
+      "N_stall": 3,
+      "N_idle": 10,
+      "run_limit": {
+        "wall_clock": 60,
+        "tokens": 920100,
+        "tool_calls": 600
+      }
+    }
+  },
+  "events": [
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "2179d1ebcd89f695"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "e545b1df40855940"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "7a7a37b12ee1265d"
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 1,
+      "tree_hash": "2fdfc1790cc568cf2b47068c0cd3b3dcc832e9fc61f52072e8428e7feca35c79",
+      "files": [
+        ".gitignore",
+        ".vscode/extensions.json",
+        ".vscode/settings.json",
+        "README.md",
+        "TASK.md",
+        "env.d.ts",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "public/favicon.ico",
+        "src/App.vue",
+        "src/Board.vue",
+        "src/assets/base.css",
+        "src/assets/logo.svg",
+        "src/assets/main.css",
+        "src/components/HelloWorld.vue",
+        "src/components/TheWelcome.vue",
+        "src/components/WelcomeItem.vue",
+        "src/components/icons/IconCommunity.vue",
+        "src/components/icons/IconDocumentation.vue",
+        "src/components/icons/IconEcosystem.vue",
+        "src/components/icons/IconSupport.vue",
+        "src/components/icons/IconTooling.vue",
+        "src/lib/board.ts",
+        "src/main.ts",
+        "src/router/index.ts",
+        "src/views/AboutView.vue",
+        "src/views/HomeView.vue",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "tsconfig.node.json",
+        "vite.config.ts"
+      ]
+    },
+    {
+      "type": "exec.build",
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 1,
+      "core": [
+        {
+          "test_id": "what is added is on the board, and taking one off leaves the rest",
+          "passed": true
+        },
+        {
+          "test_id": "renaming one card changes that card, and turning one over turns that one",
+          "passed": true
+        },
+        {
+          "test_id": "undo puts back what the last change took away, whatever kind of change it was",
+          "passed": false
+        },
+        {
+          "test_id": "redo does the change again, and a change after an undo forgets what was redone",
+          "passed": false
+        },
+        {
+          "test_id": "undo with nothing to undo leaves the board alone and says so",
+          "passed": false
+        }
+      ],
+      "new_regressions": [],
+      "green": false
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/lib/history.ts",
+        "src/Board.vue"
+      ],
+      "tokens_out": 766
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 2,
+      "tree_hash": "2443d8cf3e49c91435364c74214db5b94b5502ad38ebaf3b39c57332f6ca09f9",
+      "files": [
+        ".gitignore",
+        ".vscode/extensions.json",
+        ".vscode/settings.json",
+        "README.md",
+        "TASK.md",
+        "env.d.ts",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "public/favicon.ico",
+        "src/App.vue",
+        "src/Board.vue",
+        "src/assets/base.css",
+        "src/assets/logo.svg",
+        "src/assets/main.css",
+        "src/components/HelloWorld.vue",
+        "src/components/TheWelcome.vue",
+        "src/components/WelcomeItem.vue",
+        "src/components/icons/IconCommunity.vue",
+        "src/components/icons/IconDocumentation.vue",
+        "src/components/icons/IconEcosystem.vue",
+        "src/components/icons/IconSupport.vue",
+        "src/components/icons/IconTooling.vue",
+        "src/lib/board.ts",
+        "src/lib/history.ts",
+        "src/main.ts",
+        "src/router/index.ts",
+        "src/views/AboutView.vue",
+        "src/views/HomeView.vue",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "tsconfig.node.json",
+        "vite.config.ts"
+      ]
+    },
+    {
+      "type": "exec.build",
+      "ok": false,
+      "diagnostics": []
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 2,
+      "core": [
+        {
+          "test_id": "what is added is on the board, and taking one off leaves the rest",
+          "passed": true
+        },
+        {
+          "test_id": "renaming one card changes that card, and turning one over turns that one",
+          "passed": true
+        },
+        {
+          "test_id": "undo puts back what the last change took away, whatever kind of change it was",
+          "passed": true
+        },
+        {
+          "test_id": "redo does the change again, and a change after an undo forgets what was redone",
+          "passed": true
+        },
+        {
+          "test_id": "undo with nothing to undo leaves the board alone and says so",
+          "passed": true
+        }
+      ],
+      "new_regressions": [],
+      "green": true
+    },
+    {
+      "type": "retrieval.query",
+      "query": "take back undo history board acceptance tests"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/tutorial-tic-tac-toe.md",
+        "react@19.2.8/reactjs/react.dev/src/content/learn/tutorial-tic-tac-toe.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-router/reference/components/memory-router.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/solid-router/reference/components/a.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/solid-router/reference/components/memory-router.mdx"
+      ]
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/lib/history.ts",
+        "src/Board.vue"
+      ],
+      "tokens_out": 756
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 3,
+      "tree_hash": "871cbbfa898b7c2a693a0608ce4910efb63bade3432c10175a2b8f3202cb8c6e",
+      "files": [
+        ".gitignore",
+        ".vscode/extensions.json",
+        ".vscode/settings.json",
+        "README.md",
+        "TASK.md",
+        "env.d.ts",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "public/favicon.ico",
+        "src/App.vue",
+        "src/Board.vue",
+        "src/assets/base.css",
+        "src/assets/logo.svg",
+        "src/assets/main.css",
+        "src/components/HelloWorld.vue",
+        "src/components/TheWelcome.vue",
+        "src/components/WelcomeItem.vue",
+        "src/components/icons/IconCommunity.vue",
+        "src/components/icons/IconDocumentation.vue",
+        "src/components/icons/IconEcosystem.vue",
+        "src/components/icons/IconSupport.vue",
+        "src/components/icons/IconTooling.vue",
+        "src/lib/board.ts",
+        "src/lib/history.ts",
+        "src/main.ts",
+        "src/router/index.ts",
+        "src/views/AboutView.vue",
+        "src/views/HomeView.vue",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "tsconfig.node.json",
+        "vite.config.ts"
+      ]
+    },
+    {
+      "type": "exec.build",
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 3,
+      "core": [
+        {
+          "test_id": "what is added is on the board, and taking one off leaves the rest",
+          "passed": true
+        },
+        {
+          "test_id": "renaming one card changes that card, and turning one over turns that one",
+          "passed": true
+        },
+        {
+          "test_id": "undo puts back what the last change took away, whatever kind of change it was",
+          "passed": true
+        },
+        {
+          "test_id": "redo does the change again, and a change after an undo forgets what was redone",
+          "passed": true
+        },
+        {
+          "test_id": "undo with nothing to undo leaves the board alone and says so",
+          "passed": true
+        }
+      ],
+      "new_regressions": [],
+      "green": true
+    },
+    {
+      "type": "run.end",
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "checkpoints": [
+        {
+          "kind": "submission",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "submission",
+          "build_ok": false,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "submission",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "run_end",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+import { createSignal, For } from 'solid-js'
+
+type Item = { id: number; name: string; quantity: number }
+
+function parseQuantity(raw: string): number | null {
+  const s = raw.trim()
+  if (!/^\d+$/.test(s)) return null
+  const n = Number(s)
+  if (!Number.isSafeInteger(n) || n <= 0) return null
+  return n
+}
+
+export default function TwoFieldForm() {
+  const [name, setName] = createSignal('')
+  const [quantity, setQuantity] = createSignal('')
+  const [items, setItems] = createSignal<Item[]>([])
+  let nextId = 1
+  let nameEl!: HTMLInputElement
+  let qtyEl!: HTMLInputElement
+
+  const canAdd = () => name().trim() !== '' && parseQuantity(quantity()) !== null
+
+  const add = () => {
+    // Re-sync from the DOM in case an event was missed.
+    if (nameEl) setName(nameEl.value)
+    if (qtyEl) setQuantity(qtyEl.value)
+    if (!canAdd()) return
+    const q = parseQuantity(quantity())!
+    setItems((prev) => [...prev, { id: nextId++, name: name().trim(), quantity: q }])
+    setName('')
+    setQuantity('')
+    if (nameEl) nameEl.value = ''
+    if (qtyEl) qtyEl.value = ''
+  }
+
+  return (
+    <div data-app>
+      <form
+        on:submit={(e) => {
+          e.preventDefault()
+          add()
+        }}
+      >
+        <input
+          ref={nameEl}
+          data-name
+          type="text"
+          aria-label="Name"
+          placeholder="Name"
+          value={name()}
+          on:input={(e) => setName((e.currentTarget as HTMLInputElement).value)}
+          on:change={(e) => setName((e.currentTarget as HTMLInputElement).value)}
+        />
+        <input
+          ref={qtyEl}
+          data-quantity
+          type="text"
+          aria-label="Quantity"
+          placeholder="Quantity"
+          value={quantity()}
+          on:input={(e) => setQuantity((e.currentTarget as HTMLInputElement).value)}
+          on:change={(e) => setQuantity((e.currentTarget as HTMLInputElement).value)}
+        />
+        <button
+          data-add
+          type="button"
+          disabled={!canAdd()}
+          on:click={() => add()}
+        >
+          Add
+        </button>
+      </form>
+      <ul>
+        <For each={items()}>
+          {(item) => (
+            <li data-row>
+              <span data-label>{`${item.name} x${item.quantity}`}</span>
+            </li>
+          )}
+        </For>
+      </ul>
+    </div>
+  )
+}

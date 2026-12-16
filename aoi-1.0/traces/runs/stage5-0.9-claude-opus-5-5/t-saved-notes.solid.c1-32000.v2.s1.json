@@ -1,0 +1,161 @@
+{
+  "schema": "aoi-trace/0.7",
+  "run": {
+    "index_version": "AOI@2026-12",
+    "task": {
+      "id": "t-saved-notes",
+      "version": "0.6",
+      "variant": "public"
+    },
+    "framework": {
+      "name": "solid",
+      "version": "1.9.15"
+    },
+    "model": {
+      "name": "claude-opus-5-5",
+      "version": "claude-opus-5-5"
+    },
+    "components": {
+      "harness": "harness@e1c207775371fdf6",
+      "corpus": "sealed@6fb61f8e16cfbead adversarial@edfcb93cef5ac4a7 c-mix@8cfd6795b6668956",
+      "retriever": "6e6f2469529678d6",
+      "catalog": "catalog@ae7844876bccf164 angular@20.3.29+react@19.2.8+solid@1.9.15+svelte@5.56.10+vue@3.5.41",
+      "tasks": "tasks@cf2c85b9a402e192",
+      "weights": "weights@820e3c287b76b388 excluded@893bb9c4cee2f9dd",
+      "registry": "registry@ef3852f8a1966801",
+      "judge": "2b6794a45f33a0d6",
+      "tokenizer": "3e3644762e322beb",
+      "mode": "documented default development configuration (§3.6); scaffold solid@7bc133838d2bcfb9"
+    },
+    "condition": {
+      "tau": 32000,
+      "pull": "none"
+    },
+    "prompt_variant": "v2",
+    "seed": 1,
+    "trial": 1,
+    "knobs": {
+      "n_sub": 10,
+      "N_stall": 3,
+      "N_idle": 10,
+      "run_limit": {
+        "wall_clock": 60,
+        "tokens": 920100,
+        "tool_calls": 600
+      }
+    }
+  },
+  "events": [
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "26ad4b834941d9b1"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "eb492c3e836e6bd0"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "bc053e184165f85e"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "276a0044b7db537e"
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/lib/notes.ts",
+        "src/SavedNotes.tsx",
+        "src/App.tsx"
+      ],
+      "tokens_out": 960
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 1,
+      "tree_hash": "526a17fecb33dd04818c5f400d245f288436695d8fc2e5f5496863b899466fb7",
+      "files": [
+        ".gitignore",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "public/favicon.svg",
+        "public/icons.svg",
+        "src/App.css",
+        "src/App.tsx",
+        "src/SavedNotes.tsx",
+        "src/assets/hero.png",
+        "src/assets/solid.svg",
+        "src/assets/vite.svg",
+        "src/index.css",
+        "src/index.tsx",
+        "src/lib/notes.ts",
+        "src/lib/store.ts",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "tsconfig.node.json",
+        "vite.config.ts"
+      ]
+    },
+    {
+      "type": "exec.build",
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 1,
+      "core": [
+        {
+          "test_id": "the page starts with no notes and nothing to report",
+          "passed": true
+        },
+        {
+          "test_id": "a note that is written down is on the list, and the field is cleared",
+          "passed": true
+        },
+        {
+          "test_id": "what is saved comes back when it is loaded",
+          "passed": true
+        },
+        {
+          "test_id": "a store holding something the page did not write is reported, not obeyed",
+          "passed": true
+        },
+        {
+          "test_id": "taking a note off leaves the others, and saving keeps that",
+          "passed": true
+        }
+      ],
+      "new_regressions": [],
+      "green": true
+    },
+    {
+      "type": "run.end",
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "checkpoints": [
+        {
+          "kind": "submission",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "run_end",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        }
+      ]
+    }
+  ]
+}

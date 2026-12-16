@@ -1,0 +1,56 @@
+import { Component, HostListener, signal } from '@angular/core';
+import { loadItems, Item } from '../lib/api';
+
+@Component({
+  selector: 'app-reload-panel',
+  template: `
+    <div data-app>
+      <button data-open (click)="open()">Open</button>
+      <span data-asked>{{ asked() }}</span>
+      <span data-state>{{ state() }}</span>
+      @if (isOpen()) {
+        <div data-panel>
+          <button data-close (click)="close()">Close</button>
+          <ul>
+            @for (row of rows(); track row.id) {
+              <li data-row>{{ row.label }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  `,
+})
+export class ReloadPanel {
+  readonly isOpen = signal(false);
+  readonly asked = signal(0);
+  readonly state = signal<'idle' | 'loading' | 'ready'>('idle');
+  readonly rows = signal<Item[]>([]);
+  private seq = 0;
+
+  open() {
+    this.isOpen.set(true);
+    this.request();
+  }
+
+  close() {
+    this.isOpen.set(false);
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  onKey(e: KeyboardEvent) {
+    if (this.isOpen() && e.key === 'r' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      this.request();
+    }
+  }
+
+  private async request() {
+    const mine = ++this.seq;
+    this.asked.update((n) => n + 1);
+    this.state.set('loading');
+    const items = await loadItems();
+    if (mine !== this.seq) return;
+    this.rows.set(items);
+    this.state.set('ready');
+  }
+}

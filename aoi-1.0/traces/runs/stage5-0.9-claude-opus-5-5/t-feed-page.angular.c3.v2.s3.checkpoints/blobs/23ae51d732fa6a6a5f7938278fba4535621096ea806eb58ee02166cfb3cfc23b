@@ -1,0 +1,46 @@
+// The feed for angular, written against the CURRENT API: a standalone component
+// holding its state in signal() and using the built-in control flow (@for).
+// The first request is made as soon as the component is created.
+import { Component, signal } from '@angular/core';
+import { asking, failed, loaded, parse, reasonOf, starting, type Feed as FeedState } from '../lib/feed';
+import { get } from '../lib/transport';
+
+@Component({
+  selector: 'app-feed',
+  standalone: true,
+  template: `
+    <div data-app>
+      <span data-state>{{ feed().state }}</span>
+      <span data-problem>{{ feed().problem }}</span>
+      <button data-again (click)="load()">Load again</button>
+      <ul>
+        @for (post of feed().posts; track post.id) {
+          <li data-post>
+            <span data-title>{{ post.title }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  `,
+})
+export class Feed {
+  protected readonly feed = signal<FeedState>(starting());
+  private asked = 0;
+
+  constructor() {
+    void this.load();
+  }
+
+  protected async load(): Promise<void> {
+    const ask = ++this.asked;
+    this.feed.update((was) => asking(was));
+    try {
+      const posts = parse(await get());
+      if (ask !== this.asked) return;
+      this.feed.update((was) => (posts === null ? failed('the feed could not be read') : loaded(was, posts)));
+    } catch (e) {
+      if (ask !== this.asked) return;
+      this.feed.set(failed(reasonOf(e)));
+    }
+  }
+}

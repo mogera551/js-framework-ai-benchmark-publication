@@ -1,0 +1,36 @@
+<!-- The plan, for vue. -->
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+import { add, remove, ordered, isOverdue, type Item } from './lib/plan';
+
+const items = ref<Item[]>([]);
+const fresh = ref('');
+const due = ref('');
+
+const shown = computed(() => ordered(items.value));
+
+const writeFresh = (e: Event) => { fresh.value = (e.target as HTMLInputElement).value; };
+const writeDue = (e: Event) => { due.value = (e.target as HTMLInputElement).value; };
+
+const put = () => {
+  if (!fresh.value.trim()) return;
+  items.value = add(items.value, fresh.value, due.value);
+  fresh.value = '';
+  due.value = '';
+};
+</script>
+
+<template>
+  <div data-app>
+    <input data-new :value="fresh" @input="writeFresh" />
+    <input data-due type="date" :value="due" @input="writeDue" />
+    <button data-add @click="put">Add</button>
+    <ul>
+      <li data-row v-for="item in shown" :key="item.id" :data-overdue="isOverdue(item) ? '' : undefined">
+        <span data-text>{{ item.text }}</span>
+        <span data-due-shown>{{ item.due }}</span>
+        <button data-remove @click="items = remove(items, item.id)">Take off</button>
+      </li>
+    </ul>
+  </div>
+</template>

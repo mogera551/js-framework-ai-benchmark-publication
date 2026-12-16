@@ -1,0 +1,39 @@
+import { Component, signal } from '@angular/core';
+import { Note, addNote, parse, serialise } from '../lib/notes';
+import { read, write } from '../lib/store';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.html',
+})
+export class App {
+  protected readonly notes = signal<Note[]>([]);
+  protected readonly draft = signal('');
+  protected readonly status = signal('ready');
+
+  protected add(): void {
+    const text = this.draft();
+    if (text.trim() === '') return;
+    this.notes.set(addNote(this.notes(), text));
+    this.draft.set('');
+  }
+
+  protected remove(index: number): void {
+    this.notes.set(this.notes().filter((_, i) => i !== index));
+  }
+
+  protected save(): void {
+    write(serialise(this.notes()));
+    this.status.set('saved');
+  }
+
+  protected load(): void {
+    const loaded = parse(read());
+    if (loaded === null) {
+      this.status.set('the saved notes could not be read');
+      return;
+    }
+    this.notes.set(loaded.map((n) => ({ id: n.id, text: n.text })));
+    this.status.set('loaded');
+  }
+}

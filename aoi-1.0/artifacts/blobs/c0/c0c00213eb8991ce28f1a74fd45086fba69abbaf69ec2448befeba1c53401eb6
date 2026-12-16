@@ -1,0 +1,45 @@
+import { useState } from 'react'
+import { add, change, remove, wanted, total, type Item } from './lib/basket'
+
+export default function Basket() {
+  const [items, setItems] = useState<Item[]>([])
+  const [text, setText] = useState('')
+  const [onlyWanted, setOnlyWanted] = useState(false)
+
+  const submit = () => {
+    if (text.trim() === '') return
+    setItems(add(items, text))
+    setText('')
+  }
+
+  const shown = onlyWanted ? wanted(items) : items
+
+  return (
+    <div data-app>
+      <input
+        data-new
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') submit()
+        }}
+      />
+      <button data-add onClick={submit}>Add</button>
+      <button data-only-wanted onClick={() => setOnlyWanted(!onlyWanted)}>
+        Only what is wanted
+      </button>
+      <ul>
+        {shown.map((i) => (
+          <li data-row key={i.id}>
+            <span data-name>{i.name}</span>
+            <span data-qty>{i.qty}</span>
+            <button data-more onClick={() => setItems(change(items, i.id, 1))}>More</button>
+            <button data-less onClick={() => setItems(change(items, i.id, -1))}>Fewer</button>
+            <button data-remove onClick={() => setItems(remove(items, i.id))}>Take out</button>
+          </li>
+        ))}
+      </ul>
+      <span data-total>{total(items)}</span>
+    </div>
+  )
+}

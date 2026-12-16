@@ -1,0 +1,65 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  function setup() {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    return { fixture, root };
+  }
+
+  function labels(root: HTMLElement): string[] {
+    return Array.from(root.querySelectorAll('[data-row] [data-label]')).map(
+      (e) => e.textContent?.trim() ?? '',
+    );
+  }
+
+  function noteFor(root: HTMLElement, id: string): string {
+    return (root.querySelector(`[data-row][data-row-id="${id}"] [data-note]`) as HTMLInputElement).value;
+  }
+
+  function type(root: HTMLElement, id: string, text: string) {
+    const input = root.querySelector(`[data-row][data-row-id="${id}"] [data-note]`) as HTMLInputElement;
+    input.value = text;
+    input.dispatchEvent(new Event('input'));
+  }
+
+  it('renders three rows', () => {
+    const { root } = setup();
+    expect(root.querySelector('[data-app]')).toBeTruthy();
+    expect(labels(root)).toEqual(['Apple', 'Banana', 'Cherry']);
+  });
+
+  it('notes travel with items on reverse', () => {
+    const { fixture, root } = setup();
+    type(root, 'a', 'red');
+    type(root, 'c', 'small');
+    fixture.detectChanges();
+    (root.querySelector('[data-reorder]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(labels(root)).toEqual(['Cherry', 'Banana', 'Apple']);
+    expect(noteFor(root, 'a')).toBe('red');
+    expect(noteFor(root, 'c')).toBe('small');
+    expect(noteFor(root, 'b')).toBe('');
+  });
+
+  it('removing a row keeps other notes', () => {
+    const { fixture, root } = setup();
+    type(root, 'a', 'one');
+    type(root, 'b', 'two');
+    type(root, 'c', 'three');
+    fixture.detectChanges();
+    (root.querySelector('[data-remove][data-remove-id="b"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(labels(root)).toEqual(['Apple', 'Cherry']);
+    expect(noteFor(root, 'a')).toBe('one');
+    expect(noteFor(root, 'c')).toBe('three');
+  });
+});

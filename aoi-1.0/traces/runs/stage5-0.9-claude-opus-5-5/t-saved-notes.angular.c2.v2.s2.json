@@ -1,0 +1,352 @@
+{
+  "schema": "aoi-trace/0.7",
+  "run": {
+    "index_version": "AOI@2026-12",
+    "task": {
+      "id": "t-saved-notes",
+      "version": "0.6",
+      "variant": "public"
+    },
+    "framework": {
+      "name": "angular",
+      "version": "20.3.29"
+    },
+    "model": {
+      "name": "claude-opus-5-5",
+      "version": "claude-opus-5-5"
+    },
+    "components": {
+      "harness": "harness@e1c207775371fdf6",
+      "corpus": "sealed@6fb61f8e16cfbead adversarial@edfcb93cef5ac4a7 c-mix@8cfd6795b6668956",
+      "retriever": "6e6f2469529678d6",
+      "catalog": "catalog@ae7844876bccf164 angular@20.3.29+react@19.2.8+solid@1.9.15+svelte@5.56.10+vue@3.5.41",
+      "tasks": "tasks@cf2c85b9a402e192",
+      "weights": "weights@820e3c287b76b388 excluded@893bb9c4cee2f9dd",
+      "registry": "registry@ef3852f8a1966801",
+      "judge": "2b6794a45f33a0d6",
+      "tokenizer": "3e3644762e322beb",
+      "mode": "documented default development configuration (§3.6); scaffold angular@c6a107d9396a7b3b"
+    },
+    "condition": {
+      "tau": 0,
+      "pull": "clean"
+    },
+    "prompt_variant": "v2",
+    "seed": 2,
+    "trial": 2,
+    "knobs": {
+      "n_sub": 10,
+      "N_stall": 3,
+      "N_idle": 10,
+      "run_limit": {
+        "wall_clock": 60,
+        "tokens": 920100,
+        "tool_calls": 600
+      }
+    }
+  },
+  "events": [
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "18f0b78b713daf3f"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "f3a06fc6b8580bed"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "bc053e184165f85e"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "276a0044b7db537e"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "b0ae384a2b28f364"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "4fab5baaca5c14d2"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "8b287eda5e8316fc"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "bee3d094bd6c620b"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "fff0e6dc5626f82b"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "7d01226345966b27"
+    },
+    {
+      "type": "hint.given",
+      "ladder_step": 1,
+      "kind": "idle"
+    },
+    {
+      "type": "retrieval.query",
+      "query": "saved notes requirement"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/rsc/server-components.md",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/rsc/server-components.md",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/browser.md",
+        "vue@3.5.41/vuejs/docs/src/guide/typescript/overview.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/reactive-utilities/untrack.mdx"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "store outlives page unreadable notes format"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/rsc/server-components.md",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/rsc/server-components.md",
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/migration-vuex.md",
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/installation.md",
+        "vue@2.7.16/README.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "the saved notes could not be read"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "react@19.2.8/reactjs/react.dev/src/content/reference/rsc/server-components.md",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/rsc/server-components.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/reactive-utilities/untrack.mdx",
+        "react@19.2.8/reactjs/react.dev/src/content/reference/react-dom/browser.md",
+        "vue@3.5.41/vuejs/docs/src/guide/typescript/overview.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "Angular component data-app acceptance test task"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@20.3.29/angular/angular/adev/src/content/guide/testing/components-scenarios.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/testing/components-scenarios.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/testing/utility-apis.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/testing/utility-apis.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/forms/overview.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "§4.5-d pairs edit editions"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/solid-router/reference/data-apis/cache.mdx",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/99-legacy/40-legacy-component-api.md",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/reactive-utilities/split-props.mdx",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/routing/common-router-tasks.md",
+        "react@19.2.8/reactjs/react.dev/src/content/learn/scaling-up-with-reducer-and-context.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "notes page store version schema migrate older format"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/07-misc/06-v4-migration-guide.md",
+        "svelte@4.2.19/sveltejs/svelte/documentation/docs/05-misc/04-v4-migration-guide.md",
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/installation.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-start/v2/(2)migrating-from-v1.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/solid-start/building-your-application/api-routes.mdx"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "jotting list keep page requirement"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/concepts/components/event-handlers.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(0)components/(3)event-handlers.mdx",
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/cookbook/avoiding-memory-leaks.md",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react/memo.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-router/(3)data-fetching/(2)revalidation.mdx"
+      ]
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "7ae45ad102eab3b6"
+    },
+    {
+      "type": "retrieval.query",
+      "query": "angular 20 component template event binding signal list @for track"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@19.2.15/angular/angular/adev/src/content/introduction/essentials/templates.md",
+        "angular@20.3.29/angular/angular/adev/src/content/introduction/essentials/templates.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/routing/lifecycle-and-events.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/forms/template-driven-forms.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/forms/template-driven-forms.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "src/lib/store.ts read write clear held string"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-start/v2/(1)advanced/(1)session.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-start/v1/(1)advanced/(1)session.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/solid-start/building-your-application/api-routes.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/solid-start/v1/(0)building-your-application/(1)api-routes.mdx",
+        "angular@20.3.29/angular/angular/adev/src/content/tools/cli/schematics-for-libraries.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "harness acceptance tests hidden requirement"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/testing/component-harnesses-overview.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/testing/component-harnesses-overview.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/testing/using-component-harnesses.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/testing/using-component-harnesses.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/routing/testing.md"
+      ]
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/lib/notes.ts",
+        "src/app/saved-notes.ts",
+        "src/app/app.ts"
+      ],
+      "tokens_out": 986
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 1,
+      "tree_hash": "da47a1175fe6111d907a0755d909f5a83bd4ec634a4f13d42fe06355b0f7b53e",
+      "files": [
+        ".editorconfig",
+        ".gitignore",
+        ".vscode/extensions.json",
+        ".vscode/launch.json",
+        ".vscode/tasks.json",
+        "README.md",
+        "angular.json",
+        "package-lock.json",
+        "package.json",
+        "public/favicon.ico",
+        "src/app/app.config.ts",
+        "src/app/app.css",
+        "src/app/app.html",
+        "src/app/app.routes.ts",
+        "src/app/app.spec.ts",
+        "src/app/app.ts",
+        "src/app/saved-notes.ts",
+        "src/index.html",
+        "src/lib/notes.ts",
+        "src/lib/store.ts",
+        "src/main.ts",
+        "src/styles.css",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "tsconfig.spec.json"
+      ]
+    },
+    {
+      "type": "exec.build",
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 1,
+      "core": [
+        {
+          "test_id": "the page starts with no notes and nothing to report",
+          "passed": true
+        },
+        {
+          "test_id": "a note that is written down is on the list, and the field is cleared",
+          "passed": true
+        },
+        {
+          "test_id": "what is saved comes back when it is loaded",
+          "passed": true
+        },
+        {
+          "test_id": "a store holding something the page did not write is reported, not obeyed",
+          "passed": true
+        },
+        {
+          "test_id": "taking a note off leaves the others, and saving keeps that",
+          "passed": true
+        }
+      ],
+      "new_regressions": [],
+      "green": true
+    },
+    {
+      "type": "run.end",
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "checkpoints": [
+        {
+          "kind": "hint",
+          "build_ok": true,
+          "core_passed_any": false,
+          "evidential": true
+        },
+        {
+          "kind": "submission",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "run_end",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        }
+      ]
+    }
+  ]
+}

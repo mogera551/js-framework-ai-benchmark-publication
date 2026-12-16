@@ -1,0 +1,28 @@
+import { Component, signal } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  template: `
+    <div data-app>
+      <input
+        data-message
+        [value]="message()"
+        (input)="message.set($any($event.target).value)"
+      />
+      <span data-count>{{ message().length }}</span>
+      <button data-shout type="button" (click)="shout()">Shout</button>
+      <button data-clear type="button" (click)="clear()">Clear</button>
+    </div>
+  `,
+})
+export class App {
+  protected readonly message = signal('');
+
+  protected shout(): void {
+    this.message.set(this.message().toUpperCase());
+  }
+
+  protected clear(): void {
+    this.message.set('');
+  }
+}

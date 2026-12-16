@@ -1,0 +1,48 @@
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+
+function countCharacters(text: string): number {
+  const Seg = (Intl as any).Segmenter;
+  if (typeof Seg === 'function') {
+    let n = 0;
+    for (const _ of new Seg(undefined, { granularity: 'grapheme' }).segment(text)) {
+      n++;
+    }
+    return n;
+  }
+  return Array.from(text).length;
+}
+
+@Component({
+  selector: 'app-shout-box',
+  changeDetection: ChangeDetectionStrategy.Default,
+  template: `
+    <div data-app>
+      <input
+        data-message
+        type="text"
+        aria-label="Message"
+        [value]="message()"
+        (input)="onInput($event)"
+      />
+      <span data-count aria-live="polite">{{ count() }}</span>
+      <button type="button" data-shout (click)="shout()">Shout</button>
+      <button type="button" data-clear (click)="clear()">Clear</button>
+    </div>
+  `,
+})
+export class ShoutBox {
+  readonly message = signal('');
+  readonly count = computed(() => countCharacters(this.message()));
+
+  onInput(event: Event): void {
+    this.message.set((event.target as HTMLInputElement).value);
+  }
+
+  shout(): void {
+    this.message.set(this.message().toUpperCase());
+  }
+
+  clear(): void {
+    this.message.set('');
+  }
+}

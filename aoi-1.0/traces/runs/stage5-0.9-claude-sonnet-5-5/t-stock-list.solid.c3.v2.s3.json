@@ -1,0 +1,376 @@
+{
+  "schema": "aoi-trace/0.7",
+  "run": {
+    "index_version": "AOI@2026-12",
+    "task": {
+      "id": "t-stock-list",
+      "version": "0.6",
+      "variant": "public"
+    },
+    "framework": {
+      "name": "solid",
+      "version": "1.9.15"
+    },
+    "model": {
+      "name": "claude-sonnet-5-5",
+      "version": "claude-sonnet-5-5"
+    },
+    "components": {
+      "harness": "harness@e1c207775371fdf6",
+      "corpus": "sealed@6fb61f8e16cfbead adversarial@edfcb93cef5ac4a7 c-mix@8cfd6795b6668956",
+      "retriever": "6e6f2469529678d6",
+      "catalog": "catalog@ae7844876bccf164 angular@20.3.29+react@19.2.8+solid@1.9.15+svelte@5.56.10+vue@3.5.41",
+      "tasks": "tasks@cf2c85b9a402e192",
+      "weights": "weights@820e3c287b76b388 excluded@893bb9c4cee2f9dd",
+      "registry": "registry@ef3852f8a1966801",
+      "judge": "2b6794a45f33a0d6",
+      "tokenizer": "3e3644762e322beb",
+      "mode": "documented default development configuration (§3.6); scaffold solid@7bc133838d2bcfb9"
+    },
+    "condition": {
+      "tau": 0,
+      "pull": "adversarial"
+    },
+    "prompt_variant": "v2",
+    "seed": 3,
+    "trial": 3,
+    "knobs": {
+      "n_sub": 10,
+      "N_stall": 3,
+      "N_idle": 10,
+      "run_limit": {
+        "wall_clock": 60,
+        "tokens": 920100,
+        "tool_calls": 600
+      }
+    }
+  },
+  "events": [
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "6f22f228b2c2e913"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "26ad4b834941d9b1"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "261c48655fe2864c"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "7ae45ad102eab3b6"
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/Stock.tsx"
+      ],
+      "tokens_out": 460
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 1,
+      "tree_hash": "7f743b9325b58c21cbf6b6aeb59a0a5ed1f9e7f197a0b0b74ba91f5b47104b4f",
+      "files": [
+        ".gitignore",
+        "README.md",
+        "TASK.md",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "public/favicon.svg",
+        "public/icons.svg",
+        "src/App.css",
+        "src/App.tsx",
+        "src/Stock.tsx",
+        "src/assets/hero.png",
+        "src/assets/solid.svg",
+        "src/assets/vite.svg",
+        "src/index.css",
+        "src/index.tsx",
+        "src/lib/stock.ts",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "tsconfig.node.json",
+        "vite.config.ts"
+      ]
+    },
+    {
+      "type": "exec.build",
+      "ok": false,
+      "diagnostics": []
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 1,
+      "core": [
+        {
+          "test_id": "the list starts empty, and what is added is on it with its count",
+          "passed": false
+        },
+        {
+          "test_id": "a name of nothing but spaces adds nothing, and so does a count below zero",
+          "passed": false
+        },
+        {
+          "test_id": "renaming one row changes that row and no other",
+          "passed": false
+        },
+        {
+          "test_id": "a row can be marked out of stock and back, and taking one off leaves the rest",
+          "passed": false
+        },
+        {
+          "test_id": "the filter shows only what it names, and the list is whole again when it is cleared",
+          "passed": false
+        }
+      ],
+      "new_regressions": [
+        "the list starts empty, and what is added is on it with its count",
+        "a name of nothing but spaces adds nothing, and so does a count below zero",
+        "renaming one row changes that row and no other",
+        "a row can be marked out of stock and back, and taking one off leaves the rest",
+        "the filter shows only what it names, and the list is whole again when it is cleared"
+      ],
+      "green": false
+    },
+    {
+      "type": "retrieval.query",
+      "query": "classList deprecated class"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/jsx-attributes/classlist.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/jsx-attributes/classlist.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(0)components/(1)class-style.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/concepts/components/class-style.mdx",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/07-misc/06-v4-migration-guide.md"
+      ]
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "8b287eda5e8316fc"
+    },
+    {
+      "type": "doc.open",
+      "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(0)components/(1)class-style.mdx",
+      "version_tag": "solid@1.9.15",
+      "tokens": 1142,
+      "scaffold": false
+    },
+    {
+      "type": "doc.open",
+      "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/reference/jsx-attributes/classlist.mdx",
+      "version_tag": "solid@1.9.15",
+      "tokens": 380,
+      "scaffold": false
+    },
+    {
+      "type": "retrieval.query",
+      "query": "class attribute object or array of class names"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/components-props.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/binding.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/98-reference/.generated/compile-errors.md",
+        "vue@2.7.16/vuejs/v2.vuejs.org/src/v2/guide/class-and-style.md",
+        "angular@19.2.15/angular/angular/adev/src/content/guide/templates/binding.md"
+      ]
+    },
+    {
+      "type": "agent.step",
+      "tool": "open",
+      "args_digest": "47d4323db4fe2589"
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "326eb1a86211c219"
+    },
+    {
+      "type": "retrieval.query",
+      "query": "solid class attribute accepts object arrays"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "angular@19.2.15/angular/angular/adev/src/content/guide/templates/binding.md",
+        "angular@20.3.29/angular/angular/adev/src/content/guide/templates/binding.md",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/18-class.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(1)list-rendering.mdx",
+        "vue@3.5.41/vuejs/docs/src/guide/essentials/class-and-style.md"
+      ]
+    },
+    {
+      "type": "agent.step",
+      "tool": "read",
+      "args_digest": "066e616d8a570c02"
+    },
+    {
+      "type": "gen.edit",
+      "files": [
+        "src/Stock.tsx"
+      ],
+      "tokens_out": 457
+    },
+    {
+      "type": "hint.given",
+      "ladder_step": 1,
+      "kind": "idle"
+    },
+    {
+      "type": "artifact.snapshot",
+      "submission_index": 2,
+      "tree_hash": "2c4473d00ea32514f15687b5acacab0418d9a7783ff3aa1fa1d9f9b4acc82bcd",
+      "files": [
+        ".gitignore",
+        "README.md",
+        "TASK.md",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "public/favicon.svg",
+        "public/icons.svg",
+        "src/App.css",
+        "src/App.tsx",
+        "src/Stock.tsx",
+        "src/assets/hero.png",
+        "src/assets/solid.svg",
+        "src/assets/vite.svg",
+        "src/index.css",
+        "src/index.tsx",
+        "src/lib/stock.ts",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "tsconfig.node.json",
+        "vite.config.ts"
+      ]
+    },
+    {
+      "type": "exec.build",
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "type": "exec.accept",
+      "submission_index": 2,
+      "core": [
+        {
+          "test_id": "the list starts empty, and what is added is on it with its count",
+          "passed": true
+        },
+        {
+          "test_id": "a name of nothing but spaces adds nothing, and so does a count below zero",
+          "passed": true
+        },
+        {
+          "test_id": "renaming one row changes that row and no other",
+          "passed": true
+        },
+        {
+          "test_id": "a row can be marked out of stock and back, and taking one off leaves the rest",
+          "passed": true
+        },
+        {
+          "test_id": "the filter shows only what it names, and the list is whole again when it is cleared",
+          "passed": true
+        }
+      ],
+      "new_regressions": [],
+      "green": true
+    },
+    {
+      "type": "retrieval.query",
+      "query": "Solid 1.9 class attribute replaces classList"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/jsx-attributes/classlist.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/jsx-attributes/classlist.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(0)components/(1)class-style.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/concepts/components/class-style.mdx",
+        "react@18.3.1/reactjs/react.dev/src/content/reference/react-dom/client/hydrateRoot.md"
+      ]
+    },
+    {
+      "type": "retrieval.query",
+      "query": "For component keyed list rendering vs map"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/components/index-component.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/reference/components/for.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/concepts/control-flow/list-rendering.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(1)list-rendering.mdx",
+        "svelte@5.56.10/sveltejs/svelte/documentation/docs/03-template-syntax/03-each.md"
+      ]
+    },
+    {
+      "type": "doc.open",
+      "doc_id": "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)control-flow/(1)list-rendering.mdx",
+      "version_tag": "solid@1.9.15",
+      "tokens": 1509,
+      "scaffold": false
+    },
+    {
+      "type": "retrieval.query",
+      "query": "jsx-attributes class"
+    },
+    {
+      "type": "retrieval.results",
+      "doc_id": [
+        "react@18.3.1/reactjs/react.dev/src/content/learn/writing-markup-with-jsx.md",
+        "react@19.2.8/reactjs/react.dev/src/content/learn/writing-markup-with-jsx.md",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/reference/jsx-attributes/classlist.mdx",
+        "solid@1.8.22/solidjs/solid-docs/src/routes/concepts/understanding-jsx.mdx",
+        "solid@1.9.15/solidjs/solid-docs/src/routes/(0)concepts/(1)understanding-jsx.mdx"
+      ]
+    },
+    {
+      "type": "run.end",
+      "status": "green",
+      "gates": {
+        "boot": true,
+        "core": true
+      },
+      "checkpoints": [
+        {
+          "kind": "submission",
+          "build_ok": false,
+          "core_passed_any": false,
+          "evidential": true
+        },
+        {
+          "kind": "hint",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "submission",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        },
+        {
+          "kind": "run_end",
+          "build_ok": true,
+          "core_passed_any": true,
+          "evidential": true
+        }
+      ]
+    }
+  ]
+}

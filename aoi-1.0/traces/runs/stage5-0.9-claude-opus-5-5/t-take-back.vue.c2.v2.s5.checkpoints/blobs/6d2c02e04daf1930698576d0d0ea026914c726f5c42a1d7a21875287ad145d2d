@@ -1,0 +1,57 @@
+<!-- The board for vue. -->
+<script setup lang="ts">
+import { computed, ref, shallowRef } from 'vue';
+import { add, empty, remove, rename, turn, type Board } from './lib/board';
+import * as history from './lib/history';
+
+const log = shallowRef<history.History<Board>>(history.start(empty()));
+const board = computed(() => log.value.present);
+const canRedo = computed(() => history.canRedo(log.value));
+const fresh = ref('');
+const status = ref('');
+
+const writeFresh = (e: Event) => { fresh.value = (e.target as HTMLInputElement).value; };
+
+function change(next: Board) {
+  const before = log.value;
+  log.value = history.record(log.value, next);
+  if (log.value !== before) status.value = '';
+}
+
+function takeBack() {
+  if (!history.canUndo(log.value)) {
+    status.value = 'nothing to take back';
+    return;
+  }
+  log.value = history.undo(log.value);
+  status.value = '';
+}
+
+function doAgain() {
+  if (!history.canRedo(log.value)) {
+    status.value = 'nothing to do again';
+    return;
+  }
+  log.value = history.redo(log.value);
+  status.value = '';
+}
+</script>
+
+<template>
+  <div data-app>
+    <input data-new :value="fresh" @input="writeFresh" />
+    <button data-add @click="change(add(board, fresh))">Add</button>
+    <button data-undo @click="takeBack">Take back</button>
+    <button data-redo :disabled="!canRedo" @click="doAgain">Do again</button>
+    <span data-status>{{ status }}</span>
+    <ul>
+      <li data-card v-for="card in board.cards" :key="card.id">
+        <span data-text>{{ card.text }}</span>
+        <span data-over v-if="card.over">turned</span>
+        <button data-rename @click="change(rename(board, card.id, fresh))">Rename</button>
+        <button data-turn @click="change(turn(board, card.id))">Turn</button>
+        <button data-remove @click="change(remove(board, card.id))">Take off</button>
+      </li>
+    </ul>
+  </div>
+</template>

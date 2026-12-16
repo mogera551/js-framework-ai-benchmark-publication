@@ -1,0 +1,41 @@
+import { Component, computed, signal } from '@angular/core';
+import * as basket from '../lib/basket';
+import type { Item } from '../lib/basket';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {
+  protected readonly items = signal<Item[]>([]);
+  protected readonly draft = signal('');
+  protected readonly onlyWanted = signal(false);
+  private nextId = 1;
+
+  protected readonly visible = computed(() =>
+    this.onlyWanted() ? basket.wanted(this.items()) : this.items()
+  );
+  protected readonly total = computed(() => basket.total(this.items()));
+
+  protected add(field: HTMLInputElement): void {
+    const name = field.value;
+    this.draft.set(name);
+    if (name.trim() === '') return;
+    const next = basket.add(this.items(), name);
+    // The library derives ids from the length, which can collide after a removal.
+    const last = next[next.length - 1];
+    next[next.length - 1] = { ...last, id: 'item-' + this.nextId++ };
+    this.items.set(next);
+    this.draft.set('');
+    field.value = '';
+  }
+
+  protected change(id: string, by: number): void {
+    this.items.set(basket.change(this.items(), id, by));
+  }
+
+  protected remove(id: string): void {
+    this.items.set(basket.remove(this.items(), id));
+  }
+}
